@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
 // ponytail: hand-kept list, read content/ with fs in generateStaticParams once courses grow
@@ -5,11 +6,21 @@ const courses: Record<string, string[]> = {
   intro: ["1", "2"],
 };
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ course: string; page: string }>;
-}) {
+type Params = Promise<{ course: string; page: string }>;
+
+// Don't await params here: URL data outside <Suspense> ties the prefetched shell
+// to one link, so navigation between lessons can't be instant.
+export default function Page({ params }: { params: Params }) {
+  return (
+    <main>
+      <Suspense fallback={<p>Loading lesson…</p>}>
+        <Lesson params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function Lesson({ params }: { params: Params }) {
   const { course, page } = await params;
 
   // also stops paths like ../../secret from reaching the import below
@@ -17,13 +28,8 @@ export default async function Page({
     notFound();
   }
 
-  const { default: Lesson } = await import(`@/content/${course}/${page}.mdx`);
-
-  return (
-    <main>
-      <Lesson />
-    </main>
-  );
+  const { default: Content } = await import(`@/content/${course}/${page}.mdx`);
+  return <Content />;
 }
 
 export function generateStaticParams() {

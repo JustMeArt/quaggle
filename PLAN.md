@@ -1,6 +1,6 @@
 # Quaggle build plan
 
-One main topic per step. Each step: research question, docs first, compare options, one-page decision note, I write the important code, review, explain it back.
+One main topic per step. Claude teaches and points to official docs, I read and ask questions, I write the important code, Claude reviews.
 Start a new thread per step: "We're on step N, see PLAN.md."
 
 1. [x] Next.js app, home page, deployed on Vercel through GitHub
