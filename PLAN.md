@@ -10,5 +10,5 @@ Start a new thread per step: "We're on step N, see PLAN.md."
 5. [ ] Login: accounts to save progress. Topic: compare auth libraries
 6. [ ] Certificates: course completed, shareable link
 
-Separate sub-project/thread: design system (finder/filter/judge agent workflow vs a single agent).
+Separate sub-project/thread: design system (finder/filter/judge agent workflow vs a single agent). Start it after step 4, before step 5, so login and certificate screens are built on it.
 Out of v1: running visitor code, leaderboards, forums, payments, final exam.
