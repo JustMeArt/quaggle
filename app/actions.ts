@@ -1,6 +1,11 @@
 "use server";
 
 import { answers } from "@/content/answers";
+import { db } from "@/db";
+import { progress } from "@/db/schema";
+
+// ponytail: everyone shares this id until login (step 5)
+const DEV_USER = "dev-user";
 
 type Result = { correct: boolean; answer: string };
 
@@ -22,6 +27,22 @@ export async function checkAnswer(
     return { correct: false, answer };
   }
 
+  const correct = normalize(answer) === normalize(answers[id]);
+
+  // one row per user and question; solved only goes false -> true, never back
+  const row = { userId: DEV_USER, questionId: id, solved: correct };
+  if (correct) {
+    await db
+      .insert(progress)
+      .values(row)
+      .onConflictDoUpdate({
+        target: [progress.userId, progress.questionId],
+        set: { solved: true },
+      });
+  } else {
+    await db.insert(progress).values(row).onConflictDoNothing();
+  }
+
   // answer is sent back so the form can show it again after React resets it
-  return { correct: normalize(answer) === normalize(answers[id]), answer };
+  return { correct, answer };
 }
