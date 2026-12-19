@@ -1,0 +1,49 @@
+export const answers = { prob1: "0.64", zero: "1" };
+
+# What is a qubit?
+
+A **qubit** (say "cue-bit", short for *quantum bit*) is the quantum version of a bit. Like a bit, when you read it you get **0** or **1**. Unlike a bit, before you read it, it isn't simply one of the two.
+
+## Two numbers instead of one
+
+A bit is described by one value: 0 or 1. A qubit is described by **two numbers**, one for each possible result:
+
+- one number for the result 0
+- one number for the result 1
+
+These numbers are called **amplitudes**. The word just means "the qubit's number for that result".
+
+## The rule: square it to get the probability
+
+The amplitudes are not probabilities themselves. To get the probability of a result, **square its amplitude**:
+
+```
+amplitude for 0:  0.6   →   probability of reading 0:  0.6² = 0.36
+amplitude for 1:  0.8   →   probability of reading 1:  0.8² = 0.64
+                                                    total: 1.00
+```
+
+The squares always add up to 1, because reading the qubit always gives *some* result (lesson 2's rule). So not every pair of numbers is allowed: 0.5 and 0.5 is not a qubit state, because 0.25 + 0.25 = 0.5, not 1.
+
+## How it's written: |0⟩ and |1⟩
+
+Physicists write the qubit above like this:
+
+```
+0.6|0⟩ + 0.8|1⟩
+```
+
+Read |0⟩ as "ket zero". The | and ⟩ are just brackets that mark a label, nothing to calculate. So the line says: **amplitude 0.6 for the result 0, amplitude 0.8 for the result 1.** The + sign here joins the two parts into one description. It doesn't mean you add 0.6 and 0.8.
+
+Two special states:
+
+- |0⟩ means amplitude 1 for 0 and amplitude 0 for 1. Reading it gives 0 every time, just like a normal bit that is 0.
+- |1⟩ means amplitude 0 for 0 and amplitude 1 for 1. Reading it gives 1 every time.
+
+> **What this hides:** amplitudes can also be negative (lesson 7), and in general they are *complex numbers*, which this course doesn't need. With complex numbers "square it" becomes a slightly different operation, but the idea stays the same.
+
+<Question id="prob1" options={["0.6", "0.8", "0.36", "0.64"]}>
+  A qubit is in the state 0.6|0⟩ + 0.8|1⟩. What is the probability of reading 1?
+</Question>
+
+<Question id="zero">The qubit |0⟩ has amplitude ___ for the result 0. (Type a number.)</Question>

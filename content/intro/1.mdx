@@ -1,8 +1,44 @@
 {/* answers stay on the server: only this file's page imports it, never a client component */}
-export const answers = { bit: "1" };
+export const answers = { patterns: "4", bit: "1" };
 
-# What is a qubit?
+# Bits: what a normal computer stores
 
-A normal bit is either **0** or **1**. A qubit can be in a mix of both until you measure it.
+This course assumes you know nothing about quantum physics and only everyday maths. Every word and symbol gets explained the first time it shows up. If one doesn't, that's a bug in the course.
 
-<Question id="bit">A normal bit is either 0 or ___.</Question>
+Quantum computers are easiest to understand next to the computers you already use, so we start there.
+
+## The bit
+
+Everything a normal computer stores, whether photos, text or this page, is made of **bits**. A bit is the smallest piece of information: it is either **0** or **1**, nothing else. Think of a light switch, off or on.
+
+Inside the chip, a bit is a tiny electrical part that holds a high or a low voltage. We call one of them 1 and the other 0.
+
+## More bits, more patterns
+
+One bit has 2 possible values. Two bits together have 4 possible patterns:
+
+```
+00   01   10   11
+```
+
+Each extra bit doubles the number of patterns, because every old pattern can now end in a 0 or in a 1:
+
+- 1 bit: 2 patterns
+- 2 bits: 4 patterns
+- 3 bits: 8 patterns
+- 10 bits: 1024 patterns
+
+Keep this doubling in mind. It comes back in lesson 8, with a twist.
+
+## What to remember
+
+- A bit is always exactly 0 or exactly 1, even when you aren't looking at it.
+- Reading a bit doesn't change it.
+
+Both of these turn out to be different for quantum bits. That difference is what this course is about.
+
+<Question id="patterns" options={["2", "3", "4", "8"]}>
+  How many different patterns can 2 bits make?
+</Question>
+
+<Question id="bit">A bit is always either 0 or ___.</Question>

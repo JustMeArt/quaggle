@@ -1,0 +1,50 @@
+export const answers = { other: "1", p01: "0" };
+
+# Entanglement
+
+Two lessons of setup pay off here. We'll build the most famous state in quantum computing with two gates you already know.
+
+## Building it
+
+Start with |00⟩.
+
+**Step 1: H on qubit 1.** Qubit 1 (left digit) goes 50/50, qubit 0 stays 0:
+
+```
+0.707|00⟩ + 0.707|10⟩
+```
+
+**Step 2: CNOT**, control qubit 1, target qubit 0. It swaps the amplitudes of |10⟩ and |11⟩ (lesson 9):
+
+```
+0.707|00⟩ + 0.707|11⟩
+```
+
+This is called a **Bell state**, after the physicist John Bell.
+
+## Measuring it
+
+Square the amplitudes: 00 with probability 0.5, 11 with probability 0.5. The patterns **01 and 10 have amplitude 0, so they never happen.**
+
+So each qubit on its own is a fair coin, but the two always agree. Measure qubit 1, get 1, and you know qubit 0 will also be 1, without measuring it. This stays true however far apart the two qubits are moved before measuring.
+
+## What "entangled" means
+
+Lesson 8's state 0.707|00⟩ + 0.707|01⟩ could be described qubit by qubit: "qubit 1 is |0⟩, qubit 0 is |+⟩". Each qubit has its own state.
+
+The Bell state can't be split like that. There is no state for qubit 1 alone and a state for qubit 0 alone that together give 0.707|00⟩ + 0.707|11⟩. The two qubits only have a state *together*. That is what **entangled** means: **a state of several qubits that can't be split into one state per qubit.**
+
+## Two things it does not mean
+
+- **It's not just two coins glued to match.** Two coins set up beforehand to show the same side would also always agree. Experiments (the Bell tests, which won the 2022 Nobel Prize in Physics) show that entangled qubits produce correlations no such pre-agreed plan can explain. Why exactly needs more than this course covers.
+- **It can't send messages faster than light.** Each person only sees random 0s and 1s. The agreement only shows up when they compare results afterwards, which needs a normal, slower-than-light message.
+
+## What you know now
+
+Bits, probability, amplitudes, superposition, measurement, gates, interference, multiple qubits, and entanglement. Those are the building blocks of every quantum algorithm. Answer every question in the course to get your certificate.
+
+<Question id="other" options={["0", "1", "0 or 1, 50/50"]}>
+  Two qubits are in the Bell state 0.707|00⟩ + 0.707|11⟩. You measure qubit 1 and get 1. What will qubit 0 give?
+</Question>
+
+<Question id="p01">In the same Bell state, what is the probability of measuring the pattern 01? (Type a number.)</Question>

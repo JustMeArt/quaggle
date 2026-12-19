@@ -1,0 +1,40 @@
+export const answers = { superposition: "No", plus: "0.5" };
+
+# Superposition
+
+You've probably heard that a qubit "can be 0 and 1 at the same time". That sentence is famous and confusing. Here is what it means in terms of the last lesson.
+
+## The definition
+
+A qubit is in a **superposition** when **both** of its amplitudes are not zero.
+
+- 0.6|0⟩ + 0.8|1⟩ is a superposition: both amplitudes are there.
+- |0⟩ is *not* a superposition: the amplitude for 1 is zero.
+
+That's the whole definition. "Super" here is the old meaning *on top of*, and "position" means state: two states stacked on top of each other.
+
+## The most common superposition
+
+The state you'll meet most often has equal amplitudes:
+
+```
+0.707|0⟩ + 0.707|1⟩
+```
+
+Check it with the squaring rule: 0.707² ≈ 0.5 for 0 and 0.5 for 1. Reading it gives 0 half of the time and 1 half of the time, like a fair coin. (0.707 is √0.5 rounded, from lesson 2.) This state has a name, **|+⟩**, read "ket plus".
+
+## Is it just a coin we haven't looked at yet?
+
+A natural guess: maybe the qubit secretly *is* 0 or 1 already, and the amplitudes only describe what we don't know, like a coin under a cup.
+
+**No.** Experiments rule this out. A hidden coin can't do what a superposition does in lesson 7, where two "50/50" steps add up to a result that is certain. For now, hold on to this: a superposition is a real state of the qubit, described by two amplitudes, not a lack of knowledge.
+
+And "0 and 1 at the same time" is not quite right either: when you read it, you get only one of them. The precise version is the definition above: two non-zero amplitudes.
+
+<Question id="superposition" options={["Yes", "No"]}>
+  Is 1|0⟩ + 0|1⟩ (which is just |0⟩) a superposition?
+</Question>
+
+<Question id="plus" options={["0.5", "0.707", "1", "0"]}>
+  You read the qubit 0.707|0⟩ + 0.707|1⟩. What is the probability of getting 1?
+</Question>

@@ -1,9 +1,47 @@
-export const answers = { measure: "0 or 1" };
+export const answers = { tails: "0.7", square: "0.25" };
 
-# Measuring a qubit
+# The only maths you need: probability and squares
 
-When you measure a qubit, the mix collapses: you get **0** or **1**, never both.
+Quantum computing uses some maths. For this course you need exactly two tools, so let's set them up before we use them.
 
-<Question id="measure" options={["0 or 1", "both 0 and 1", "nothing"]}>
-  What do you get when you measure a qubit?
+## Probability
+
+A **probability** is a number that says how likely something is. It goes from **0** (never happens) to **1** (always happens).
+
+A fair coin lands heads half the time, so the probability of heads is **0.5**, and the probability of tails is also 0.5.
+
+One rule matters most: **the probabilities of all possible outcomes add up to 1**, because *something* always happens. If a bent coin lands heads with probability 0.3, then tails must have probability 1 − 0.3 = 0.7.
+
+## Squaring
+
+To **square** a number means to multiply it by itself. It's written with a small 2:
+
+```
+0.5² = 0.5 × 0.5 = 0.25
+0.6² = 0.6 × 0.6 = 0.36
+0.8² = 0.8 × 0.8 = 0.64
+```
+
+Two facts about squares that matter later:
+
+- Squaring a number between 0 and 1 makes it smaller: 0.5 becomes 0.25.
+- Squaring removes a minus sign: (−0.5)² = (−0.5) × (−0.5) = 0.25, the same as 0.5². Minus times minus is plus.
+
+## Square root
+
+The **square root** goes the other way. It asks: which number, squared, gives this one? It's written with the sign √.
+
+```
+√0.25 = 0.5      because 0.5² = 0.25
+√0.5  ≈ 0.707    because 0.707² ≈ 0.5
+```
+
+The sign ≈ means "roughly equal": 0.707² is really 0.499849, and the exact number has endless digits. We'll round to 0.707 throughout. You'll see 0.707 a lot in this course.
+
+<Question id="tails" options={["0.3", "0.5", "0.7", "1.3"]}>
+  A bent coin lands heads with probability 0.3. What is the probability of tails?
+</Question>
+
+<Question id="square" options={["0.25", "0.5", "1", "-0.25"]}>
+  What is (−0.5)²?
 </Question>

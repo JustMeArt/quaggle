@@ -1,0 +1,34 @@
+export const answers = { again: "1, every time", copies: "Measure many copies and count" };
+
+# Measurement
+
+So far we've said "read the qubit". The proper word is **measure**. Measuring is the only way to get information out of a qubit, and it behaves very differently from reading a normal bit.
+
+## What happens when you measure
+
+Take the qubit 0.6|0⟩ + 0.8|1⟩ and measure it.
+
+1. **You get one result, 0 or 1.** Which one is random: 0 with probability 0.36, 1 with probability 0.64. Nothing decides it in advance that we could look up.
+2. **The qubit changes.** Afterwards it *is* the result. If you got 1, the qubit is now |1⟩: amplitude 0 for 0, amplitude 1 for 1. The 0.6 and 0.8 are gone.
+
+People call step 2 the superposition **collapsing**.
+
+## Measuring again
+
+Because the qubit is now |1⟩, measuring it again gives 1, and again, and again. Think of a coin flip you catch in your hand: once caught, it stays heads, however often you look at it.
+
+## You can't see the amplitudes
+
+A single measurement gives you one 0 or one 1, never the numbers 0.6 and 0.8. And it destroys them on the way.
+
+So how does anyone know the amplitudes? By preparing the **same state many times** and measuring each copy once. Prepare 0.6|0⟩ + 0.8|1⟩ a thousand times, measure each, and you'll count roughly 360 zeros and 640 ones. That's also how real quantum computers report results: they run the same program many times and give you the counts.
+
+> **What this hides:** *why* measuring picks one result, and when exactly the collapse happens, is still argued about in physics (the "measurement problem"). The rules above are what every experiment agrees with.
+
+<Question id="again" options={["1, every time", "0 or 1, at random", "0, every time"]}>
+  You measure a qubit and get 1. You measure the same qubit again right away. What do you get?
+</Question>
+
+<Question id="copies" options={["Measure it once, very carefully", "Measure many copies and count", "You can't learn anything about them"]}>
+  How can you find out the amplitudes of a state?
+</Question>

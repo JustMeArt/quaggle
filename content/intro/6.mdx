@@ -1,0 +1,63 @@
+export const answers = { x: "0.8|0⟩ + 0.6|1⟩", h: "0.5" };
+
+# Gates: changing a qubit
+
+To compute, you need to change things. On a normal computer, small parts called **logic gates** change bits: for example the NOT gate turns 0 into 1 and 1 into 0.
+
+A **quantum gate** does the same job for qubits: it takes the qubit's two amplitudes and turns them into two new amplitudes. A quantum program is a list of gates, one after another, usually ending with measurements. This list is called a **circuit**.
+
+We'll name the qubit's amplitudes **a** (for 0) and **b** (for 1), so a state is a|0⟩ + b|1⟩.
+
+## The X gate: swap
+
+The **X gate** swaps the two amplitudes:
+
+```
+new a = b
+new b = a
+```
+
+On |0⟩ (a = 1, b = 0) it gives |1⟩, and on |1⟩ it gives |0⟩. That's exactly the NOT gate, which is why X is also called the quantum NOT. On a superposition it swaps the numbers:
+
+```
+X on 0.6|0⟩ + 0.8|1⟩   gives   0.8|0⟩ + 0.6|1⟩
+```
+
+## The H gate: make (and unmake) superpositions
+
+The **H gate** (named after the mathematician Hadamard) is the gate that creates superpositions. Its rule:
+
+```
+new a = 0.707 × (a + b)
+new b = 0.707 × (a − b)
+```
+
+Try it on |0⟩, where a = 1 and b = 0:
+
+```
+new a = 0.707 × (1 + 0) = 0.707
+new b = 0.707 × (1 − 0) = 0.707
+```
+
+So H turns |0⟩ into 0.707|0⟩ + 0.707|1⟩, lesson 4's |+⟩. Measure now and it's 50/50.
+
+Now on |1⟩, where a = 0 and b = 1:
+
+```
+new a = 0.707 × (0 + 1) =  0.707
+new b = 0.707 × (0 − 1) = −0.707
+```
+
+A **negative amplitude**. This state is 0.707|0⟩ − 0.707|1⟩, called **|−⟩** ("ket minus"). Measuring it is also 50/50, because squaring removes the minus sign: (−0.707)² ≈ 0.5.
+
+So |+⟩ and |−⟩ give exactly the same measurement results. Is the minus sign just decoration? The next lesson shows it is not.
+
+> **What this hides:** gates are usually written as small tables of numbers called *matrices*. The two lines of rules above are exactly what the matrix does, written out.
+
+<Question id="x" options={["0.6|0⟩ + 0.8|1⟩", "0.8|0⟩ + 0.6|1⟩", "0.6|0⟩ − 0.8|1⟩", "|1⟩"]}>
+  What does the X gate turn 0.6|0⟩ + 0.8|1⟩ into?
+</Question>
+
+<Question id="h" options={["0", "0.5", "0.707", "1"]}>
+  Start with |0⟩, apply H, then measure. What is the probability of getting 0?
+</Question>

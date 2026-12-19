@@ -1,0 +1,57 @@
+export const answers = { hh1: "Always 1", interference: "The amplitudes cancel" };
+
+# Interference: why superposition isn't a hidden coin
+
+This is the lesson where quantum computing stops looking like coin flipping.
+
+## H twice
+
+Start with |0⟩ and apply H twice. We'll use the rule from lesson 6:
+
+```
+new a = 0.707 × (a + b)
+new b = 0.707 × (a − b)
+```
+
+**First H**, on a = 1, b = 0:
+
+```
+a = 0.707 × (1 + 0) = 0.707
+b = 0.707 × (1 − 0) = 0.707
+```
+
+That's |+⟩, a 50/50 state. **Second H**, on a = 0.707, b = 0.707:
+
+```
+a = 0.707 × (0.707 + 0.707) = 0.707 × 1.414 ≈ 1
+b = 0.707 × (0.707 − 0.707) = 0.707 × 0     = 0
+```
+
+Back to |0⟩. Measure now and you get **0, every time**.
+
+## Why a hidden coin can't do this
+
+Suppose the first H really just flipped a hidden coin, so the qubit was secretly |0⟩ or secretly |1⟩, half the time each. Then the second H would act on one of those:
+
+- secretly |0⟩: H gives |+⟩, measuring gives 0 or 1, 50/50
+- secretly |1⟩: H gives |−⟩, measuring gives 0 or 1, 50/50
+
+Either way: 50/50. But real qubits give 0 every time. So the qubit was **not** secretly 0 or 1 after the first H. Both amplitudes were really there and took part in the second step.
+
+## What happened: interference
+
+Look at the line for b again: 0.707 − 0.707 = 0. Two amplitudes met and **cancelled out**. For a, they **added up** to 1.
+
+This adding and cancelling of amplitudes is called **interference**. The word comes from waves: two water waves can add up to a bigger wave or cancel into flat water.
+
+Probabilities can't do this: they're never negative, so they can only add. Amplitudes can be negative, so they can cancel. That's why the minus sign from lesson 6 matters even though you can't measure it directly.
+
+**This is the core trick of quantum computing:** set up a circuit so the amplitudes of wrong answers cancel and the amplitudes of right answers add up. Then measuring gives the right answer with high probability.
+
+<Question id="hh1" options={["Always 0", "Always 1", "0 or 1, 50/50"]}>
+  Start with |1⟩, apply H twice, then measure. What do you get? (Work it out with the rule above.)
+</Question>
+
+<Question id="interference" options={["The amplitudes cancel", "The qubit was secretly 0", "Measuring changes the gate"]}>
+  After H twice on |0⟩, why is the chance of reading 1 zero?
+</Question>

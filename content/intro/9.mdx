@@ -1,0 +1,44 @@
+export const answers = { cnot10: "|11⟩", cnot00: "|00⟩" };
+
+# The CNOT gate: one qubit controls another
+
+The gates so far act on one qubit. To make qubits work together, we need a gate that acts on two. The most important one is **CNOT**, short for *controlled NOT*.
+
+## The rule
+
+CNOT has a **control** qubit and a **target** qubit:
+
+- if the control is 1, it applies X (the NOT from lesson 6) to the target
+- if the control is 0, it does nothing
+
+Here the control is qubit 1 (left digit) and the target is qubit 0 (right digit). On the four patterns:
+
+```
+|00⟩  →  |00⟩     control 0: nothing
+|01⟩  →  |01⟩     control 0: nothing
+|10⟩  →  |11⟩     control 1: target flips
+|11⟩  →  |10⟩     control 1: target flips
+```
+
+On normal bits that's all. It's a perfectly ordinary computer operation: "if the first bit is 1, flip the second".
+
+## On amplitudes
+
+For a state with four amplitudes, CNOT does the same thing to the amplitudes: it **swaps the amplitudes of |10⟩ and |11⟩** and leaves |00⟩ and |01⟩ alone.
+
+```
+before:  0.6|00⟩ + 0.8|10⟩
+after:   0.6|00⟩ + 0.8|11⟩
+```
+
+The 0.8 moved from 10 to 11, because in that part the control was 1. The 0.6 stayed, because in that part the control was 0.
+
+Note what happened in the example: the control qubit was in a superposition, so the target was flipped in one part and not in the other. The next lesson shows what that does.
+
+<Question id="cnot10" options={["|10⟩", "|11⟩", "|00⟩", "|01⟩"]}>
+  CNOT with control qubit 1 and target qubit 0. What does it turn |10⟩ into?
+</Question>
+
+<Question id="cnot00" options={["|00⟩", "|01⟩", "|10⟩", "|11⟩"]}>
+  Same CNOT. What does it turn |00⟩ into?
+</Question>

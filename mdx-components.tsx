@@ -9,6 +9,12 @@ const components: MDXComponents = {
   p: (props) => <p className="my-4 max-w-[65ch] leading-relaxed" {...props} />,
   strong: (props) => <strong className="bg-highlight px-1 font-semibold text-highlight-foreground" {...props} />,
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,
+  // worked calculations: ``` blocks; the inner <code> drops its own background
+  pre: (props) => <pre className="my-6 max-w-[65ch] overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono text-sm leading-relaxed [&_code]:bg-transparent [&_code]:p-0" {...props} />,
+  ul: (props) => <ul className="my-4 max-w-[65ch] list-disc space-y-1.5 pl-6 leading-relaxed" {...props} />,
+  ol: (props) => <ol className="my-4 max-w-[65ch] list-decimal space-y-1.5 pl-6 leading-relaxed" {...props} />,
+  // "what this hides" notes
+  blockquote: (props) => <blockquote className="my-6 max-w-[65ch] border-l-3 border-highlight pl-4 text-muted-foreground [&_p]:my-2" {...props} />,
 };
 
 export function useMDXComponents(): MDXComponents {

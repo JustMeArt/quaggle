@@ -1,0 +1,48 @@
+export const answers = { three: "8", q1: "0" };
+
+# Two qubits
+
+One qubit is interesting; useful computers need many. Let's put two together.
+
+## Four results, four amplitudes
+
+Two normal bits have 4 patterns: 00, 01, 10, 11 (lesson 1). Measuring two qubits also gives one of these 4 patterns. So a two-qubit state has **one amplitude per pattern, four in total**:
+
+```
+a00|00⟩ + a01|01⟩ + a10|10⟩ + a11|11⟩
+```
+
+Read a01 as "the amplitude for the pattern 01". The rules from one qubit still hold: square an amplitude to get the probability of that pattern, and the four squares add up to 1.
+
+## Which qubit is which
+
+We number the qubits from 0, and write **qubit 0 on the right**: in |01⟩, qubit 1 is 0 and qubit 0 is 1. (This is the order used by Qiskit, IBM's popular quantum programming tool. Many textbooks use the opposite order, so always check.)
+
+## An example
+
+Start with both qubits at 0: the state |00⟩ (amplitude 1 for 00, 0 for the rest). Apply H to qubit 0 only. Qubit 1 stays 0; qubit 0 goes into a 50/50 superposition:
+
+```
+0.707|00⟩ + 0.707|01⟩
+```
+
+Measure: you get 00 or 01, each with probability 0.5. Qubit 1 (the left digit) is 0 every time.
+
+## The doubling, again
+
+Each extra qubit doubles the number of patterns, so it doubles the number of amplitudes:
+
+- 1 qubit: 2 amplitudes
+- 2 qubits: 4 amplitudes
+- 10 qubits: 1024 amplitudes
+- 300 qubits: more amplitudes than there are atoms in the visible universe
+
+10 normal bits hold *one* of 1024 patterns at a time. 10 qubits are described by 1024 amplitudes at once, and every gate updates all of them. That's why simulating qubits on a normal computer gets impossible quickly, and part of why quantum computers might be powerful.
+
+> **What this hides:** you still only get one pattern out per measurement, so 300 qubits don't let you read out 2³⁰⁰ numbers. The power has to come from interference (lesson 7) steering the amplitudes before you measure.
+
+<Question id="three" options={["3", "6", "8", "9"]}>
+  How many amplitudes describe 3 qubits?
+</Question>
+
+<Question id="q1">The state is 0.707|00⟩ + 0.707|01⟩. When you measure, qubit 1 is always ___.</Question>
