@@ -10,7 +10,7 @@ const columns = [
     title: "Learn",
     links: [
       { href: "/courses", label: "Courses" },
-      { href: "/articles/what-is-a-quantum-computer", label: "What is a quantum computer?" },
+      { href: "/articles", label: "Articles" },
       { href: "/playground", label: "Playground" },
       { href: "/resources", label: "Resources" },
       { href: "/glossary", label: "Glossary" },
