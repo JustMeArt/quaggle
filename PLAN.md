@@ -49,6 +49,7 @@ Noted, not now (2026-12-19, after the footer PR):
 - Footer links overlap: "All resources" under the tiles and "Resources" under Learn both go to /resources. Clicking one, scrolling down and clicking the other doesn't jump back to the top (Next keeps the scroll position when the link points at the page you're already on).
 - I go through every link on the resources page myself and filter/check them.
 - A random fact, shown on the home page or in the footer's blue "Build circuits" band.
+- An `app-map.md`: every page and UI element (footer band, tiles, widgets...), what it's called and which file it lives in, so agents (and I) can find and name things quickly. Idea from a recent talk on guidance for agents working on UIs.
 
 Carried over: design references, `/design-bench`. Maybe later: a profile page (progress + certificates), circuit questions checked by the simulator, Qiskit in the browser (Pyodide), a hardware and noise course.
 Still out: forums, payments, leaderboards.
