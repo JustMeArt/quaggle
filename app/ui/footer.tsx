@@ -12,11 +12,9 @@ const columns = [
   {
     title: "Additional resources",
     links: [
+      { href: "/resources", label: "All resources" },
       { href: "https://quantum.cloud.ibm.com/docs", label: "Qiskit documentation" },
-      { href: "https://quantum.cloud.ibm.com/docs/en/tutorials", label: "Qiskit tutorials" },
       { href: "https://quantum.cloud.ibm.com/learning", label: "IBM Quantum Learning" },
-      { href: "https://www.youtube.com/@qiskit", label: "Qiskit on YouTube" },
-      { href: "https://arxiv.org/list/quant-ph/new", label: "New papers on arXiv" },
     ],
   },
   {
