@@ -2,9 +2,12 @@
 
 import { answers } from "@/content/answers";
 import { db } from "@/db";
-import { progress } from "@/db/schema";
+import { certificate, progress } from "@/db/schema";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { courses } from "@/content/courses";
 import { auth } from "@/lib/auth";
+import { isCourseComplete } from "@/lib/progress";
 
 type Result = { correct: boolean; answer: string };
 
@@ -48,4 +51,32 @@ export async function checkAnswer(
 
   // answer is sent back so the form can show it again after React resets it
   return { correct, answer };
+}
+
+// Claim (or rename) the certificate for a finished course, then open it.
+// The claim page only shows the form when all is fine, so a failing check here
+// means someone posted by hand: throwing is enough.
+export async function claimCertificate(formData: FormData) {
+  const course = formData.get("course");
+  const name = formData.get("name");
+  if (typeof course !== "string" || !Object.hasOwn(courses, course)) throw new Error("Unknown course");
+  if (typeof name !== "string") throw new Error("Name missing");
+  const trimmed = name.trim();
+  if (trimmed.length === 0 || trimmed.length > 100) throw new Error("Name must be 1-100 characters");
+
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) throw new Error("Not signed in");
+  if (!(await isCourseComplete(session.user.id, course))) throw new Error("Course not finished");
+
+  // claiming again only fixes the name: id (the shared link) and issuedAt stay the same
+  const [{ id }] = await db
+    .insert(certificate)
+    .values({ userId: session.user.id, course, name: trimmed })
+    .onConflictDoUpdate({
+      target: [certificate.userId, certificate.course],
+      set: { name: trimmed },
+    })
+    .returning({ id: certificate.id });
+
+  redirect(`/certificates/${id}`);
 }

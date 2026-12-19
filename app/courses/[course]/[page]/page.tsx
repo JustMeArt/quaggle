@@ -58,7 +58,7 @@ async function Lesson({ params }: { params: Params }) {
             {next ? (
               <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "h-11 min-w-44 justify-between px-4" })}>Lesson {i + 2} <span aria-hidden>→</span></Link>
             ) : (
-              <Link href="/courses" className={link}>All courses</Link>
+              <Link href={`/courses/${course}/certificate`} className={buttonVariants({ className: "h-11 min-w-44 justify-between px-4" })}>Certificate <span aria-hidden>→</span></Link>
             )}
           </nav>
         </div>
