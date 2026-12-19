@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quaggle – option C: Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* Own palette: cool "drafting paper" greys + cyanotype blue + highlighter yellow */
+  :root {
+    --background: #f3f5f7; --foreground: #14202e;
+    --card: #ffffff; --card-hover: #e6eaef;
+    --muted-foreground: #4f5b69;
+    --border: #14202e; --border-subtle: #d5dbe2;
+    --primary: #1f4fa3; --primary-hover: #183f84; --primary-foreground: #ffffff; --link: #1f4fa3;
+    --blueprint: #1f4fa3; --blueprint-foreground: #e8edf3; --blueprint-muted: #c9d8f2; --grid: rgba(232,237,243,.14);
+    --highlight: #ffd84d; --highlight-foreground: #14202e;
+    --success: #1d7a4c; --destructive: #c2372f;
+  }
+  .dark {
+    --background: #0f1722; --foreground: #e8edf3;
+    --card: #182230; --card-hover: #213044;
+    --muted-foreground: #a9b4c2;
+    --border: #e8edf3; --border-subtle: #2a3648;
+    --link: #9dbcf5;
+    --blueprint: #17325e; --grid: rgba(232,237,243,.10);
+    --success: #5fd39a; --destructive: #ff8f85;
+  }
+  * { box-sizing: border-box; margin: 0; border-radius: 0; }
+  body { background: var(--background); color: var(--foreground); font: 16px/1.6 "IBM Plex Sans", sans-serif; }
+  .pixel { font-family: "Silkscreen", monospace; }
+  .label { font: 600 12px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header { border-bottom: 1px solid var(--border); }
+  header .wrap { display: flex; align-items: center; gap: 32px; height: 52px; }
+  header a { color: inherit; text-decoration: none; font-size: 14px; height: 52px; display: flex; align-items: center; }
+  header .logo { font: 20px "Silkscreen"; gap: 8px; }
+  header .active { box-shadow: inset 0 -3px var(--primary); }
+  header button { margin-left: auto; background: none; border: 1px solid var(--border); color: inherit; padding: 4px 10px; cursor: pointer; font: 12px "IBM Plex Mono"; }
+
+  /* pixel qubit mark: 7x7 grid drawn with an SVG */
+  .mark { width: 21px; height: 21px; image-rendering: pixelated; }
+
+  /* blueprint sheet */
+  .sheet { position: relative; margin: 40px 0; padding: 56px 48px 40px; background-color: var(--blueprint); color: var(--blueprint-foreground);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(rgba(232,237,243,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,243,.06) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; }
+  .sheet::before, .sheet::after { content: ""; position: absolute; width: 20px; height: 20px; border: 2px solid var(--blueprint-foreground); }
+  .sheet::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+  .sheet::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+  .sheet .label { color: var(--blueprint-muted); }
+  .sheet h1 { font: 300 52px/1.1 "IBM Plex Sans"; margin: 12px 0 16px; }
+  .sheet p { color: var(--blueprint-muted); max-width: 480px; margin-bottom: 32px; }
+  .titleblock { position: absolute; right: 40px; top: 40px; border: 1px solid var(--blueprint-muted); font: 11px/1 "IBM Plex Mono"; color: var(--blueprint-muted); }
+  .titleblock div { padding: 6px 10px; border-bottom: 1px solid var(--blueprint-muted); }
+  .titleblock div:last-child { border: 0; }
+  .dim { display: flex; align-items: center; gap: 8px; font: 11px "IBM Plex Mono"; color: var(--blueprint-muted); max-width: 300px; margin-top: 28px; }
+  .dim::before, .dim::after { content: ""; flex: 1; border-top: 1px dashed var(--blueprint-muted); }
+
+  .btn { display: inline-flex; justify-content: space-between; gap: 48px; min-width: 200px; padding: 14px 16px; background: var(--primary); color: var(--primary-foreground); text-decoration: none; font-size: 14px; border: 0; cursor: pointer; }
+  .btn:hover { background: var(--primary-hover); }
+  .btn.hl { background: var(--highlight); color: var(--highlight-foreground); font-weight: 600; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--border); }
+  .sec { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .sec .pixel { font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); }
+  .tile { background: var(--card); padding: 16px; min-height: 140px; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .tile:hover { background: var(--card-hover); }
+  .tile .cat { color: var(--muted-foreground); font: 12px "IBM Plex Mono"; }
+  .tile h3 { font-size: 16px; font-weight: 600; margin: 4px 0 8px; }
+  .tile p { color: var(--muted-foreground); font-size: 14px; }
+  .tile .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+  .bits { display: flex; gap: 3px; }
+  .bits i { width: 8px; height: 8px; border: 1px solid var(--muted-foreground); }
+  .bits i.on { background: var(--foreground); border-color: var(--foreground); }
+  .tile .arrow { color: var(--link); }
+
+  /* lesson = brutalist doc */
+  .doc { display: grid; grid-template-columns: 160px 1fr; gap: 32px; }
+  .toc { font: 13px/2 "IBM Plex Mono"; color: var(--muted-foreground); border-right: 1px solid var(--border-subtle); }
+  .toc .here { color: var(--foreground); background: var(--highlight); color: var(--highlight-foreground); padding: 0 4px; }
+  .doc h2 { font: 600 14px "IBM Plex Mono"; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 12px; }
+  .doc p { margin-bottom: 16px; max-width: 60ch; }
+  mark { background: var(--highlight); color: var(--highlight-foreground); padding: 0 3px; }
+  code { font: 14px "IBM Plex Mono"; background: var(--card-hover); padding: 1px 4px; }
+  figure { position: relative; padding: 24px; margin: 8px 0 24px; background: var(--blueprint); color: var(--blueprint-foreground);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
+  figcaption { font: 11px "IBM Plex Mono"; color: var(--blueprint-muted); margin-top: 8px; letter-spacing: .08em; }
+
+  .q { background: var(--card); border-left: 3px solid var(--primary); padding: 24px; }
+  .q h3 { font-weight: 600; margin-bottom: 16px; }
+  .opt { display: flex; gap: 12px; padding: 12px; border-bottom: 1px solid var(--border-subtle); cursor: pointer; }
+  .opt:hover, .opt:has(:checked) { background: var(--card-hover); }
+  .opt:has(:checked) { box-shadow: inset 3px 0 var(--foreground); }
+  .opt input { accent-color: var(--primary); }
+  .q .btn { margin-top: 20px; }
+  .fb { margin-top: 12px; padding: 10px 14px; border-left: 3px solid; font-size: 14px; }
+  .ok { border-color: var(--success); color: var(--success); }
+  .no { border-color: var(--destructive); color: var(--destructive); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="qubit" viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor"><rect x="2" y="0" width="3" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="3"/><rect x="6" y="2" width="1" height="3"/><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="3" y="1" width="1" height="3"/><rect x="4" y="2" width="1" height="1"/></symbol></svg>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><svg class="mark"><use href="#qubit"/></svg>Quaggle</a>
+  <a class="active" href="#">Learn</a>
+  <a href="#">Courses</a>
+  <button onclick="document.documentElement.classList.toggle('dark')">light / dark</button>
+</div></header>
+
+<main class="wrap">
+  <div class="sheet">
+    <div class="titleblock"><div>QUAGGLE</div><div>SHEET 01 / 12</div><div>REV A · PROTOTYPE</div></div>
+    <span class="label">quantum computing // from zero</span>
+    <h1>Learn quantum<br>computing</h1>
+    <p>Short lessons, real questions, no maths degree needed. Start with one qubit and work up to your first algorithm.</p>
+    <a class="btn hl" href="#">Start learning <span>→</span></a>
+    <div class="dim">~ 10 min per lesson</div>
+  </div>
+
+  <section>
+    <div class="sec"><span class="pixel">01</span><span class="label">Learning paths</span></div>
+    <div class="grid">
+      <a class="tile" href="#"><span class="cat">intro</span><h3>Introduction to quantum</h3><p>Bits, qubits and why measuring changes things.</p><div class="foot"><span class="bits"><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><span class="cat">gates</span><h3>Quantum gates</h3><p>X, H and CNOT as moves on a state.</p><div class="foot"><span class="bits"><i></i><i></i><i></i><i></i><i></i></span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><span class="cat">algorithms</span><h3>First algorithms</h3><p>Deutsch–Jozsa and what speed-up means.</p><div class="foot"><span class="bits"><i></i><i></i><i></i></span><span class="arrow">→</span></div></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec"><span class="pixel">02</span><span class="label">Lesson 1 of 2 · intro</span></div>
+    <div class="doc">
+      <nav class="toc">1.1 Bits<br><span class="here">1.2 Qubits</span><br>1.3 Measuring<br>1.4 Check</nav>
+      <div>
+        <h2>1.2 Qubits</h2>
+        <p>A bit is <code>0</code> or <code>1</code>. A qubit can be in a <mark>superposition</mark> of both, until you measure it.</p>
+        <figure>
+          <svg viewBox="0 0 400 140" width="100%" height="140" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="200" cy="70" r="55"/><ellipse cx="200" cy="70" rx="55" ry="16" stroke-dasharray="4 4"/>
+            <line x1="200" y1="70" x2="238" y2="32"/><circle cx="238" cy="32" r="3" fill="currentColor"/>
+            <text x="194" y="8" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="11">|0⟩</text>
+            <text x="194" y="138" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="11">|1⟩</text>
+            <line x1="270" y1="70" x2="330" y2="70" stroke-dasharray="2 3"/><text x="336" y="74" fill="currentColor" stroke="none" font-family="IBM Plex Mono" font-size="11">state</text>
+          </svg>
+          <figcaption>FIG 1.2 // BLOCH SPHERE, ONE QUBIT</figcaption>
+        </figure>
+        <div class="q">
+          <span class="label" style="color:var(--muted-foreground)">check</span>
+          <h3>What does measuring a qubit in superposition give you?</h3>
+          <label class="opt"><input type="radio" name="a" checked> Always 0</label>
+          <label class="opt"><input type="radio" name="a"> 0 or 1, with some probability</label>
+          <label class="opt"><input type="radio" name="a"> Both at once</label>
+          <button class="btn">Check answer <span>→</span></button>
+          <div class="fb no">× Not quite, try again</div>
+          <div class="fb ok">✓ Correct</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

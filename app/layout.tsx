@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
-import { IBM_Plex_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const sans = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["300", "400", "600"], variable: "--font-sans" });
 const pixel = Silkscreen({ subsets: ["latin"], weight: "400", variable: "--font-pixel" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-plex-mono" });
 
@@ -13,14 +13,22 @@ export const metadata: Metadata = {
   description: "Learn quantum computing from zero",
 };
 
+const nav = "flex h-13 items-center text-sm hover:shadow-[inset_0_-3px_var(--primary)]";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn("font-sans", sans.variable, pixel.variable, mono.variable)}>
       <body>
-        <header className="border-b border-border">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-            <Link href="/" className="font-heading text-xl">Quaggle</Link>
-            <Link href="/courses" className="font-mono text-xs tracking-widest uppercase underline-offset-4 hover:underline">Courses</Link>
+        <header className="border-b border-foreground">
+          <div className="mx-auto flex max-w-5xl items-center gap-8 px-4">
+            <Link href="/" className="flex h-13 items-center gap-2 font-pixel text-xl">
+              {/* pixel qubit mark, 7x7 */}
+              <svg viewBox="0 0 7 7" className="size-5" shapeRendering="crispEdges" fill="currentColor" aria-hidden>
+                <path d="M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM3 1h1v3H3zM4 2h1v1H4z" />
+              </svg>
+              Quaggle
+            </Link>
+            <Link href="/courses" className={nav}>Courses</Link>
           </div>
         </header>
         {children}
