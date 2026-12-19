@@ -17,8 +17,8 @@ export default function Playground() {
 
       <section className="mb-12 border-t border-foreground pt-10">
         <SectionLabel n={1}>One qubit</SectionLabel>
-        <p className="max-w-2xl text-muted-foreground">Drag the point around the Bloch sphere, or press a gate to move it.</p>
-        <Qubit showGates />
+        <p className="max-w-2xl text-muted-foreground">Drag the point around the Bloch sphere, or press a gate to move it. S and T turn the phase: the point goes around the vertical axis.</p>
+        <Qubit showGates phase />
       </section>
 
       <section className="border-t border-foreground pt-10">

@@ -46,7 +46,7 @@ Courses pause until I've caught up with them myself. The site grows around them 
     - Sources for later: my bookmarks from the summer school Discord (a lot of links), and a GitHub repo where people compiled every resource shared in that Discord. Also fits the resources page.
 17. [x] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
 18. [x] Cleanup: footer's double "Resources" link removed and footer links to the current page scroll to the top, Bloch widget numbers fixed-width (no more rewrap/wobble while dragging), `app-map.md` naming every page and UI part
-19. [ ] 3D Bloch sphere with phase: complex amplitudes, the point moves over the whole sphere (not just the front circle), S/T gates turn it around the z axis. Topic: complex numbers in TS, 3D projection in SVG (or a library?)
+19. [x] 3D Bloch sphere with phase: complex amplitudes, the point moves over the whole sphere (not just the front circle), S/T gates turn it around the z axis. Topic: complex numbers in TS, 3D projection in SVG (or a library?)
 
 Noted, not now (2026-12-19, after the footer PR):
 - I go through every link on the resources page myself and filter/check them.
