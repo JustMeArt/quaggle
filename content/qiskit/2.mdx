@@ -1,0 +1,74 @@
+export const answers = { install: "qiskit", venv: "To keep this project's libraries separate" };
+
+# Installing Python and Qiskit
+
+Everything in this lesson happens in a **terminal**: a window where you type commands instead of clicking. On macOS it's the app called Terminal. On Windows, use PowerShell. On Linux, any terminal app.
+
+In the code boxes below, each line is one command. Type it (or copy it), then press Enter.
+
+## Step 1: Python
+
+Check whether Python is installed:
+
+```bash
+python3 --version
+```
+
+On Windows, type `py --version` instead. If it prints something like `Python 3.12.4`, you're set. Qiskit needs **3.10 or newer**.
+
+If you get an error, install Python from [python.org/downloads](https://www.python.org/downloads/). On Windows, tick **"Add python.exe to PATH"** in the installer. Then close the terminal, open a new one, and check again.
+
+## Step 2: a project folder with its own libraries
+
+Make a folder for this course and go into it:
+
+```bash
+mkdir quantum
+cd quantum
+```
+
+Now create a **virtual environment**: a folder (here called `.venv`) that holds the libraries for this project only. Without it, every Python project on your computer shares one pile of libraries, and sooner or later two projects need different versions of the same one.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows:
+
+```bash
+py -m venv .venv
+.venv\Scripts\activate
+```
+
+The second line **activates** it: your prompt now starts with `(.venv)`. From now on `python` and `pip` mean the ones inside this folder. In a new terminal window, `cd` into the folder and run the activate line again.
+
+## Step 3: Qiskit
+
+**pip** is Python's tool for downloading libraries. Install Qiskit with it:
+
+```bash
+pip install qiskit
+```
+
+It downloads Qiskit plus the libraries Qiskit itself uses, which takes a minute. Then check it worked:
+
+```bash
+python -c "import qiskit; print(qiskit.__version__)"
+```
+
+This runs a one-line Python program that loads Qiskit and prints its version number, something like `2.6.3`. If you see a number, Qiskit is installed.
+
+> **What this hides:** this course was written with Qiskit 2.6. Qiskit changed a lot between versions 0.x and 1.0, so code from old tutorials online often doesn't run any more. If an example you find uses `execute(...)` or `from qiskit import Aer`, it's from before 1.0.
+
+<Question id="install">
+  Fill in the command that installs Qiskit:
+
+  ```bash
+  pip install ___
+  ```
+</Question>
+
+<Question id="venv" options={["To make Python run faster", "To keep this project's libraries separate", "Qiskit only works inside one", "To connect to a quantum computer"]}>
+  Why create a virtual environment?
+</Question>

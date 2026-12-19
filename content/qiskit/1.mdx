@@ -1,0 +1,49 @@
+export const answers = { qiskit: "A Python library", circuit: "Left to right" };
+
+# From paper to code
+
+This course starts where the intro course ended. You should know what amplitudes are, what H, X and CNOT do, and how the Bell state 0.707|00⟩ + 0.707|11⟩ is built. If any of that is new, do the intro course first.
+
+By the end of this course you'll have built that same Bell state in real code, run it on your own computer, and read the results.
+
+## What Qiskit is
+
+**Qiskit** is a library for the programming language **Python**. A **library** is code someone else wrote that your program can use. Qiskit, made by IBM, lets you describe qubits and gates in a few lines of Python, then run them.
+
+"Run them" can mean two things:
+
+- a **simulator**: a normal program on your computer that does the amplitude maths from the intro course for you
+- a **real quantum computer**, reached over the internet
+
+This course uses the simulator. It's free, needs no account, and gives the same results a perfect quantum computer would.
+
+## Circuits
+
+In Qiskit, a set of qubits plus the gates you apply to them, in order, is called a **circuit**. Qiskit can draw one. Here is the Bell state from the intro course:
+
+```
+          ┌───┐
+q_0: ─────┤ X ├
+     ┌───┐└─┬─┘
+q_1: ┤ H ├──■──
+     └───┘
+```
+
+How to read it:
+
+- Each line is one qubit. `q_0` is qubit 0, `q_1` is qubit 1. Every qubit starts as |0⟩.
+- Time runs **left to right**. Gates further left happen first.
+- The box **H** on qubit 1 is the H gate.
+- The **■** on qubit 1, joined by a line to the **X** on qubit 0, is a CNOT: ■ marks the control, X marks the target that gets flipped.
+
+So this drawing says: H on qubit 1, then CNOT with control 1 and target 0. Exactly the two steps from the intro's entanglement lesson.
+
+> **What this hides:** the simulator does the maths for every amplitude, and the number of amplitudes doubles with every qubit (intro lesson 8). Around 30 qubits that's more than a laptop's memory holds. That limit is one reason real quantum computers exist.
+
+<Question id="qiskit" options={["A quantum computer", "A Python library", "A programming language", "A gate"]}>
+  What is Qiskit?
+</Question>
+
+<Question id="circuit" options={["Left to right", "Right to left", "Top to bottom", "All at once"]}>
+  In a circuit drawing, which way does time run?
+</Question>

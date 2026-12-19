@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import { Question } from "@/app/ui/question";
+import { cn } from "@/lib/utils";
 
 // lessons = brutalist docs: thin headline, mono section heads with a hard line, highlighter for key terms
 const components: MDXComponents = {
@@ -10,7 +11,8 @@ const components: MDXComponents = {
   strong: (props) => <strong className="bg-highlight px-1 font-semibold text-highlight-foreground" {...props} />,
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,
   // worked calculations: ``` blocks; the inner <code> drops its own background
-  pre: (props) => <pre className="my-6 max-w-[65ch] overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono text-sm leading-relaxed [&_code]:bg-transparent [&_code]:p-0" {...props} />,
+  // Shiki gives highlighted blocks their own class, so merge instead of letting it replace ours
+  pre: ({ className, ...props }) => <pre className={cn("my-6 max-w-[65ch] overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono text-sm leading-relaxed [&_code]:bg-transparent [&_code]:p-0", className)} {...props} />,
   ul: (props) => <ul className="my-4 max-w-[65ch] list-disc space-y-1.5 pl-6 leading-relaxed" {...props} />,
   ol: (props) => <ol className="my-4 max-w-[65ch] list-decimal space-y-1.5 pl-6 leading-relaxed" {...props} />,
   // "what this hides" notes

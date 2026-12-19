@@ -1,0 +1,74 @@
+export const answers = { gate_h: "h", control: "1" };
+
+# Building the Bell state
+
+Time to write the circuit from lesson 1. In your `quantum` folder, create a file called `bell.py` with any text editor and put this in it:
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+qc = QuantumCircuit(2)
+qc.h(1)
+qc.cx(1, 0)
+
+print(qc)
+print(Statevector(qc))
+```
+
+Run it from the terminal (with the virtual environment active):
+
+```bash
+python bell.py
+```
+
+## Line by line
+
+- `from qiskit import QuantumCircuit` loads the part of Qiskit that builds circuits. `Statevector` is the part that does the amplitude maths.
+- `qc = QuantumCircuit(2)` makes a circuit with **2 qubits**, both starting as |0⟩. `qc` is just a name; you could call it anything.
+- `qc.h(1)` adds an **H gate on qubit 1**. The number in the brackets says which qubit.
+- `qc.cx(1, 0)` adds a **CNOT**. Qiskit calls it `cx`, for "controlled X". The first number is the **control**, the second the **target**.
+- `print(qc)` draws the circuit, the drawing from lesson 1.
+
+Each gate is a line, in the order they happen. Writing the circuit is just writing down the steps from the intro's entanglement lesson.
+
+## The amplitudes
+
+The last line prints the amplitudes:
+
+```
+Statevector([0.70710678+0.j, 0.        +0.j, 0.        +0.j,
+             0.70710678+0.j],
+            dims=(2, 2))
+```
+
+There are four numbers, one per pattern, in the order **00, 01, 10, 11**:
+
+```
+|00⟩: 0.707
+|01⟩: 0
+|10⟩: 0
+|11⟩: 0.707
+```
+
+That's 0.707|00⟩ + 0.707|11⟩, the Bell state, worked out for you. Qiskit prints more digits: 0.70710678 is the 0.707 from intro lesson 2.
+
+Qiskit numbers the qubits the same way the intro course did: **qubit 0 is the rightmost digit** of a pattern. So in `10`, qubit 1 is 1 and qubit 0 is 0.
+
+> **What this hides:** each number has a `+0.j` on the end. Amplitudes can be **complex numbers**, which have a second part, and `j` is how Python writes it. Every circuit in this course keeps that second part at 0, so you can ignore it. It matters for a gate family the intro didn't cover, and a later course explains it.
+
+> **What this hides, too:** `Statevector` shows you the amplitudes because it's a simulation. A real quantum computer can't do this. As intro lesson 5 said, measuring only ever gives you a pattern. The next lesson does it the real way.
+
+<Question id="gate_h">
+  Fill in the gate that puts qubit 1 into superposition (type only the missing part):
+
+  ```python
+  qc = QuantumCircuit(2)
+  qc.___(1)
+  qc.cx(1, 0)
+  ```
+</Question>
+
+<Question id="control">
+  In `qc.cx(1, 0)`, which qubit is the control? (Type a number.)
+</Question>

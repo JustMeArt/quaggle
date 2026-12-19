@@ -1,0 +1,69 @@
+export const answers = { no_h: "{'00': 1000}", x_first: "11", h_only: "00 and 10" };
+
+# Predict, then run
+
+You can now write a circuit, run it, and read the counts. The best way to get used to it is to change the circuit, **predict the counts on paper first**, then run it and check. Each example below changes one thing in `bell.py`. Only the gate lines are shown; the rest stays the same.
+
+## No H
+
+```python
+qc.cx(1, 0)
+qc.measure_all()
+```
+
+Both qubits start as |0⟩. The control is 0, so CNOT does nothing. The state stays |00⟩, which has probability 1:
+
+```
+{'00': 1000}
+```
+
+Every shot gives `00`. No randomness at all, because there is no superposition.
+
+## X instead of H
+
+```python
+qc.x(1)
+qc.cx(1, 0)
+qc.measure_all()
+```
+
+X flips qubit 1, giving |10⟩. Now the control is 1, so CNOT flips qubit 0: |11⟩. Every shot:
+
+```
+{'11': 1000}
+```
+
+## H, but no CNOT
+
+```python
+qc.h(1)
+qc.measure_all()
+```
+
+H puts qubit 1 into 0.707|0⟩ + 0.707|1⟩. Qubit 0 stays 0. Together: 0.707|00⟩ + 0.707|10⟩. Qubit 1 is a fair coin, qubit 0 is always 0:
+
+```
+{'10': 509, '00': 491}
+```
+
+Remember that qubit 1 is the **left** digit: `10` means qubit 1 gave 1 and qubit 0 gave 0. This is lesson 8's kind of state from the intro: each qubit has its own state, nothing is entangled.
+
+## What you can do now
+
+You've installed Python and Qiskit, built the Bell state in code, looked at its amplitudes, and run it 1000 times. That's the whole loop of quantum programming: **write a circuit, run it many times, read the counts.** Every bigger algorithm is the same loop with more qubits and more gates.
+
+Try your own changes: put H on both qubits, or CNOT the other way round with `qc.cx(0, 1)`. Work out the counts first, then run it.
+
+> **What this hides:** to run on real IBM hardware you need a free IBM Quantum account and one more library, `qiskit-ibm-runtime`. The circuit code stays the same; only the line that picks the sampler changes. IBM's own guide walks through it at [quantum.cloud.ibm.com/docs](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/hello-world).
+
+<Question id="no_h" options={["{'00': 1000}", "{'00': 500, '11': 500}", "{'11': 1000}", "{'01': 1000}"]}>
+  The circuit has only `qc.cx(1, 0)` and `qc.measure_all()`, run with 1000 shots. Which counts do you get?
+</Question>
+
+<Question id="x_first">
+  The circuit is `qc.x(1)`, then `qc.cx(1, 0)`, then `qc.measure_all()`. Which pattern does every shot give? (Type two digits.)
+</Question>
+
+<Question id="h_only" options={["00 and 11", "00 and 10", "00 and 01", "Only 10"]}>
+  The circuit is just `qc.h(1)` and `qc.measure_all()`. Which patterns show up in the counts?
+</Question>

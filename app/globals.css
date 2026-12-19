@@ -153,3 +153,8 @@
     @apply font-sans;
     }
 }
+/* Shiki code colours (next.config.ts): one variable per theme, the system setting picks */
+.shiki span { color: var(--shiki-light); }
+@media (prefers-color-scheme: dark) {
+  .shiki span { color: var(--shiki-dark); }
+}

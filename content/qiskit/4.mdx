@@ -1,0 +1,76 @@
+export const answers = { shots: "shots", never: "01 and 10" };
+
+# Measuring and counting
+
+On a real quantum computer you can't read amplitudes. You measure, get one pattern, and the state is gone. To learn the probabilities you build the same state many times and count the results (intro lesson 5). Qiskit does exactly that.
+
+## The code
+
+Change `bell.py` to this:
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+qc = QuantumCircuit(2)
+qc.h(1)
+qc.cx(1, 0)
+qc.measure_all()
+
+print(qc)
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.meas.get_counts())
+```
+
+Run it again with `python bell.py`.
+
+## Line by line
+
+- `qc.measure_all()` adds a **measurement** to every qubit at the end of the circuit.
+- `StatevectorSampler()` is the simulator. A **sampler** runs a circuit and returns measured patterns, like a real quantum computer would.
+- `.run([qc], shots=1000)` runs the circuit **1000 times**. Each run is called a **shot**: build the state, measure it, write down the pattern, start over. The square brackets are a Python list, because you can hand it several circuits at once. We hand it one.
+- `.result()` waits until the runs are done and returns the results.
+- `result[0]` is the result of the first (and only) circuit. `.data.meas` is what the measurements recorded, and `.get_counts()` counts how often each pattern came up.
+
+## The drawing
+
+The circuit drawing now has measurements at the end:
+
+```
+             ┌───┐ ░ ┌─┐
+   q_0: ─────┤ X ├─░─┤M├───
+        ┌───┐└─┬─┘ ░ └╥┘┌─┐
+   q_1: ┤ H ├──■───░──╫─┤M├
+        └───┘      ░  ║ └╥┘
+meas: 2/══════════════╩══╩═
+                      0  1
+```
+
+Each **M** box is a measurement. The double line at the bottom, `meas`, holds the results as normal bits. The `░` is a barrier: it only marks where the gates end and measuring starts.
+
+## The counts
+
+The last line prints something like:
+
+```
+{'11': 517, '00': 483}
+```
+
+Out of 1000 shots, 517 gave `11` and 483 gave `00`. That's the Bell state at work: both qubits always agree, and each of the two patterns comes up about half the time. **01 and 10 never show up**, because their amplitude is 0.
+
+Run it again and you'll get different numbers, maybe 496 and 504. Each shot is random, so the counts only come out near 500 each, not exactly. The more shots, the closer the fractions get to 0.5.
+
+> **What this hides:** a real quantum computer makes errors, so on real hardware a few `01` and `10` results do show up. The simulator is perfect, so it never makes them.
+
+<Question id="shots">
+  Fill in the missing name so the circuit runs 1000 times (type only the missing part):
+
+  ```python
+  result = StatevectorSampler().run([qc], ___=1000).result()
+  ```
+</Question>
+
+<Question id="never" options={["00 and 11", "01 and 10", "Only 00", "None, all four show up"]}>
+  Running the Bell circuit 1000 times on the simulator, which patterns never appear in the counts?
+</Question>

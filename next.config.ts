@@ -17,4 +17,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createMDX()(nextConfig);
+// Code blocks with a language (```python) are coloured at build time by Shiki: no JS reaches the browser.
+// Plugin by name, options plain JSON: Turbopack is Rust and can't take JS functions.
+// defaultColor false = colours only as --shiki-light/--shiki-dark variables, globals.css picks one.
+export default createMDX({
+  options: {
+    rehypePlugins: [["@shikijs/rehype", { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }]],
+  },
+})(nextConfig);
