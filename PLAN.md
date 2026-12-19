@@ -35,5 +35,15 @@ Quaggle is one friendly place that gets the idea across without scaring anyone. 
 11. [x] Tests + CI: Vitest for the simulator and the answer checks, GitHub Actions on every PR. Topic: testing in JS compared with C
 12. [x] Course 3 (`quantum-algorithms`): phase and Dirac notation, then Deutsch-Jozsa and Bernstein-Vazirani (order of quantum-plan.md), with widgets on the reading pages and Qiskit exercises to run locally
 
+## v3: more than courses
+
+Courses pause until I've caught up with them myself. The site grows around them instead: places to look things up, play, and read. Articles follow my own learning (the March topics in quantum-plan.md), and I read each one before it goes up.
+
+13. [x] Footer like IBM Learning's (Learn, Additional resources, Project) + an articles route (`app/articles/<slug>/page.mdx`), first article "What is a quantum computer?" (placeholder for now). Topic: MDX files as pages (`pageExtensions`), layouts
+14. [ ] Resources page: curated links with one line each (watch, read, do), grouped by level; the footer's resources column points to it
+15. [ ] Playground page: the Bloch sphere and circuit playground on their own, outside lessons
+16. [ ] Articles: what a quantum computer is (fill in the placeholder), ways to picture a qubit, physical vs logical qubits, simulator vs real hardware, hardware platforms, where things stand (dated), how to read a quantum paper (with a walk through one real paper). An `/articles` index once there are a few
+17. [ ] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
+
 Carried over: design references, `/design-bench`. Maybe later: a profile page (progress + certificates), circuit questions checked by the simulator, Qiskit in the browser (Pyodide), a hardware and noise course.
 Still out: forums, payments, leaderboards.

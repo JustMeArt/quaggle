@@ -12,6 +12,7 @@ const components: MDXComponents = {
   h1: (props) => <h1 className="mb-6 text-3xl font-light sm:text-4xl" {...props} />,
   h2: (props) => <h2 className="mt-12 mb-4 border-b border-foreground pb-1.5 font-mono text-sm font-semibold tracking-widest uppercase" {...props} />,
   p: (props) => <p className="my-4 max-w-[65ch] leading-relaxed" {...props} />,
+  a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
   strong: (props) => <strong className="bg-highlight px-1 font-semibold text-highlight-foreground" {...props} />,
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,
   // worked calculations: ``` blocks; the inner <code> drops its own background
