@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { courses } from "@/content/courses";
-
+import { SectionLabel } from "@/app/ui/section";
 
 type Params = Promise<{ course: string; page: string }>;
 
@@ -11,7 +11,7 @@ type Params = Promise<{ course: string; page: string }>;
 // to one link, so navigation between lessons can't be instant.
 export default function Page({ params }: { params: Params }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <main className="mx-auto max-w-5xl px-4 py-12">
       <Suspense fallback={<p>Loading lesson…</p>}>
         <Lesson params={params} />
       </Suspense>
@@ -32,22 +32,37 @@ async function Lesson({ params }: { params: Params }) {
   const i = lessons.indexOf(page);
   const prev = lessons[i - 1];
   const next = lessons[i + 1];
-  const link = buttonVariants({ variant: "outline", className: "font-mono tracking-widest uppercase" });
+  const link = buttonVariants({ variant: "outline", className: "h-11 border-input px-4" });
 
   return (
     <>
-      <p className="mb-6 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+      <SectionLabel n={i + 1}>
         <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {course} / lesson {i + 1} of {lessons.length}
-      </p>
-      <Content />
-      <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
-        {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}
-        {next ? (
-          <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "font-mono tracking-widest uppercase" })}>Lesson {i + 2} →</Link>
-        ) : (
-          <Link href="/courses" className={link}>All courses</Link>
-        )}
-      </nav>
+      </SectionLabel>
+      <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[10rem_1fr]">
+        <nav className="hidden font-mono text-sm leading-loose text-muted-foreground md:block md:border-r md:border-border">
+          {lessons.map((l, j) => (
+            <Link
+              key={l}
+              href={`/courses/${course}/${l}`}
+              className={j === i ? "block w-fit bg-highlight px-1 text-highlight-foreground" : "block px-1 hover:text-foreground"}
+            >
+              Lesson {j + 1}
+            </Link>
+          ))}
+        </nav>
+        <div>
+          <Content />
+          <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
+            {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}
+            {next ? (
+              <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "h-11 min-w-44 justify-between px-4" })}>Lesson {i + 2} <span aria-hidden>→</span></Link>
+            ) : (
+              <Link href="/courses" className={link}>All courses</Link>
+            )}
+          </nav>
+        </div>
+      </div>
     </>
   );
 }
