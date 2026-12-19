@@ -13,6 +13,7 @@ const columns = [
       { href: "/articles/what-is-a-quantum-computer", label: "What is a quantum computer?" },
       { href: "/playground", label: "Playground" },
       { href: "/resources", label: "Resources" },
+      { href: "/glossary", label: "Glossary" },
     ],
   },
   {
