@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="/*MODE*/">
+<head>
+<meta charset="utf-8">
+<title>Judge test page</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Fixed test page for the judge. Only the tokens change per candidate (inserted below).
+   Structure and fonts are fixed (decided: window cards, see notes.md). */
+/*TOKENS*/
+:root {
+  --blueprint-muted: color-mix(in srgb, var(--blueprint-foreground) 70%, var(--blueprint));
+  --blueprint-grid: color-mix(in srgb, var(--blueprint-foreground) 14%, transparent);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--foreground); background: var(--background); font: 17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+.pixel { font-family: "Silkscreen", monospace; font-weight: 400; }
+.label { font: 12px/1.4 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; }
+.logo { font-size: 22px; }
+.bits { display: grid; grid-template-columns: repeat(auto-fill, 20px); height: 60px; overflow: hidden; border-block: 1px solid var(--border); }
+.bits span { height: 20px; display: grid; place-items: center; font: 11px "IBM Plex Mono", monospace; }
+.bits .on { background: var(--foreground); color: var(--background); }
+.section { display: inline-flex; border: 1px solid var(--border); margin-top: 40px; }
+.section > * { padding: 4px 10px; }
+.section b { border-inline: 1px solid var(--border); font-weight: 600; }
+h1 { font-size: 56px; line-height: 1.05; margin: 16px 0; }
+.lede { max-width: 580px; color: var(--muted-foreground); margin: 0; }
+h2 { font: 600 13px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; margin: 48px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.window { border: 1px solid var(--border); background: var(--card); color: var(--card-foreground); border-radius: var(--radius); margin-top: 24px; overflow: hidden; }
+.titlebar { display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px; border-bottom: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); }
+.titlebar .name { flex: 1; }
+.titlebar .btn-box { width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid var(--primary-foreground); font: 13px/1 "IBM Plex Mono", monospace; }
+.window .body { padding: 18px 20px 20px; }
+.blueprint { position: relative; background-color: var(--blueprint); color: var(--blueprint-foreground);
+  background-image: linear-gradient(var(--blueprint-grid) 1px, transparent 1px), linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+  background-size: 16px 16px; padding: 28px 20px; }
+.blueprint .label { color: var(--blueprint-muted); }
+.blueprint svg { display: block; width: 100%; max-width: 520px; margin: 12px auto 0; }
+.q { font-weight: 600; margin: 0 0 8px; }
+.option { display: flex; gap: 10px; align-items: center; border: 1px solid var(--input); padding: 8px 12px; margin-top: -1px; }
+.option.checked { background: var(--primary); color: var(--primary-foreground); }
+.option.hover { background: var(--accent); color: var(--accent-foreground); }
+.dot { width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 50%; }
+.checked .dot { background: currentColor; }
+.actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.btn { padding: 8px 18px; background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--border); border-radius: var(--radius); }
+.btn.outline { background: transparent; color: var(--foreground); }
+.ok { background: var(--success); color: var(--background); padding: 4px 10px; }
+.no { border: 1px dashed var(--destructive); color: var(--destructive); padding: 3px 10px; }
+.modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.modules p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 15px; }
+.modules .title { font-weight: 600; margin-top: 6px; }
+.muted-box { background: var(--muted); color: var(--muted-foreground); padding: 12px 16px; margin-top: 24px; border: 1px solid var(--border); }
+.input { border: 1px solid var(--input); padding: 8px 12px; background: var(--background); color: var(--muted-foreground); margin-top: 12px; outline: 2px solid var(--ring); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="logo pixel">Quaggle</div><div class="label">/*NAME*/</div></header>
+<div class="bits" aria-hidden="true">/*BITS*/</div>
+<main class="wrap">
+  <div class="section label"><span>Lesson</span><b>03</b><span>// Measuring a qubit</span></div>
+  <h1 class="pixel">A qubit is not a bit.</h1>
+  <p class="lede">A bit is 0 or 1. A qubit is a pair of numbers, one for 0 and one for 1. Measure it and you get 0 or 1, with chances set by those numbers.</p>
+
+  <div class="window">
+    <div class="titlebar label"><span class="name">circuit_01.qc</span><span class="btn-box">+</span><span class="btn-box">×</span></div>
+    <div class="blueprint">
+      <div class="label">Fig. 1 // One qubit, one gate, one measurement</div>
+      <svg viewBox="0 0 520 100" fill="none" stroke="currentColor" stroke-width="1.5" font-family="IBM Plex Mono, monospace">
+        <text x="10" y="56" fill="currentColor" stroke="none" font-size="18">|0⟩</text>
+        <line x1="56" y1="50" x2="200" y2="50"/><rect x="200" y="26" width="48" height="48"/>
+        <text x="216" y="57" fill="currentColor" stroke="none" font-size="20">H</text>
+        <line x1="248" y1="50" x2="380" y2="50"/><rect x="380" y="26" width="56" height="48"/>
+        <path d="M390 62 a18 18 0 0 1 36 0"/><line x1="408" y1="62" x2="422" y2="38"/>
+        <line x1="436" y1="48" x2="510" y2="48"/><line x1="436" y1="52" x2="510" y2="52"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar label"><span class="name">question_02</span><span class="btn-box">+</span><span class="btn-box">×</span></div>
+    <div class="body">
+      <p class="q">You measure |0⟩ without the H gate. What do you get?</p>
+      <div class="option checked"><span class="dot"></span> Always 0</div>
+      <div class="option hover"><span class="dot"></span> Always 1 (hover)</div>
+      <div class="option"><span class="dot"></span> 0 or 1, half the time each</div>
+      <div class="actions"><span class="btn label">Check</span><span class="btn outline label">Hint</span><span class="ok label">✓ Correct</span><span class="no label">× Not quite</span></div>
+      <div class="input label">Fill in the blank (focused)</div>
+    </div>
+  </div>
+
+  <h2>Modules</h2>
+  <div class="modules">
+    <div class="window"><div class="titlebar label"><span class="name">01 · Basics</span><span class="btn-box">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Quantum states</div><div class="title">Superposition</div><p>How one qubit holds a chance for 0 and for 1.</p></div></div>
+    <div class="window"><div class="titlebar label"><span class="name">02 · Gates</span><span class="btn-box">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Circuits</div><div class="title">The H gate</div><p>Turn a sure 0 into a coin flip, and back.</p></div></div>
+    <div class="window"><div class="titlebar label"><span class="name">03 · Two qubits</span><span class="btn-box">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Entanglement</div><div class="title">CNOT</div><p>Make two qubits agree, every time.</p></div></div>
+  </div>
+  <div class="muted-box">Muted surface: a note or a locked lesson.</div>
+  <div style="height:48px"></div>
+</main>
+</body>
+</html>

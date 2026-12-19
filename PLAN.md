@@ -14,8 +14,8 @@ Separate sub-project/thread: design system (finder/filter/judge agent workflow v
    - [x] Background: shadcn theming, subagents vs skills (token-auditor experiment)
    - [ ] References: 3-5 sites, screenshots + one line each in design/references/
    - [x] Install shadcn/ui
-   - [ ] Finder / filter / judge agents, run them
-   - [ ] Single agent on the same input, compare
+   - [x] Finder / filter / judge agents, run them
+   - [x] Single agent on the same input, compare (first round, see design/benchmarks.md)
    - [ ] Apply winning tokens (+ success token), restyle home, lesson, question
 
 Out of v1: running visitor code, leaderboards, forums, payments, final exam.
