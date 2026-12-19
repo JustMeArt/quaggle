@@ -1,10 +1,9 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { buttonVariants } from "@/components/ui/button";
+import { courses } from "@/content/courses";
 
-// ponytail: hand-kept list, read content/ with fs in generateStaticParams once courses grow
-const courses: Record<string, string[]> = {
-  intro: ["1", "2"],
-};
 
 type Params = Promise<{ course: string; page: string }>;
 
@@ -29,7 +28,28 @@ async function Lesson({ params }: { params: Params }) {
   }
 
   const { default: Content } = await import(`@/content/${course}/${page}.mdx`);
-  return <Content />;
+  const lessons = courses[course];
+  const i = lessons.indexOf(page);
+  const prev = lessons[i - 1];
+  const next = lessons[i + 1];
+  const link = buttonVariants({ variant: "outline", className: "font-mono tracking-widest uppercase" });
+
+  return (
+    <>
+      <p className="mb-6 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+        <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {course} / lesson {i + 1} of {lessons.length}
+      </p>
+      <Content />
+      <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
+        {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}
+        {next ? (
+          <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "font-mono tracking-widest uppercase" })}>Lesson {i + 2} →</Link>
+        ) : (
+          <Link href="/courses" className={link}>All courses</Link>
+        )}
+      </nav>
+    </>
+  );
 }
 
 export function generateStaticParams() {
