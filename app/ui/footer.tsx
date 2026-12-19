@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Code, FileText, Play } from "lucide-react";
 import { levels } from "@/lib/resources";
+import { FooterLink } from "@/app/ui/footer-link";
 
 const icons = { watch: Play, read: FileText, do: Code };
 const featured = levels.flatMap((l) => l.links).filter((l) => l.featured);
@@ -12,7 +12,6 @@ const columns = [
       { href: "/courses", label: "Courses" },
       { href: "/articles", label: "Articles" },
       { href: "/playground", label: "Playground" },
-      { href: "/resources", label: "Resources" },
       { href: "/glossary", label: "Glossary" },
     ],
   },
@@ -32,9 +31,9 @@ export function Footer() {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-8">
           <div>
             <p className="text-2xl font-light">Build circuits</p>
-            <Link href="/playground" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
+            <FooterLink href="/playground" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
               Open the playground <span aria-hidden>→</span>
-            </Link>
+            </FooterLink>
           </div>
           <CircuitDrawing />
         </div>
@@ -66,9 +65,9 @@ export function Footer() {
                 );
               })}
             </ul>
-            <Link href="/resources" className="mt-5 inline-block text-sm text-link hover:underline">
+            <FooterLink href="/resources" className="mt-5 inline-block text-sm text-link hover:underline">
               All resources <span aria-hidden>→</span>
-            </Link>
+            </FooterLink>
           </section>
 
           {columns.map(({ title, links }) => (
@@ -78,7 +77,7 @@ export function Footer() {
                 {links.map(({ href, label }) => (
                   <li key={href}>
                     {href.startsWith("/") ? (
-                      <Link href={href} className="hover:text-foreground hover:underline">{label}</Link>
+                      <FooterLink href={href} className="hover:text-foreground hover:underline">{label}</FooterLink>
                     ) : (
                       <a href={href} className="hover:text-foreground hover:underline">
                         {label} <span aria-hidden>↗</span>

@@ -1,0 +1,55 @@
+# App map
+
+What each page and UI part is called, and where it lives. Use these names when asking for a change ("the cover sheet", "the build band").
+
+## Every page
+
+| Part | What it is | File |
+|---|---|---|
+| Header | Pixel logo, "Courses" link, sign-in button | `app/layout.tsx` |
+| Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
+| Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
+| Build band | Blue blueprint strip, "Build circuits", decorative circuit drawing | `app/ui/footer.tsx` (`CircuitDrawing`) |
+| Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
+| Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
+| Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |
+| Section label | Pixel number + uppercase mono label ("01 LEARNING PATHS") | `app/ui/section.tsx` (`SectionLabel`) |
+| 404 page | | `app/not-found.tsx` |
+
+## Pages
+
+| URL | Parts | File |
+|---|---|---|
+| `/` | Cover sheet (blueprint hero with corner brackets, title block "SHEET 01", "Start learning" button), Learning paths | `app/page.tsx` |
+| `/courses` | Course tiles | `app/courses/page.tsx` |
+| `/courses/<course>/<n>` | Breadcrumb label, lesson sidebar (with ✓ ticks), lesson body, prev/next buttons | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
+| `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
+| `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
+| `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |
+| `/articles/<slug>` | One article, shared frame | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
+| `/playground` | Bloch sphere + circuit playground | `app/playground/page.tsx` |
+| `/resources` | Curated links by level | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/glossary` | Every course term, linked to its lesson | `app/glossary/page.tsx`, data in `lib/glossary.ts` |
+
+## Shared pieces
+
+| Part | What it is | File |
+|---|---|---|
+| Course tiles | IBM-style tiles with question pixels (one square per question, filled when solved) | `app/ui/section.tsx` (`CourseTiles`, `QuestionPixels`) |
+| Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
+| Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars | `app/ui/qubit.tsx` |
+| Circuit playground (`<Circuit>`) | Place H/X/CNOT on 2-3 qubits, see every amplitude | `app/ui/circuit.tsx` |
+| Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
+| Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
+| MDX components | Which tags lessons and articles can use | `mdx-components.tsx` |
+
+## Behind the pages
+
+| What | File |
+|---|---|
+| Colours, fonts, `blueprint-grid` | `app/globals.css` |
+| Simulator (`applyGate`, gates) | `lib/sim.ts` |
+| Course list (one folder in `content/` = one course) | `content/courses.ts` |
+| Progress and solved questions | `lib/progress.ts` |
+| Login (Better Auth) | `lib/auth.ts`, `lib/auth-client.ts`, `app/api/auth/[...all]/route.ts` |
+| Database schema | `db/` |
