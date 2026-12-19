@@ -31,7 +31,7 @@ Quaggle is one friendly place that gets the idea across without scaring anyone. 
 
 8. [x] Qiskit course: install Python + Qiskit locally, build and run the Bell state, read the counts. Lessons show Qiskit code, question pages fill in the blanks in code (`qc.__(0)`). Topic: syntax highlighting for code in MDX, writing a course that starts from the intro
 9. [x] Bloch sphere: one qubit, drag the point and watch the amplitudes and probabilities change; gate buttons (X, H, Z) move it. Used inside intro lessons. Topic: client components (`"use client"`), React state, drawing with SVG
-10. [ ] Circuit playground: the C `applyGate` simulator ported to TypeScript, place H/X/CNOT on 2-3 qubits, see the amplitudes. Topic: a plain TS module shared by browser and server
+10. [x] Circuit playground: the C `applyGate` simulator ported to TypeScript, place H/X/CNOT on 2-3 qubits, see the amplitudes. Topic: a plain TS module shared by browser and server
 11. [ ] Tests + CI: Vitest for the simulator and the answer checks, GitHub Actions on every PR. Topic: testing in JS compared with C
 12. [ ] Course 3: phase and Dirac notation, then Deutsch-Jozsa and Bernstein-Vazirani (order of quantum-plan.md), with widgets on the reading pages and Qiskit exercises to run locally
 

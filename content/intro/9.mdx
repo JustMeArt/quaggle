@@ -35,6 +35,14 @@ The 0.8 moved from 10 to 11, because in that part the control was 1. The 0.6 sta
 
 Note what happened in the example: the control qubit was in a superposition, so the target was flipped in one part and not in the other. The next lesson shows what that does.
 
+## Try it
+
+A circuit playground: pick a gate, then click a qubit's wire to add it. The table shows all four amplitudes after every gate. For CNOT, click the control's wire first, then the target's.
+
+Put X on q1 to get |10⟩, then add CNOT with control q1 and target q0: the amplitude moves to |11⟩. Press Clear and add only the CNOT: nothing changes, because the control is 0.
+
+<Circuit />
+
 <Question id="cnot10" options={["|10⟩", "|11⟩", "|00⟩", "|01⟩"]}>
   CNOT with control qubit 1 and target qubit 0. What does it turn |10⟩ into?
 </Question>

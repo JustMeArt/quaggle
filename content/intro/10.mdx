@@ -22,6 +22,10 @@ Start with |00⟩.
 
 This is called a **Bell state**, after the physicist John Bell.
 
+Build it yourself: H on q1, then CNOT with control q1 and target q0.
+
+<Circuit />
+
 ## Measuring it
 
 Square the amplitudes: 00 with probability 0.5, 11 with probability 0.5. The patterns **01 and 10 have amplitude 0, so they never happen.**
@@ -38,6 +42,12 @@ The Bell state can't be split like that. There is no state for qubit 1 alone and
 
 - **It's not just two coins glued to match.** Two coins set up beforehand to show the same side would also always agree. Experiments (the Bell tests, which won the 2022 Nobel Prize in Physics) show that entangled qubits produce correlations no such pre-agreed plan can explain. Why exactly needs more than this course covers.
 - **It can't send messages faster than light.** Each person only sees random 0s and 1s. The agreement only shows up when they compare results afterwards, which needs a normal, slower-than-light message.
+
+## Three qubits
+
+The same trick works with more qubits. Put H on q2, then CNOT from q2 to q1, then CNOT from q1 to q0. Only |000⟩ and |111⟩ are left: all three qubits always agree.
+
+<Circuit qubits={3} />
 
 ## What you know now
 

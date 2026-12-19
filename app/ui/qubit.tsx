@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { applyGate, fmt, H, X, Z } from "@/lib/sim";
 
 // One qubit a|0⟩ + b|1⟩ with real amplitudes, drawn on the Bloch sphere seen from the front.
 // Real amplitudes only reach this front circle; the depth direction is phase (complex numbers, a later course).
@@ -10,18 +11,10 @@ const R = 90;
 const C = 110; // centre of the drawing
 const PAD = 24; // room for the |+⟩ and |−⟩ labels at the sides
 
-// the rules from lesson 6, plus Z
-const gates = {
-  X: (a: number, b: number) => [b, a],
-  H: (a: number, b: number) => [Math.SQRT1_2 * (a + b), Math.SQRT1_2 * (a - b)],
-  Z: (a: number, b: number) => [a, -b],
-} as const;
-
-// at most 3 decimals like the lessons (0.707, 1, 0.6), real minus sign, no "-0"
-const fmt = (x: number) => (Math.abs(x) < 0.0005 ? "0" : String(Number(x.toFixed(3))).replace("-", "−"));
+const gates = { X, H, Z };
 
 export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number; b?: number; showGates?: boolean }) {
-  const [[a, b], setState] = useState<readonly number[]>([a0, b0]);
+  const [[a, b], setState] = useState<number[]>([a0, b0]);
   const [dragging, setDragging] = useState(false);
 
   const t = 2 * Math.atan2(b, a);
@@ -104,7 +97,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
         <div className="flex flex-wrap gap-2">
           {showGates &&
             Object.entries(gates).map(([name, gate]) => (
-              <Button key={name} variant="outline" onClick={() => setState(gate(a, b))}>
+              <Button key={name} variant="outline" onClick={() => setState(applyGate([a, b], 0, gate))}>
                 {name}
               </Button>
             ))}

@@ -1,10 +1,12 @@
 import type { MDXComponents } from "mdx/types";
+import { Circuit } from "@/app/ui/circuit";
 import { Question } from "@/app/ui/question";
 import { Qubit } from "@/app/ui/qubit";
 import { cn } from "@/lib/utils";
 
 // lessons = brutalist docs: thin headline, mono section heads with a hard line, highlighter for key terms
 const components: MDXComponents = {
+  Circuit,
   Question,
   Qubit,
   h1: (props) => <h1 className="mb-6 text-3xl font-light sm:text-4xl" {...props} />,
