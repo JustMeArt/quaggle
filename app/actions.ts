@@ -8,10 +8,9 @@ import { refresh } from "next/cache";
 import { courses } from "@/content/courses";
 import { auth } from "@/lib/auth";
 import { isCourseComplete, lessonAnswers } from "@/lib/progress";
+import { isCorrect } from "@/lib/check";
 
 type Result = { correct: boolean; answer: string };
-
-const normalize = (s: string) => s.trim().toLowerCase();
 
 export async function checkAnswer(
   _prevState: Result | null,
@@ -31,7 +30,7 @@ export async function checkAnswer(
   const answers: Record<string, string> = Object.assign({}, ...Object.values(await lessonAnswers(course)));
   if (!Object.hasOwn(answers, id)) return { correct: false, answer };
 
-  const correct = normalize(answer) === normalize(answers[id]);
+  const correct = isCorrect(answer, answers[id]);
 
   // logged out: still check the answer, just don't save it
   const session = await auth.api.getSession({ headers: await headers() });
