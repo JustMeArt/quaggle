@@ -4,6 +4,7 @@ import "./globals.css";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { AuthButton } from "@/app/ui/auth-button";
+import { Footer } from "@/app/ui/footer";
 
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["300", "400", "600"], variable: "--font-sans" });
 const pixel = Silkscreen({ subsets: ["latin"], weight: "400", variable: "--font-pixel" });
@@ -20,7 +21,8 @@ const nav = "flex h-13 items-center text-sm hover:shadow-[inset_0_-3px_var(--pri
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn("font-sans", sans.variable, pixel.variable, mono.variable)}>
-      <body>
+      {/* flex column: short pages still push the footer to the bottom */}
+      <body className="flex min-h-dvh flex-col">
         <header className="border-b border-foreground">
           <div className="mx-auto flex max-w-5xl items-center gap-8 px-4">
             <Link href="/" className="flex h-13 items-center gap-2 font-pixel text-xl">
@@ -36,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </header>
-        {children}
+        {/* a plain div stretches full width; the pages' own <main mx-auto> would shrink as flex items */}
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );

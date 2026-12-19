@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // page.mdx counts as a page too (articles in app/articles/)
+  pageExtensions: ["ts", "tsx", "mdx"],
   cacheComponents: true,
   // content/courses.ts lists content/ with fs at runtime too, so ship the folder with every route
   outputFileTracingIncludes: { "/**": ["./content/**/*"] },
