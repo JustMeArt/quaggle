@@ -47,3 +47,15 @@ test("fmt: 3 decimals, real minus, no -0", () => {
   expect(fmt(-1e-17)).toBe("0");
   expect(fmt(1)).toBe("1");
 });
+
+test("quantum-algorithms: kickback, Deutsch–Jozsa, Bernstein–Vazirani", () => {
+  // q0 = |−⟩, q1 = |+⟩, CNOT 1→0, H on q1: q1 reads 1 (lesson 3)
+  const minusPlus = applyGate(applyGate(applyGate(zeros(2), 0, X), 0, H), 1, H);
+  near(applyGate(cnot(minusPlus, 1, 0), 1, H), [0, 0, S, -S]);
+  // inputs q0, q1 in |+⟩, extra q2 in |−⟩, then oracle CNOTs, then H on the inputs
+  const prep = applyGate(applyGate(applyGate(applyGate(zeros(3), 2, X), 2, H), 0, H), 1, H);
+  const run = (controls: number[]) => applyGate(applyGate(controls.reduce((s, c) => cnot(s, c, 2), prep), 0, H), 1, H);
+  near(run([]), [S, 0, 0, 0, -S, 0, 0, 0]); // constant: inputs read 00
+  near(run([0, 1]), [0, 0, 0, S, 0, 0, 0, -S]); // balanced x0 ⊕ x1: 11
+  near(run([1]), [0, 0, S, 0, 0, 0, -S, 0]); // s = 10
+});

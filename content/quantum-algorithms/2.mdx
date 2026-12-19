@@ -1,0 +1,70 @@
+export const answers = { global: "−0.6|0⟩ − 0.8|1⟩", hminus: "Always 1" };
+
+# Phase: the part you can't measure directly
+
+Every amplitude so far has had two things: a **size** (0.6, 0.707, 1) and a **sign** (+ or −). Squaring for the probability keeps the size and throws the sign away. So what does the sign do? This lesson's answer is the key to every algorithm in this course.
+
+The sign of an amplitude is the simplest example of its **phase**. "Phase" is the general word; in this course it always means "is this amplitude positive or negative?"
+
+## Global phase: a sign in front of everything
+
+Take |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ and flip the sign of **both** amplitudes:
+
+```
+−|ψ⟩ = −0.6|0⟩ − 0.8|1⟩
+```
+
+Measuring gives 0 with probability 0.36 and 1 with probability 0.64, exactly as before. Now apply any gate, say H:
+
+```
+H on |ψ⟩:   new a = 0.707 × (0.6 + 0.8)   =  0.99
+            new b = 0.707 × (0.6 − 0.8)   = −0.141
+
+H on −|ψ⟩:  new a = 0.707 × (−0.6 − 0.8)  = −0.99
+            new b = 0.707 × (−0.6 + 0.8)  =  0.141
+```
+
+The same numbers, all signs flipped again. That's no accident: every gate rule only multiplies and adds amplitudes, so a minus sign in front of everything stays in front, through every gate. And at the end, squaring removes it.
+
+So |ψ⟩ and −|ψ⟩ give the same results in **every** experiment. A sign in front of the whole state is called a **global phase**, and it means nothing: physicists treat |ψ⟩ and −|ψ⟩ as the same state.
+
+That explains a puzzle from intro lesson 6. Z on |1⟩ gives −|1⟩, and it seemed to do nothing. It really does nothing: −|1⟩ is |1⟩ with a global phase.
+
+## Relative phase: a sign between the amplitudes
+
+Now flip the sign of only **one** amplitude:
+
+```
+|+⟩ = 0.707|0⟩ + 0.707|1⟩
+|−⟩ = 0.707|0⟩ − 0.707|1⟩
+```
+
+The sign between the two parts differs. This is called a **relative phase**. Measuring either one directly gives 50/50, so they look the same. But apply H first:
+
+```
+H|+⟩:  new a = 0.707 × (0.707 + 0.707) = 1      →  |0⟩
+H|−⟩:  new a = 0.707 × (0.707 − 0.707) = 0
+       new b = 0.707 × (0.707 + 0.707) = 1      →  |1⟩
+```
+
+H turns |+⟩ into |0⟩ and |−⟩ into |1⟩. Interference (intro lesson 7) at work: depending on the sign, the amplitudes cancel in one place or the other. After H, the relative phase has become a **bit you can measure**.
+
+Remember this one move, because both algorithms in this course end with it:
+
+**H, then measure, reads the sign between the amplitudes.** Plus gives 0, minus gives 1.
+
+## Try it
+
+Press H to get |+⟩, Z to flip the relative phase to |−⟩, then H again: the point lands on |1⟩. Without the Z, H twice brings you back to |0⟩. The Z changed nothing you could measure at the time, but it changed what the last H did.
+
+<Qubit showGates />
+
+> **What this hides:** in general, an amplitude isn't just positive or negative. It's a **complex number**, and its phase is an angle: 0° is plus, 180° is minus, and every angle in between is allowed. Gates called S and T turn the phase by 90° and 45°. On the full Bloch sphere, phase is the angle around the vertical axis, which is why this widget, drawn from the front, only shows the 0° and 180° side. Deutsch–Jozsa and Bernstein–Vazirani only ever use plus and minus, so this course doesn't need the rest. The Quantum Fourier Transform does, later.
+
+<Question id="global" options={["0.6|0⟩ − 0.8|1⟩", "−0.6|0⟩ − 0.8|1⟩", "0.8|0⟩ + 0.6|1⟩", "−0.6|0⟩ + 0.8|1⟩"]}>
+  Which state gives exactly the same results as 0.6|0⟩ + 0.8|1⟩ in every possible experiment?
+</Question>
+
+<Question id="hminus" options={["Always 0", "Always 1", "0 or 1, 50/50"]}>
+  Start with |−⟩, apply H, then measure. What do you get?
+</Question>

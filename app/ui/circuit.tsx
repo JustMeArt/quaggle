@@ -13,10 +13,12 @@ const COL = 44;
 const ROW = 44;
 const LEFT = 36; // room for the q0, q1 labels
 const BOX = 30;
+const EMPTY: Gate[] = []; // one shared default, so `circuit === start` works for "nothing placed yet"
 
 // Circuit playground: pick a gate, click a wire to add it, see every amplitude.
-export function Circuit({ qubits = 2 }: { qubits?: number }) {
-  const [circuit, setCircuit] = useState<Gate[]>([]);
+// `start`: gates already placed when the lesson loads (e.g. an oracle); Reset goes back to them.
+export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?: Gate[] }) {
+  const [circuit, setCircuit] = useState<Gate[]>(start);
   const [tool, setTool] = useState<Tool>("H");
   const [control, setControl] = useState<number | null>(null); // CNOT: first click picked the control
 
@@ -54,8 +56,8 @@ export function Circuit({ qubits = 2 }: { qubits?: number }) {
         <Button variant="ghost" disabled={!circuit.length} onClick={() => setCircuit(circuit.slice(0, -1))}>
           Undo
         </Button>
-        <Button variant="ghost" disabled={!circuit.length} onClick={() => { setCircuit([]); setControl(null); }}>
-          Clear
+        <Button variant="ghost" disabled={circuit === start} onClick={() => { setCircuit(start); setControl(null); }}>
+          {start.length ? "Reset" : "Clear"}
         </Button>
       </div>
 
