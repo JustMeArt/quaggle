@@ -41,7 +41,7 @@ Courses pause until I've caught up with them myself. The site grows around them 
 
 13. [x] Footer like IBM Learning's (Learn, Additional resources, Project) + an articles route (`app/articles/<slug>/page.mdx`), first article "What is a quantum computer?" (placeholder for now). Topic: MDX files as pages (`pageExtensions`), layouts
 14. [x] Resources page: curated links with one line each (watch, read, do), grouped by level; the footer's resources column points to it
-15. [ ] Playground page: the Bloch sphere and circuit playground on their own, outside lessons
+15. [x] Playground page: the Bloch sphere and circuit playground on their own, outside lessons
 16. [ ] Articles: what a quantum computer is (fill in the placeholder), ways to picture a qubit, physical vs logical qubits, simulator vs real hardware, hardware platforms, where things stand (dated), how to read a quantum paper (with a walk through one real paper). An `/articles` index once there are a few
 17. [ ] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
 

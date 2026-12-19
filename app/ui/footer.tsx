@@ -11,6 +11,7 @@ const columns = [
     links: [
       { href: "/courses", label: "Courses" },
       { href: "/articles/what-is-a-quantum-computer", label: "What is a quantum computer?" },
+      { href: "/playground", label: "Playground" },
       { href: "/resources", label: "Resources" },
     ],
   },
@@ -26,12 +27,11 @@ const label = "mb-3 font-mono text-xs font-semibold tracking-widest uppercase";
 export function Footer() {
   return (
     <footer>
-      {/* ponytail: links to the CNOT lesson's playground until step 15 gives it its own page */}
       <div className="blueprint-grid">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-8">
           <div>
             <p className="text-2xl font-light">Build circuits</p>
-            <Link href="/courses/intro/9" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
+            <Link href="/playground" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
               Open the playground <span aria-hidden>→</span>
             </Link>
           </div>
