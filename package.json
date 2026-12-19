@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:tui": "node --env-file=.env.local -e \"require('child_process').spawnSync('rainfrog',['--url',process.env.DATABASE_URL_UNPOOLED],{stdio:'inherit'})\""
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
