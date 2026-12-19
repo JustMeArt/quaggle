@@ -16,6 +16,8 @@ Separate sub-project/thread: design system (finder/filter/judge agent workflow v
    - [x] Install shadcn/ui
    - [x] Finder / filter / judge agents, run them
    - [x] Single agent on the same input, compare (first round, see design/benchmarks.md)
-   - [ ] Apply winning tokens (+ success token), restyle home, lesson, question
+   - [x] Apply winning tokens (+ success token), restyle home, lesson, question
+
+Later (needs talking over): a benchmark skill, e.g. `/design-bench 3`, that runs pipeline and single agent N rounds unattended, logs design/benchmarks.md and summarizes (about 230k tokens per round; could work for any agent setup with fixed inputs and a ruler).
 
 Out of v1: running visitor code, leaderboards, forums, payments, final exam.

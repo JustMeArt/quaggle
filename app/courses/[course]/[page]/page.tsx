@@ -12,7 +12,7 @@ type Params = Promise<{ course: string; page: string }>;
 // to one link, so navigation between lessons can't be instant.
 export default function Page({ params }: { params: Params }) {
   return (
-    <main>
+    <main className="mx-auto max-w-3xl px-4 py-12">
       <Suspense fallback={<p>Loading lesson…</p>}>
         <Lesson params={params} />
       </Suspense>
