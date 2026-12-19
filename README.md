@@ -68,4 +68,15 @@ npm run db:migrate    # applies it to the database in .env.local
 npm run db:studio     # browse the data
 ```
 
-If local and live use the same Neon database, a migration reaches the live site immediately: push the matching code right after.
+Two Neon database branches:
+
+- **`dev`**: used locally (`.env.local`) and by Vercel previews. Migrations go here first.
+- **`main`**: the live site only.
+
+When a PR with a migration is ready to merge, run it on `main` too, right before merging:
+
+```bash
+DATABASE_URL_UNPOOLED="<main direct connection string>" npx drizzle-kit migrate
+```
+
+(`npx neonctl connection-string main` prints it.) To start `dev` over from the live data: `npx neonctl branches reset dev --parent`.
