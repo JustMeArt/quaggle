@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaggle design demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Option A. Same token names as shadcn.
+   :root = Paper (light), .dark = Black hole. Two colours from blackhole.png, swapped.
+   Blueprint is a fixed surface for diagrams, the same in both modes. */
+:root {
+  --background: #eeeeee;
+  --foreground: #212121;
+  --muted-foreground: #5e5e5e;   /* 5.6:1 on #eeeeee */
+  --primary: #212121;
+  --primary-foreground: #eeeeee;
+  --border: #212121;
+  --radius: 0;
+  --blueprint: #1b3f6b;
+  --blueprint-foreground: #ffffff;
+  --blueprint-muted: #a8c4e8;    /* 6.0:1 on blueprint */
+  --blueprint-grid: rgba(255, 255, 255, 0.12);
+}
+.dark {
+  --background: #212121;
+  --foreground: #eeeeee;
+  --muted-foreground: #9a9a9a;   /* 5.7:1 on #212121 */
+  --primary: #eeeeee;
+  --primary-foreground: #212121;
+  --border: #eeeeee;
+  /* blueprint goes 1-bit too: only these 4 lines changed */
+  --blueprint: #212121;
+  --blueprint-foreground: #eeeeee;
+  --blueprint-muted: #9a9a9a;
+  --blueprint-grid: rgba(238, 238, 238, 0.12);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font: 17px/1.6 "Space Grotesk", system-ui, sans-serif;
+  transition: background .2s, color .2s;
+}
+.pixel { font-family: "Silkscreen", monospace; font-weight: 400; }
+.label { font: 12px/1.4 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+/* header */
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; }
+.logo { font-size: 22px; }
+.toggle { display: flex; border: 1px solid var(--border); }
+.toggle button { all: unset; cursor: pointer; padding: 6px 12px; font: inherit; }
+.toggle button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+.toggle button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+
+/* bit strip (booleanSequence) */
+.bits { display: grid; grid-template-columns: repeat(auto-fill, 20px); height: 60px; overflow: hidden; border-block: 1px solid var(--border); }
+.bits span { height: 20px; display: grid; place-items: center; font: 11px "IBM Plex Mono", monospace; }
+.bits .on { background: var(--foreground); color: var(--background); }
+
+/* section label box (blueprint) */
+.section { display: inline-flex; border: 1px solid var(--border); margin-top: 40px; }
+.section > * { padding: 4px 10px; }
+.section b { border-inline: 1px solid var(--border); font-weight: 600; }
+
+h1 { font-size: clamp(30px, 6.5vw, 58px); line-height: 1.05; margin: 16px 0; }
+.lede { max-width: 580px; color: var(--muted-foreground); margin: 0; }
+h2 { font: 600 13px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; margin: 56px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+/* window card (delirium) */
+.window { border: 1px solid var(--border); background: var(--background); border-radius: var(--radius); margin-top: 24px; }
+.titlebar {
+  display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--primary); color: var(--primary-foreground);
+}
+.titlebar .name { flex: 1; }
+.titlebar .btn-box { width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid var(--primary-foreground); font: 13px/1 "IBM Plex Mono", monospace; }
+.window .body { padding: 18px 20px 20px; }
+
+/* blueprint surface for diagrams */
+.blueprint {
+  position: relative;
+  background-color: var(--blueprint);
+  color: var(--blueprint-foreground);
+  background-image:
+    linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  padding: 28px 20px;
+}
+.blueprint::before, .blueprint::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--blueprint-foreground); }
+.blueprint::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.blueprint::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+.blueprint .label { color: var(--blueprint-muted); }
+.blueprint svg { display: block; width: 100%; max-width: 520px; margin: 12px auto 0; }
+
+/* question */
+.q { font-weight: 600; margin: 0 0 8px; }
+.option { display: flex; gap: 10px; align-items: center; border: 1px solid var(--border); padding: 8px 12px; margin-top: -1px; cursor: pointer; }
+.option:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.option:has(input:checked) { background: var(--primary); color: var(--primary-foreground); }
+.option input { accent-color: var(--foreground); margin: 0; }
+.option:has(input:checked) input { accent-color: var(--primary-foreground); }
+.actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.btn { all: unset; cursor: pointer; padding: 8px 18px; background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--border); }
+.btn:hover { background: var(--background); color: var(--foreground); }
+.btn:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+/* feedback: 1-bit, so words and symbols carry the meaning, not colour */
+.result:empty { display: none; }
+.result.ok { background: var(--primary); color: var(--primary-foreground); padding: 4px 10px; }
+.result.no { border: 1px dashed var(--border); padding: 3px 10px; }
+
+/* module cards (IBM structure) */
+.modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.modules .window { margin-top: 24px; text-decoration: none; color: inherit; display: block; }
+.modules .window:hover .titlebar { background: var(--background); color: var(--foreground); }
+.modules .window:hover .btn-box { border-color: var(--foreground); }
+.modules p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 15px; }
+.modules .title { font-weight: 600; margin-top: 6px; }
+
+/* dithered band (De School dots = 1-bit grey) */
+.dither { height: 24px; margin-top: 56px; background-image: radial-gradient(var(--foreground) 1px, transparent 1.2px); background-size: 4px 4px; }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 64px; }
+.swatch { border: 1px solid var(--border); padding: 4px 8px; display: flex; gap: 8px; align-items: center; }
+.swatch i { width: 14px; height: 14px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo pixel">Quaggle</div>
+  <div class="toggle label" role="group" aria-label="Theme">
+    <button aria-pressed="true" data-t="paper">Paper</button>
+    <button aria-pressed="false" data-t="hole">Black hole</button>
+  </div>
+</header>
+<div class="bits" aria-hidden="true"></div>
+
+<main class="wrap">
+  <div class="section label"><span>Lesson</span><b>03</b><span>// Measuring a qubit</span></div>
+  <h1 class="pixel">A qubit is not a bit.</h1>
+  <p class="lede">A bit is 0 or 1. A qubit is a pair of numbers, one for 0 and one for 1. Measure it and you get 0 or 1, with chances set by those numbers.</p>
+
+  <!-- diagram window on blueprint -->
+  <div class="window">
+    <div class="titlebar label"><span class="name">circuit_01.qc</span><span class="btn-box" aria-hidden="true">+</span><span class="btn-box" aria-hidden="true">×</span></div>
+    <div class="blueprint">
+      <div class="label">Fig. 1 // One qubit, one gate, one measurement</div>
+      <svg viewBox="0 0 520 120" role="img" aria-label="Circuit: qubit starts in state zero, goes through an H gate, then is measured" fill="none" stroke="currentColor" stroke-width="1.5" font-family="IBM Plex Mono, monospace">
+        <text x="10" y="66" fill="currentColor" stroke="none" font-size="18">|0⟩</text>
+        <line x1="56" y1="60" x2="200" y2="60"/>
+        <rect x="200" y="36" width="48" height="48"/>
+        <text x="216" y="67" fill="currentColor" stroke="none" font-size="20">H</text>
+        <line x1="248" y1="60" x2="380" y2="60"/>
+        <rect x="380" y="36" width="56" height="48"/>
+        <path d="M390 72 a18 18 0 0 1 36 0"/>
+        <line x1="408" y1="72" x2="422" y2="48"/>
+        <line x1="436" y1="58" x2="510" y2="58"/><line x1="436" y1="62" x2="510" y2="62"/>
+        <line x1="200" y1="104" x2="248" y2="104" stroke-dasharray="2 3"/>
+        <text x="204" y="118" fill="currentColor" stroke="none" font-size="10" opacity=".75">48 px</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- question window -->
+  <form class="window" onsubmit="check(event)">
+    <div class="titlebar label"><span class="name">question_02</span><span class="btn-box" aria-hidden="true">+</span><span class="btn-box" aria-hidden="true">×</span></div>
+    <div class="body">
+      <p class="q">You measure |0⟩ without the H gate. What do you get?</p>
+      <label class="option"><input type="radio" name="a" value="0" required> Always 0</label>
+      <label class="option"><input type="radio" name="a" value="1"> Always 1</label>
+      <label class="option"><input type="radio" name="a" value="h"> 0 or 1, half the time each</label>
+      <div class="actions">
+        <button class="btn label">Check</button>
+        <span class="result label" role="status"></span>
+      </div>
+    </div>
+  </form>
+
+  <h2>Modules</h2>
+  <div class="modules">
+    <a class="window" href="#"><div class="titlebar label"><span class="name">01 · Basics</span><span class="btn-box" aria-hidden="true">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Quantum states</div><div class="title">Superposition</div><p>How one qubit holds a chance for 0 and for 1.</p></div></a>
+    <a class="window" href="#"><div class="titlebar label"><span class="name">02 · Gates</span><span class="btn-box" aria-hidden="true">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Circuits</div><div class="title">The H gate</div><p>Turn a sure 0 into a coin flip, and back.</p></div></a>
+    <a class="window" href="#"><div class="titlebar label"><span class="name">03 · Two qubits</span><span class="btn-box" aria-hidden="true">→</span></div>
+      <div class="body"><div class="label" style="color:var(--muted-foreground)">Entanglement</div><div class="title">CNOT</div><p>Make two qubits agree, every time.</p></div></a>
+  </div>
+
+  <div class="dither" aria-hidden="true"></div>
+  <div class="swatches label" id="swatches"></div>
+</main>
+
+<script>
+const bits = document.querySelector('.bits');
+for (let i = 0; i < 500; i++) {
+  const b = Math.random() < 0.5 ? 1 : 0, s = document.createElement('span');
+  s.textContent = b; if (b) s.className = 'on'; bits.append(s);
+}
+document.querySelectorAll('.toggle button').forEach(btn => btn.onclick = () => {
+  document.documentElement.classList.toggle('dark', btn.dataset.t === 'hole');
+  document.querySelectorAll('.toggle button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  swatches();
+});
+function check(e) {
+  e.preventDefault();
+  const ok = new FormData(e.target).get('a') === '0', r = e.target.querySelector('.result');
+  r.className = 'result label ' + (ok ? 'ok' : 'no');
+  r.textContent = ok ? '✓ Correct' : '× Not quite, try again';
+}
+function swatches() {
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML =
+    ['background','foreground','muted-foreground','blueprint','blueprint-muted']
+      .map(t => `<div class="swatch"><i style="background:var(--${t})"></i>--${t} ${cs.getPropertyValue('--'+t).trim()}</div>`).join('');
+}
+swatches();
+</script>
+</body>
+</html>

@@ -11,4 +11,11 @@ Start a new thread per step: "We're on step N, see PLAN.md."
 6. [ ] Certificates: course completed, shareable link
 
 Separate sub-project/thread: design system (finder/filter/judge agent workflow vs a single agent). Start it after step 4, before step 5, so login and certificate screens are built on it.
+   - [x] Background: shadcn theming, subagents vs skills (token-auditor experiment)
+   - [ ] References: 3-5 sites, screenshots + one line each in design/references/
+   - [x] Install shadcn/ui
+   - [ ] Finder / filter / judge agents, run them
+   - [ ] Single agent on the same input, compare
+   - [ ] Apply winning tokens (+ success token), restyle home, lesson, question
+
 Out of v1: running visitor code, leaderboards, forums, payments, final exam.
