@@ -60,7 +60,8 @@ async function Lesson({ params }: { params: Params }) {
             </Link>
           ))}
         </nav>
-        <div>
+        {/* min-w-0: a grid column won't shrink below its widest code block otherwise, so phones scroll sideways */}
+        <div className="min-w-0">
           <Content />
           <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
             {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}

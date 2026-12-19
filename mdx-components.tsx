@@ -1,10 +1,12 @@
 import type { MDXComponents } from "mdx/types";
 import { Question } from "@/app/ui/question";
+import { Qubit } from "@/app/ui/qubit";
 import { cn } from "@/lib/utils";
 
 // lessons = brutalist docs: thin headline, mono section heads with a hard line, highlighter for key terms
 const components: MDXComponents = {
   Question,
+  Qubit,
   h1: (props) => <h1 className="mb-6 text-3xl font-light sm:text-4xl" {...props} />,
   h2: (props) => <h2 className="mt-12 mb-4 border-b border-foreground pb-1.5 font-mono text-sm font-semibold tracking-widest uppercase" {...props} />,
   p: (props) => <p className="my-4 max-w-[65ch] leading-relaxed" {...props} />,

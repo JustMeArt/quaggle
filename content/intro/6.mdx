@@ -52,6 +52,23 @@ A **negative amplitude**. This state is 0.707|0⟩ − 0.707|1⟩, called **|−
 
 So |+⟩ and |−⟩ give exactly the same measurement results. Is the minus sign just decoration? The next lesson shows it is not.
 
+## The Z gate: flip the sign
+
+One more gate. The **Z gate** leaves a alone and flips the sign of b:
+
+```
+new a = a
+new b = −b
+```
+
+It turns |+⟩ into |−⟩ and back. On |0⟩ and |1⟩ it seems to do nothing you could measure, because squaring removes the sign.
+
+## Try the gates
+
+Press X, H and Z and watch where the point goes. X swaps top and bottom, Z mirrors left and right, H swaps |0⟩ with |+⟩ and |1⟩ with |−⟩. Press X then H to see the negative amplitude: the point lands on |−⟩, on the left.
+
+<Qubit showGates />
+
 > **What this hides:** gates are usually written as small tables of numbers called *matrices*. The two lines of rules above are exactly what the matrix does, written out.
 
 <Question id="x" options={["0.6|0⟩ + 0.8|1⟩", "0.8|0⟩ + 0.6|1⟩", "0.6|0⟩ − 0.8|1⟩", "|1⟩"]}>
