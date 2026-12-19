@@ -23,6 +23,23 @@ npm run dev        # http://localhost:3000
 | `BETTER_AUTH_URL` | `http://localhost:3000` locally, the site URL on Vercel |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app, callback `<BETTER_AUTH_URL>/api/auth/callback/github` |
 
+## Workflow
+
+`main` is the live site. GitHub blocks pushing to it directly; every change goes through a pull request:
+
+```bash
+git switch -c feature/short-name     # one branch per change
+# ...commit...
+git push -u origin feature/short-name
+gh pr create --fill                   # or open the PR on GitHub
+```
+
+- Vercel builds a **preview deployment** for every PR and links it in the PR. Click through it before merging.
+- Merge with **squash**: the PR becomes one commit on `main`, then the branch is deleted. Vercel deploys `main` to the live site.
+- Afterwards: `git switch main && git pull`.
+
+No separate long-lived `dev` branch: PR previews are the staging area.
+
 ## Add a course
 
 Make a folder in `content/`. The folder name is the course URL and title (`qubit-gates` → "Qubit gates"). Every `N.mdx` in it is a lesson, in number order:
