@@ -18,8 +18,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={cn("font-sans", sans.variable, pixel.variable, mono.variable)}>
       <body>
         <header className="border-b border-border">
-          <div className="mx-auto max-w-3xl px-4 py-4">
+          <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
             <Link href="/" className="font-heading text-xl">Quaggle</Link>
+            <Link href="/courses" className="font-mono text-xs tracking-widest uppercase underline-offset-4 hover:underline">Courses</Link>
           </div>
         </header>
         {children}
