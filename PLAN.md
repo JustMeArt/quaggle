@@ -1,5 +1,7 @@
 # Quaggle build plan
 
+## v1
+
 One main topic per step. Claude teaches and points to official docs, I read and ask questions, Claude writes the code and shows the parts worth learning from.
 Start a new thread per step: "We're on step N, see PLAN.md."
 
@@ -22,3 +24,16 @@ Separate sub-project/thread: design system (finder/filter/judge agent workflow v
 Later (needs talking over): a benchmark skill, e.g. `/design-bench 3`, that runs pipeline and single agent N rounds unattended, logs design/benchmarks.md and summarizes (about 230k tokens per round; could work for any agent setup with fixed inputs and a ruler).
 
 Out of v1: running visitor code, leaderboards, forums, payments, final exam.
+
+## v2: courses first, with things to play with
+
+Quaggle is one friendly place that gets the idea across without scaring anyone. It's not a full platform like IBM Learning. Content comes first. Widgets are there to make a lesson click, not to be the product. Readers should leave able to run Qiskit on their own machine.
+
+8. [ ] Qiskit course: install Python + Qiskit locally, build and run the Bell state, read the counts. Lessons show Qiskit code, question pages fill in the blanks in code (`qc.__(0)`). Topic: syntax highlighting for code in MDX, writing a course that starts from the intro
+9. [ ] Bloch sphere: one qubit, drag the point and watch the amplitudes and probabilities change; gate buttons (X, H, Z) move it. Used inside intro lessons. Topic: client components (`"use client"`), React state, drawing with SVG
+10. [ ] Circuit playground: the C `applyGate` simulator ported to TypeScript, place H/X/CNOT on 2-3 qubits, see the amplitudes. Topic: a plain TS module shared by browser and server
+11. [ ] Tests + CI: Vitest for the simulator and the answer checks, GitHub Actions on every PR. Topic: testing in JS compared with C
+12. [ ] Course 3: phase and Dirac notation, then Deutsch-Jozsa and Bernstein-Vazirani (order of quantum-plan.md), with widgets on the reading pages and Qiskit exercises to run locally
+
+Carried over: design references, `/design-bench`. Maybe later: a profile page (progress + certificates), circuit questions checked by the simulator, Qiskit in the browser (Pyodide), a hardware and noise course.
+Still out: forums, payments, leaderboards.
