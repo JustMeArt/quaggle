@@ -10,7 +10,8 @@ const pixel = Silkscreen({ subsets: ["latin"], weight: "400", variable: "--font-
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
-  title: "Quaggle",
+  // pages set their own title, e.g. "Courses" becomes "Courses · Quaggle"
+  title: { default: "Quaggle", template: "%s · Quaggle" },
   description: "Learn quantum computing from zero",
 };
 

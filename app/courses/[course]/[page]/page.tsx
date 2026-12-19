@@ -3,9 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { courses } from "@/content/courses";
-import { SectionLabel } from "@/app/ui/section";
+import { LessonTick, SectionLabel } from "@/app/ui/section";
 
 type Params = Promise<{ course: string; page: string }>;
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { course, page } = await params;
+  const name = course.replaceAll("-", " ");
+  return { title: `${name[0].toUpperCase()}${name.slice(1)} · Lesson ${page}` };
+}
 
 // Don't await params here: URL data outside <Suspense> ties the prefetched shell
 // to one link, so navigation between lessons can't be instant.
@@ -48,6 +54,9 @@ async function Lesson({ params }: { params: Params }) {
               className={j === i ? "block w-fit bg-highlight px-1 text-highlight-foreground" : "block px-1 hover:text-foreground"}
             >
               Lesson {j + 1}
+              <Suspense fallback={null}>
+                <LessonTick course={course} page={l} />
+              </Suspense>
             </Link>
           ))}
         </nav>

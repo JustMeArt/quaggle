@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useParams } from "next/navigation";
 import { checkAnswer } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 
@@ -15,11 +16,14 @@ export function Question({
   children: React.ReactNode;
 }) {
   const [result, formAction, pending] = useActionState(checkAnswer, null);
+  // the course comes from the URL (/courses/[course]/...), so lessons only write id="bit"
+  const { course } = useParams<{ course: string }>();
   // React resets the form after an action; defaults from the last answer keep it filled in
   const last = result?.answer;
 
   return (
     <form action={formAction} className="my-8 border-l-3 border-primary bg-card p-6">
+      <input type="hidden" name="course" value={course} />
       <input type="hidden" name="id" value={id} />
       <span className="font-mono text-xs font-semibold tracking-widest text-muted-foreground uppercase">check</span>
       <div className="mt-1 mb-4 font-semibold [&_p]:my-0">{children}</div>

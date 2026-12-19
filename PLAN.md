@@ -9,7 +9,7 @@ Start a new thread per step: "We're on step N, see PLAN.md."
 4. [x] Database: PostgreSQL + Drizzle, saving progress. Topic: schema, migrations, hosted Postgres options
 5. [x] Login: accounts to save progress. Topic: compare auth libraries
 6. [x] Certificates: course completed, shareable link
-7. [ ] Ready for content: adding a course = dropping in a folder (no hand-kept course list, answers and course link not by id prefix), progress shown (tiles, lesson ticks), production check on Vercel (env, OAuth callback, migrations on Neon), 404 page, page metadata, real README. Then: write courses.
+7. [x] Ready for content: adding a course = dropping in a folder (no hand-kept course list, answers and course link not by id prefix), progress shown (tiles, lesson ticks), production check on Vercel (env, OAuth callback, migrations on Neon), 404 page, page metadata, real README. Then: write courses.
 
 Separate sub-project/thread: design system (finder/filter/judge agent workflow vs a single agent). Start it after step 4, before step 5, so login and certificate screens are built on it.
    - [x] Background: shadcn theming, subagents vs skills (token-auditor experiment)

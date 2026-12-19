@@ -5,6 +5,9 @@ import { CopyLink } from "@/app/ui/copy-link";
 import { db } from "@/db";
 import { certificate } from "@/db/schema";
 
+// ponytail: same title for every certificate; the name in it needs a cached generateMetadata
+export const metadata = { title: "Certificate", description: "A Quaggle course certificate" };
+
 type Params = Promise<{ id: string }>;
 
 const corner = "absolute size-5 border-blueprint-foreground";
@@ -42,7 +45,7 @@ async function Certificate({ params }: { params: Params }) {
         <p className="mt-8 text-blueprint-muted">This certifies that</p>
         <h1 className="mt-2 mb-6 text-4xl leading-tight font-light break-words sm:text-6xl">{cert.name}</h1>
         <p className="text-blueprint-muted">
-          completed the course <span className="font-semibold text-blueprint-foreground capitalize">{cert.course}</span>
+          completed the course <span className="font-semibold text-blueprint-foreground capitalize">{cert.course.replaceAll("-", " ")}</span>
         </p>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-1 font-mono text-[11px] text-blueprint-muted">
           <span>ISSUED {date.toUpperCase()}</span>

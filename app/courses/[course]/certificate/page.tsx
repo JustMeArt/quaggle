@@ -12,6 +12,8 @@ import { certificate } from "@/db/schema";
 import { auth } from "@/lib/auth";
 import { isCourseComplete } from "@/lib/progress";
 
+export const metadata = { title: "Get your certificate" };
+
 type Params = Promise<{ course: string }>;
 
 export default function Page({ params }: { params: Params }) {

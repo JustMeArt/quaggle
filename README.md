@@ -1,34 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quaggle
 
-## Getting Started
+Learn quantum computing from zero: short lessons with questions, progress saved per account, a shareable certificate per finished course.
 
-First, run the development server:
+Live: https://quaggle.vercel.app
+
+Built with Next.js (App Router, Cache Components), MDX lessons, Drizzle + Postgres on Neon, Better Auth (GitHub login), Tailwind + shadcn/ui. Deployed on Vercel from `main`.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local` needs:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | What |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled connection (the app) |
+| `DATABASE_URL_UNPOOLED` | Neon direct connection (migrations) |
+| `BETTER_AUTH_SECRET` | random secret for sessions |
+| `BETTER_AUTH_URL` | `http://localhost:3000` locally, the site URL on Vercel |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth app, callback `<BETTER_AUTH_URL>/api/auth/callback/github` |
 
-## Learn More
+## Add a course
 
-To learn more about Next.js, take a look at the following resources:
+Make a folder in `content/`. The folder name is the course URL and title (`qubit-gates` → "Qubit gates"). Every `N.mdx` in it is a lesson, in number order:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```mdx
+export const answers = { spin: "up", gate: "hadamard" };
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Lesson title
 
-## Deploy on Vercel
+Text in Markdown, then a question:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<Question id="spin">Fill in the blank: ___</Question>
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<Question id="gate" options={["hadamard", "pauli-x"]}>Multiple choice</Question>
+```
+
+- `answers` maps each question id to its correct answer (case and spaces at the ends don't matter). It never reaches the browser.
+- Question ids must be unique within the course; a repeat throws an error.
+- Renaming a question id or the folder loses saved progress for it.
+
+## Database
+
+```bash
+npm run db:generate   # after changing db/schema.ts: writes a migration to drizzle/
+npm run db:migrate    # applies it to the database in .env.local
+npm run db:studio     # browse the data
+```
+
+If local and live use the same Neon database, a migration reaches the live site immediately: push the matching code right after.

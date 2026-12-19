@@ -1,5 +1,7 @@
 import { CourseTiles, SectionLabel } from "@/app/ui/section";
 
+export const metadata = { title: "Courses" };
+
 export default function Courses() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
