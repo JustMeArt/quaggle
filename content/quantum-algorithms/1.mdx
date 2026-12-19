@@ -1,0 +1,96 @@
+export const answers = { beta: "0.8", ket10: "|10⟩", matrix: "0.707|0⟩ + 0.707|1⟩" };
+
+# Reading quantum notation
+
+This course takes you from the building blocks to your first two quantum algorithms, **Deutsch–Jozsa** and **Bernstein–Vazirani**, and you'll run both in Qiskit on your own computer.
+
+It starts where the other two courses end. From the **intro** course you need: amplitudes, superposition, measurement, the gates X, H, Z and CNOT, interference, and entanglement. From the **Qiskit** course you need: Python and Qiskit installed, and how to build a circuit, run it and read the counts. If a word here isn't explained, it was explained there.
+
+First, the notation. Talks, papers and textbooks all write quantum states the same way, called **Dirac notation** (after the physicist Paul Dirac). You've been using half of it already.
+
+## Kets
+
+The symbol |0⟩ is called a **ket**. It's a name for a state, wrapped in a | on the left and a ⟩ on the right. Whatever is inside is just a label: |0⟩, |1⟩, |+⟩, |−⟩, |01⟩.
+
+A whole state also gets a name. The usual one is the Greek letter ψ (written *psi*, said "sigh"):
+
+```
+|ψ⟩ = 0.6|0⟩ + 0.8|1⟩
+```
+
+Read: "the state psi is 0.6 times ket zero plus 0.8 times ket one". When the amplitudes are unknown, papers write them as the Greek letters α (*alpha*) and β (*beta*):
+
+```
+|ψ⟩ = α|0⟩ + β|1⟩
+```
+
+That's exactly the a|0⟩ + b|1⟩ from the intro, with new letters. α is the amplitude for 0, β the amplitude for 1, and α² + β² = 1.
+
+## Kets are columns of numbers
+
+A ket is really a list of amplitudes, written as a column, one row per result:
+
+```
+|0⟩ = ┌ 1 ┐     |1⟩ = ┌ 0 ┐     |ψ⟩ = ┌ α ┐
+      └ 0 ┘           └ 1 ┘           └ β ┘
+```
+
+The top row is the amplitude for 0, the bottom row the amplitude for 1. Such a column is called a **vector**.
+
+## Gates are tables of numbers
+
+Intro lesson 6 said gates are really small tables of numbers called **matrices**. Here they are:
+
+```
+X = ┌ 0  1 ┐      Z = ┌ 1   0 ┐      H = 0.707 × ┌ 1   1 ┐
+    └ 1  0 ┘          └ 0  −1 ┘                  └ 1  −1 ┘
+```
+
+To apply a matrix to a ket, take each **row** of the matrix, multiply it number by number with the column, and add:
+
+```
+X|ψ⟩ = ┌ 0  1 ┐ ┌ α ┐ = ┌ 0×α + 1×β ┐ = ┌ β ┐
+       └ 1  0 ┘ └ β ┘   └ 1×α + 0×β ┘   └ α ┘
+```
+
+The amplitudes swapped: that's X's rule from the intro. Writing a gate in front of a ket, like X|ψ⟩, means "apply X to |ψ⟩". So X|0⟩ = |1⟩ and H|0⟩ = |+⟩.
+
+The same for H on |1⟩:
+
+```
+H|1⟩ = 0.707 × ┌ 1×0 + 1×1    ┐ = 0.707 × ┌  1 ┐ = 0.707|0⟩ − 0.707|1⟩ = |−⟩
+               └ 1×0 + (−1)×1 ┘           └ −1 ┘
+```
+
+## Two qubits: the ⊗ sign
+
+For two qubits, |01⟩ is also written |0⟩|1⟩ or |0⟩ ⊗ |1⟩. The sign ⊗ is called the **tensor product** and means "these qubits side by side". Left of ⊗ is qubit 1, right of it is qubit 0, the same order as the digits.
+
+When the qubits are in superpositions, ⊗ multiplies out like brackets: every part on the left times every part on the right, labels glued together. Intro lesson 8's state, qubit 1 in |0⟩ and qubit 0 in |+⟩:
+
+```
+|0⟩ ⊗ (0.707|0⟩ + 0.707|1⟩) = 0.707|00⟩ + 0.707|01⟩
+```
+
+And both in |+⟩:
+
+```
+(0.707|0⟩ + 0.707|1⟩) ⊗ (0.707|0⟩ + 0.707|1⟩)
+  = 0.5|00⟩ + 0.5|01⟩ + 0.5|10⟩ + 0.5|11⟩
+```
+
+(0.707 × 0.707 = 0.5.) An entangled state, like the Bell state 0.707|00⟩ + 0.707|11⟩, is exactly one that **can't** be written as something ⊗ something. That's intro lesson 10's definition in this notation.
+
+> **What this hides:** there is also a mirrored symbol ⟨ψ|, called a **bra** (so ⟨ ⟩ together is a "bra-ket", hence the name). ⟨0|ψ⟩ means "the amplitude of 0 in ψ", so ⟨0|ψ⟩ = α. You'll see it in papers; this course doesn't need it.
+
+<Question id="beta">
+  |ψ⟩ = 0.6|0⟩ + 0.8|1⟩. What is β? (Type a number.)
+</Question>
+
+<Question id="ket10" options={["|01⟩", "|10⟩", "|11⟩", "|00⟩"]}>
+  Which ket is |1⟩ ⊗ |0⟩?
+</Question>
+
+<Question id="matrix" options={["0.707|0⟩ + 0.707|1⟩", "0.707|0⟩ − 0.707|1⟩", "|0⟩", "|1⟩"]}>
+  Multiply out H|0⟩ with the matrix of H. Which state do you get?
+</Question>

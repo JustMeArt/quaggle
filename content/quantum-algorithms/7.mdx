@@ -1,0 +1,154 @@
+export const answers = { clbits: "2", constant: "{'00': 1000}", gate_cx: "cx", secret: "{'0110': 1000}" };
+
+# Both algorithms in Qiskit
+
+Time to run them for real. Open your `quantum` folder from the Qiskit course, activate the virtual environment, and make two new files.
+
+## Deutsch–Jozsa: `dj.py`
+
+Two input bits on qubits 0 and 1, the extra qubit on qubit 2, and the balanced oracle from lesson 5, f(x) = x₀ ⊕ x₁:
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+qc = QuantumCircuit(3, 2)
+
+# prepare: extra qubit into |−⟩, inputs into |+⟩
+qc.x(2)
+qc.h(2)
+qc.h(0)
+qc.h(1)
+qc.barrier()
+
+# the oracle: balanced, f(x) = x0 XOR x1
+qc.cx(0, 2)
+qc.cx(1, 2)
+qc.barrier()
+
+# read: H on the inputs, measure only the inputs
+qc.h(0)
+qc.h(1)
+qc.measure([0, 1], [0, 1])
+
+print(qc)
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.c.get_counts())
+```
+
+Run it with `python dj.py`.
+
+## What's new
+
+- Lines starting with `#` are **comments**: Python skips them. They're notes for the reader.
+- `QuantumCircuit(3, 2)` makes **3 qubits** and **2 classical bits**. A classical bit is a normal bit that stores a measurement result. Before, `measure_all()` made them for you.
+- `qc.barrier()` draws the `░` line from the Qiskit course. It changes nothing; here it fences the oracle off so you can see the three steps in the drawing.
+- `qc.measure([0, 1], [0, 1])` measures **qubit 0 into bit 0 and qubit 1 into bit 1**. The extra qubit isn't measured: it's |−⟩ and would only add a random digit.
+- `.data.c` instead of `.data.meas`: the classical bits made by `QuantumCircuit(3, 2)` are called `c`, the ones `measure_all()` made are called `meas`.
+
+## What you get
+
+The drawing shows the three steps between the barriers:
+
+```
+     ┌───┐      ░            ░ ┌───┐┌─┐
+q_0: ┤ H ├──────░───■────────░─┤ H ├┤M├───
+     ├───┤      ░   │        ░ ├───┤└╥┘┌─┐
+q_1: ┤ H ├──────░───┼────■───░─┤ H ├─╫─┤M├
+     ├───┤┌───┐ ░ ┌─┴─┐┌─┴─┐ ░ └───┘ ║ └╥┘
+q_2: ┤ X ├┤ H ├─░─┤ X ├┤ X ├─░───────╫──╫─
+     └───┘└───┘ ░ └───┘└───┘ ░       ║  ║
+c: 2/════════════════════════════════╩══╩═
+                                     0  1
+```
+
+And the counts:
+
+```
+{'11': 1000}
+```
+
+Not "about 500 each" like the Bell state: **every** shot gives 11. Interference left only one pattern with any amplitude. Not 00, so f is balanced.
+
+Now make it constant: delete the two `qc.cx` lines (or put a `#` in front of them) and run again. Predict first.
+
+## Bernstein–Vazirani: `bv.py`
+
+For this one, the secret goes in a variable, and Python builds the oracle from it:
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+s = "101"   # the secret
+n = len(s)  # number of input bits
+
+qc = QuantumCircuit(n + 1, n)
+
+# prepare: extra qubit (number n) into |−⟩, inputs into |+⟩
+qc.x(n)
+qc.h(range(n + 1))
+qc.barrier()
+
+# the oracle: a CNOT onto the extra qubit from every input where s has a 1
+for i, bit in enumerate(reversed(s)):
+    if bit == "1":
+        qc.cx(i, n)
+qc.barrier()
+
+qc.h(range(n))
+qc.measure(range(n), range(n))
+
+print(qc)
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.c.get_counts())
+```
+
+## Line by line
+
+- `s = "101"` stores the secret as **text** (the quotes make it text). `len(s)` is its length, 3, so `n` is 3: inputs are qubits 0, 1 and 2, the extra qubit is qubit 3.
+- `range(n + 1)` means the numbers 0, 1, 2, 3 (a range stops **before** its end). `qc.h(range(n + 1))` puts H on all four qubits at once, which saves writing four lines.
+- `for i, bit in enumerate(reversed(s)):` is a **loop**: the indented lines below it run once per character of s. `reversed(s)` reads s from right to left, because the rightmost digit belongs to qubit 0. `enumerate` counts along, so `i` is the qubit number and `bit` is that qubit's digit of s: first `i = 0, bit = "1"`, then `i = 1, bit = "0"`, then `i = 2, bit = "1"`.
+- `if bit == "1":` runs the line below it only when the digit is 1. `==` means "is equal to" (a single `=` stores a value).
+- `qc.measure(range(n), range(n))` measures qubit 0 into bit 0, 1 into 1, 2 into 2.
+
+Run it:
+
+```
+{'101': 1000}
+```
+
+The secret, read out in one query. Change `s` to any string of 0s and 1s, as long as you like, and run it again. The circuit grows, the oracle is still used once, and the counts are always exactly s.
+
+> **What this hides:** in the game, you aren't supposed to know s; here you wrote it into the file yourself to build the box. In a real use, the oracle would come from somewhere else, and you'd only be handed the box. The circuit around it doesn't change. To run either file on real IBM hardware, use the setup from the end of the Qiskit course; expect a few wrong patterns from noise.
+
+## What you know now
+
+Dirac notation, global and relative phase, phase kickback, oracles, and two algorithms that beat any exact classical method by asking a quantum question once. The same three moves, **H to spread out, a phase oracle to mark, H to interfere**, are also how Grover's search algorithm starts. Answer every question to get your certificate.
+
+<Question id="clbits">
+  Fill in so the circuit has 3 qubits and 2 classical bits (type only the missing part):
+
+  ```python
+  qc = QuantumCircuit(3, ___)
+  ```
+</Question>
+
+<Question id="constant" options={["{'00': 1000}", "{'11': 1000}", "{'00': 500, '11': 500}", "{'00': 250, '01': 250, '10': 250, '11': 250}"]}>
+  You delete both `qc.cx` lines from `dj.py` and run it. Which counts do you get?
+</Question>
+
+<Question id="gate_cx">
+  Fill in the gate that makes the Bernstein–Vazirani oracle (type only the missing part):
+
+  ```python
+  if bit == "1":
+      qc.___(i, n)
+  ```
+</Question>
+
+<Question id="secret" options={["{'0110': 1000}", "{'0110': 500, '1001': 500}", "{'1': 1000}", "{'0000': 1000}"]}>
+  You set `s = "0110"` in `bv.py` and run it. Which counts do you get?
+</Question>

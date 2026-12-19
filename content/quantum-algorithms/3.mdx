@@ -1,0 +1,78 @@
+export const answers = { xminus: "−|−⟩", which: "Only the control" };
+
+# Phase kickback: when the target changes the control
+
+CNOT looks one-way: the control decides, the target gets flipped. This lesson shows a case where the effect goes the other way, and the control is the one that changes. It's called **phase kickback**, and it's the engine of the next three lessons.
+
+## X on |−⟩
+
+First a small fact. Apply X to |−⟩. X swaps the two amplitudes:
+
+```
+X|−⟩ = X(0.707|0⟩ − 0.707|1⟩)
+     = −0.707|0⟩ + 0.707|1⟩
+     = −(0.707|0⟩ − 0.707|1⟩)
+     = −|−⟩
+```
+
+Flipping |−⟩ gives |−⟩ back, with a minus sign in front of everything. On its own that's a global phase, so nothing visible happened (last lesson). Keep the minus sign in mind anyway.
+
+(For comparison: X|+⟩ = |+⟩, no sign at all, because both amplitudes are equal.)
+
+## CNOT with the target in |−⟩
+
+Now put the target, qubit 0, into |−⟩ and the control, qubit 1, into |+⟩. Multiplied out with ⊗ (lesson 1):
+
+```
+|+⟩ ⊗ |−⟩ = 0.5|00⟩ − 0.5|01⟩ + 0.5|10⟩ − 0.5|11⟩
+```
+
+Group it by the control's digit:
+
+```
+0.707|0⟩ ⊗ |−⟩   +   0.707|1⟩ ⊗ |−⟩
+ control 0             control 1
+```
+
+CNOT applies X to the target only in the part where the control is 1. And X|−⟩ = −|−⟩:
+
+```
+0.707|0⟩ ⊗ |−⟩   +   0.707|1⟩ ⊗ (−|−⟩)
+= (0.707|0⟩ − 0.707|1⟩) ⊗ |−⟩
+= |−⟩ ⊗ |−⟩
+```
+
+The minus sign has nowhere to stay on the target, which is |−⟩ in both parts. It ends up on the control's |1⟩ part. **The target is unchanged and the control went from |+⟩ to |−⟩.** The sign was "kicked back" from the target to the control.
+
+You can check it the lesson 9 way too: CNOT swaps the amplitudes of |10⟩ and |11⟩, so +0.5 and −0.5 trade places:
+
+```
+before:  0.5|00⟩ − 0.5|01⟩ + 0.5|10⟩ − 0.5|11⟩
+after:   0.5|00⟩ − 0.5|01⟩ − 0.5|10⟩ + 0.5|11⟩
+```
+
+That's |−⟩ ⊗ |−⟩ multiplied out.
+
+## Making it visible
+
+The control now carries a relative phase, and lesson 2 says how to read one: H, then measure. H turns the control's |−⟩ into |1⟩, so measuring qubit 1 gives **1 every time**. Without the CNOT it would still be |+⟩, and H would give 0 every time.
+
+The playground below starts with the setup already placed: X and H on q0 make |−⟩, H on q1 makes |+⟩. Then:
+
+1. Pick CNOT, click q1 (control), then q0 (target). The probabilities don't move: the change is only in the signs.
+2. Pick H and click q1. Only |10⟩ and |11⟩ are left: qubit 1 is 1 in both.
+3. Press Reset and add only the H on q1, no CNOT. Now only |00⟩ and |01⟩ are left: qubit 1 is 0.
+
+<Circuit start={[{ name: "X", q: 0 }, { name: "H", q: 0 }, { name: "H", q: 1 }]} />
+
+## Why this matters
+
+CNOT asks "is the control 1?" and normally writes the answer into the target. With the target in |−⟩, the answer lands in the **phase of the control** instead, where H can turn it into a bit. The algorithms in the next lessons replace CNOT with a bigger box that asks a more interesting question, and read the answer exactly this way.
+
+<Question id="xminus" options={["|−⟩", "−|−⟩", "|+⟩", "|1⟩"]}>
+  What is X|−⟩?
+</Question>
+
+<Question id="which" options={["Only the control", "Only the target", "Both", "Neither"]}>
+  The control is in |+⟩, the target in |−⟩, and you apply CNOT. Which qubit's state changes?
+</Question>

@@ -1,0 +1,73 @@
+export const answers = { kind: "Balanced", xor: "0", sign: "−1" };
+
+# Oracles: a function in a closed box
+
+Quantum algorithms are usually explained with a game: someone hands you a closed box that computes a function. You can't look inside, you can only ask it questions. How few questions do you need to learn something about the function? This lesson sets up the game; the next one wins it.
+
+## Functions on bits
+
+A **function** f takes an input and gives an output. Here the input is a bit x and the output is a bit, written f(x) ("f of x"). There are only four such functions:
+
+```
+           f(0)  f(1)
+f = 0       0     0      always 0
+f = 1       1     1      always 1
+f = x       0     1      gives back its input
+f = NOT x   1     0      flips its input
+```
+
+The first two are called **constant**: same output whatever the input. The last two are called **balanced**: output 0 for half the inputs and 1 for the other half.
+
+## The question
+
+You get one of these four functions in a closed box. **Is it constant or balanced?**
+
+Each time you put an input in and read the output is called a **query**. A normal computer needs **two** queries: f(0) alone tells you nothing (f(0) = 0 fits both "always 0" and "f = x"), so you must also ask f(1) and compare.
+
+## Putting the box in a circuit
+
+To ask a quantum computer, the box has to be a gate. But a gate can't just replace x by f(x): for "always 0", both inputs give 0, so you couldn't tell afterwards which input went in. Quantum gates are never allowed to lose information like that (H twice and X twice are both "nothing", every gate can be undone).
+
+The standard trick: keep x as it is and use a second, extra qubit y for the answer. The box **flips y when f(x) is 1**:
+
+```
+|y⟩|x⟩  →  |y ⊕ f(x)⟩|x⟩
+```
+
+The sign ⊕ means **XOR**, adding bits where 1 ⊕ 1 = 0: 0 ⊕ 0 = 0, 0 ⊕ 1 = 1, 1 ⊕ 0 = 1, 1 ⊕ 1 = 0. "y ⊕ f(x)" is exactly "y, flipped if f(x) is 1". Do it twice and y is back where it started, so nothing is lost.
+
+A box built like this is called an **oracle**, written U_f. In this course x is qubit 0 and the extra qubit y is qubit 1. Each of the four functions is a tiny circuit:
+
+```
+f = 0       nothing
+f = 1       X on y                (always flip)
+f = x       CNOT, control x, target y
+f = NOT x   CNOT x → y, then X on y
+```
+
+Try the f = x oracle on both inputs. Pick CNOT and click q0, then q1: with x = 0 nothing happens. Clear, put X on q0 first (x = 1), then the CNOT: now y flips, the state is |11⟩.
+
+<Circuit />
+
+## The oracle with y in |−⟩
+
+Here's where lesson 3 comes in. Set y to |−⟩ instead of 0 or 1. "Flip y" is X on |−⟩, which gives −|−⟩. So:
+
+- if f(x) = 0, nothing happens
+- if f(x) = 1, y is flipped, and the minus sign kicks back onto the |x⟩ part
+
+```
+|−⟩|x⟩  →  (−1)^f(x) |−⟩|x⟩
+```
+
+Read (−1)^f(x) as "−1 multiplied f(x) times": it's +1 when f(x) = 0 and −1 when f(x) = 1. So the oracle leaves y alone and puts a **minus sign on exactly those inputs where f(x) = 1**. This is called a **phase oracle**. On a single input that's only a global phase, but next lesson x is in a superposition of both inputs at once, and the signs become relative.
+
+<Question id="kind" options={["Constant", "Balanced"]}>
+  A function has f(0) = 1 and f(1) = 0. Is it constant or balanced?
+</Question>
+
+<Question id="xor">1 ⊕ 1 = ___ (Type a number.)</Question>
+
+<Question id="sign" options={["+1", "−1"]}>
+  The extra qubit is in |−⟩ and f(x) = 1. What does the oracle multiply the |x⟩ part by?
+</Question>

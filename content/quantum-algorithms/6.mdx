@@ -1,0 +1,72 @@
+export const answers = { fx: "1", wires: "q0 and q2", readout: "110", classical5: "5" };
+
+# Bernstein–Vazirani: reading a hidden string
+
+Deutsch–Jozsa answered a yes/no question. **Bernstein–Vazirani** (Ethan Bernstein and Umesh Vazirani, 1993) uses the very same circuit to read out a whole hidden number in one query.
+
+## The hidden string
+
+The box hides a secret string of bits, called **s**, for example s = 101. Its function multiplies s and the input x bit by bit, then XORs (lesson 4) the results:
+
+```
+f(x) = s₂x₂ ⊕ s₁x₁ ⊕ s₀x₀
+```
+
+Here s₀ is the rightmost bit of s, like qubit 0, and x₀ is the input bit on qubit 0. With s = 101 and input x = 111:
+
+```
+s = 1 0 1
+x = 1 1 1
+    ↓ ↓ ↓   multiply each pair
+    1 0 1
+f(x) = 1 ⊕ 0 ⊕ 1 = 0
+```
+
+Put differently: f(x) is 1 when an **odd** number of the positions where s has a 1 are also 1 in x. Your job: find s.
+
+## A normal computer: one query per bit
+
+The best you can do is ask one bit at a time. x = 001 gives f(x) = s₀, x = 010 gives s₁, x = 100 gives s₂. A 3-bit secret takes 3 queries, a 100-bit secret 100 queries, because each answer is a single bit.
+
+## The quantum circuit: same as Deutsch–Jozsa
+
+H on every input qubit, the extra qubit in |−⟩, the oracle **once**, H on every input qubit, measure. The pattern you measure **is s**, every time.
+
+The oracle is easy to build: one CNOT from each input qubit where s has a 1, onto the extra qubit. Each CNOT adds that input bit into y with ⊕, so together they compute y ⊕ f(x). For s = 101, that's a CNOT from q0 and one from q2.
+
+## Why the result is s
+
+The phase oracle puts (−1)^f(x) on every input. Because f is an XOR of separate pieces, that sign splits into one sign per qubit (two minus signs make a plus, just like 1 ⊕ 1 = 0): an input qubit where s has a 1 gets a minus on its |1⟩ part, a qubit where s has a 0 gets nothing.
+
+So after the oracle, each input qubit is on its own again (no entanglement), and each is either:
+
+- |−⟩, where s has a 1: lesson 3's kickback, from that qubit's CNOT
+- |+⟩, where s has a 0: no CNOT, nothing happened
+
+Then H on each one, the move from lesson 2: |−⟩ gives 1, |+⟩ gives 0. Each qubit reads out its own bit of s. One query, all of s.
+
+Deutsch–Jozsa's example from last lesson, f(x) = x₀ ⊕ x₁, was secretly Bernstein–Vazirani with s = 11, which is why it gave 11.
+
+## Try it
+
+Two input bits on q0 and q1, extra qubit q2, and a hidden s with one CNOT from q1 onto q2. Before you click: what will you read? Then add H on q0 and q1. Every pattern left ends in 10, so s = 10.
+
+<Circuit qubits={3} start={[{ name: "X", q: 2 }, { name: "H", q: 2 }, { name: "H", q: 0 }, { name: "H", q: 1 }, { name: "CNOT", control: 1, target: 2 }]} />
+
+> **What this hides:** "one query instead of n" is a real but small gain, because a normal computer with n queries is still fast. Bernstein and Vazirani used this as a stepping stone to a problem with a much bigger gap, and the same ideas (H, a phase oracle, H) come back in Simon's algorithm and then in Shor's algorithm for breaking RSA.
+
+<Question id="fx" options={["0", "1"]}>
+  s = 011 and x = 010. What is f(x)?
+</Question>
+
+<Question id="wires" options={["q0 and q2", "q1 only", "q0, q1 and q2", "q2 only"]}>
+  You build the oracle for s = 101. Which input qubits get a CNOT onto the extra qubit?
+</Question>
+
+<Question id="readout">
+  Bernstein–Vazirani with 3 input bits gives 110 on every shot. What is s?
+</Question>
+
+<Question id="classical5">
+  A normal computer, querying one bit at a time: how many queries does it need for a 5-bit s? (Type a number.)
+</Question>

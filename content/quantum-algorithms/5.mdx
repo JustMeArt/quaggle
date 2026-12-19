@@ -1,0 +1,79 @@
+export const answers = { result00: "Constant", queries: "1", classical: "3" };
+
+# Deutsch–Jozsa: one query instead of many
+
+Last lesson's question, constant or balanced, takes a normal computer two queries. A quantum computer needs one. This is **Deutsch's algorithm** (David Deutsch, 1985), the first proof that a quantum computer can beat a normal one at anything.
+
+## The circuit
+
+x is qubit 0, the extra qubit y is qubit 1.
+
+1. **Prepare:** X then H on y, which makes y = |−⟩. H on x, which makes x = |+⟩.
+2. **Query:** the oracle, once.
+3. **Read:** H on x, then measure x.
+
+Result 0 means constant, result 1 means balanced.
+
+## Why it works
+
+After step 1, x is |+⟩ = 0.707|0⟩ + 0.707|1⟩: both inputs at once. The phase oracle (lesson 4) puts (−1)^f(x) on each part:
+
+```
+0.707 × (−1)^f(0) |0⟩  +  0.707 × (−1)^f(1) |1⟩
+```
+
+(y stays |−⟩ the whole time and is left out.) Now compare the two signs:
+
+- **Constant**, f(0) = f(1): both signs are the same. The state is |+⟩, or −|+⟩ when both are −1, which is |+⟩ with a global phase.
+- **Balanced**, f(0) ≠ f(1): the signs differ. The state is |−⟩ or −|−⟩.
+
+The final H reads the relative phase (lesson 2): |+⟩ gives 0, |−⟩ gives 1. One query asked the oracle about both inputs, and interference turned "same or different" into a single bit. Note what the algorithm does **not** tell you: f(0) or f(1) themselves. It only answers the question asked.
+
+## Try it
+
+The playground starts with steps 1 and 2 already placed, using the balanced oracle f = x (the CNOT from q0 to q1). Add H on q0: only patterns with q0 = 1 are left, so measuring x gives 1. Balanced.
+
+Then press Reset, Undo once to remove the CNOT (now the oracle is f = 0, "nothing"), and add H on q0: q0 is 0 in every pattern left. Constant. Try f = 1 too: Reset, Undo, add X on q1 as the oracle, then H on q0.
+
+<Circuit start={[{ name: "X", q: 1 }, { name: "H", q: 1 }, { name: "H", q: 0 }, { name: "CNOT", control: 0, target: 1 }]} />
+
+## More input bits: Deutsch–Jozsa
+
+Richard Jozsa and Deutsch extended it in 1992. Now x is several bits, say 2, so there are 4 inputs: 00, 01, 10, 11. The function is **promised** to be either constant (the same output on all 4) or balanced (0 on exactly 2 inputs, 1 on the other 2).
+
+A normal computer, in the worst case, needs **3** queries: two answers that agree could still be the start of a balanced function, and only the third settles it. With n input bits, that's 2ⁿ⁻¹ + 1 queries (half the inputs, plus one), which grows fast.
+
+The quantum circuit is the same as before, just wider: H on every input qubit, y in |−⟩, the oracle once, H on every input qubit, measure. **All zeros means constant, anything else means balanced.**
+
+Why: after the first H's, each of the 4 inputs has amplitude 0.5, and the oracle puts a sign on each. At the end, H on both qubits makes the new amplitude of 00 equal to 0.5 × (the sum of all four amplitudes), because H's rule for a is "0.707 × (a + b)", with a plus for every part:
+
+```
+amplitude of 00 = 0.5 × 0.5 × (sign of 00 + sign of 01 + sign of 10 + sign of 11)
+```
+
+- **Constant:** all four signs equal, the sum is +4 or −4, so the amplitude of 00 is +1 or −1. You measure 00 every time.
+- **Balanced:** two plus, two minus, the sum is 0. You **never** measure 00.
+
+That's interference doing exactly what intro lesson 7 promised: for a constant f, every path adds up on 00; for a balanced f, they cancel there.
+
+## Try it with 2 input bits
+
+Inputs are q0 and q1, the extra qubit is q2. The oracle here is the balanced f(x) = x₀ ⊕ x₁, where x₀ is the input bit on qubit 0 and x₁ the one on qubit 1 (so f is 1 when they differ): one CNOT from q0 to q2 and one from q1 to q2.
+
+Add H on q0 and H on q1: only patterns ending in 11 are left, never 00. Balanced. Reset and Undo twice to remove the oracle (constant f = 0), then add the two H's: only patterns ending in 00.
+
+<Circuit qubits={3} start={[{ name: "X", q: 2 }, { name: "H", q: 2 }, { name: "H", q: 0 }, { name: "H", q: 1 }, { name: "CNOT", control: 0, target: 2 }, { name: "CNOT", control: 1, target: 2 }]} />
+
+> **What this hides:** Deutsch–Jozsa solves a made-up problem, and a normal computer that guesses randomly can answer it with high confidence in a few queries. Its job is to show, as simply as possible, that quantum queries can do something no exact classical method can. The next algorithm does the same for a problem that looks a lot more useful.
+
+<Question id="result00" options={["Constant", "Balanced", "Can't tell"]}>
+  You run Deutsch–Jozsa with 2 input bits and measure 00. Is f constant or balanced?
+</Question>
+
+<Question id="queries" options={["1", "2", "3", "4"]}>
+  How many times does the Deutsch–Jozsa circuit use the oracle?
+</Question>
+
+<Question id="classical">
+  A normal computer, 2 input bits, worst case: how many queries does it need to be sure? (Type a number.)
+</Question>
