@@ -43,6 +43,7 @@ Courses pause until I've caught up with them myself. The site grows around them 
 14. [x] Resources page: curated links with one line each (watch, read, do), grouped by level; the footer's resources column points to it
 15. [x] Playground page: the Bloch sphere and circuit playground on their own, outside lessons
 16. [ ] Articles: what a quantum computer is (fill in the placeholder), ways to picture a qubit, physical vs logical qubits, simulator vs real hardware, hardware platforms, where things stand (dated), how to read a quantum paper (with a walk through one real paper). An `/articles` index once there are a few
+    - Sources for later: my bookmarks from the summer school Discord (a lot of links), and a GitHub repo where people compiled every resource shared in that Discord. Also fits the resources page.
 17. [x] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
 
 Noted, not now (2026-12-19, after the footer PR):
