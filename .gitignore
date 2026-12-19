@@ -42,3 +42,6 @@ next-env.d.ts
 
 # personal learning notes
 knowledge.md
+
+# design reference screenshots of other sites (kept local, links in design/references/notes.md)
+design/references/*.png
