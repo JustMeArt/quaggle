@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { applyGate, fmt, H, X, Z } from "@/lib/sim";
+import { applyGate, H, X, Z } from "@/lib/sim";
 
 // One qubit a|0⟩ + b|1⟩ with real amplitudes, drawn on the Bloch sphere seen from the front.
 // Real amplitudes only reach this front circle; the depth direction is phase (complex numbers, a later course).
@@ -12,6 +12,9 @@ const C = 110; // centre of the drawing
 const PAD = 24; // room for the |+⟩ and |−⟩ labels at the sides
 
 const gates = { X, H, Z };
+
+// always 3 decimals, so the text keeps its width while dragging (otherwise lines rewrap and the widget wobbles)
+const num = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "−");
 
 export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number; b?: number; showGates?: boolean }) {
   const [[a, b], setState] = useState<number[]>([a0, b0]);
@@ -40,7 +43,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
     setAngle((((deg + 540) % 360) - 180) * (Math.PI / 180));
   }
 
-  const ket = `${fmt(a)}|0⟩ ${b < -0.0005 ? "−" : "+"} ${fmt(Math.abs(b))}|1⟩`;
+  const ket = `${num(a)}|0⟩ ${b < -0.0005 ? "−" : "+"} ${num(Math.abs(b))}|1⟩`;
   const label = "font-mono text-sm fill-muted-foreground";
 
   return (
@@ -82,18 +85,23 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
       </svg>
 
       <figcaption className="flex-1 space-y-4">
-        <p className="font-mono text-lg">{ket}</p>
-        {[a, b].map((amp, result) => (
-          <div key={result} className="font-mono text-sm">
-            <div className="flex justify-between">
-              <span>read {result}: amplitude {fmt(amp)}</span>
-              <span>probability {fmt(amp * amp)}</span>
+        <p className="font-mono text-lg whitespace-pre">{ket}</p>
+        {/* fixed columns, numbers right-aligned: nothing moves when the values change */}
+        <div className="grid grid-cols-[auto_1fr_1fr] gap-x-4 gap-y-1 font-mono text-sm tabular-nums">
+          <span />
+          <span className="text-right text-muted-foreground">amplitude</span>
+          <span className="text-right text-muted-foreground">probability</span>
+          {[a, b].map((amp, result) => (
+            <div key={result} className="col-span-3 grid grid-cols-subgrid">
+              <span>read {result}</span>
+              <span className="text-right">{num(amp)}</span>
+              <span className="text-right">{num(amp * amp)}</span>
+              <div className="col-span-3 mb-2 h-2 bg-muted">
+                <div className="h-full bg-primary" style={{ width: `${amp * amp * 100}%` }} />
+              </div>
             </div>
-            <div className="mt-1 h-2 bg-muted">
-              <div className="h-full bg-primary" style={{ width: `${amp * amp * 100}%` }} />
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
         <div className="flex flex-wrap gap-2">
           {showGates &&
             Object.entries(gates).map(([name, gate]) => (

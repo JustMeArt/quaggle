@@ -15,7 +15,7 @@ Start a new thread per step: "We're on step N, see PLAN.md."
 
 Separate sub-project/thread: design system (finder/filter/judge agent workflow vs a single agent). Start it after step 4, before step 5, so login and certificate screens are built on it.
    - [x] Background: shadcn theming, subagents vs skills (token-auditor experiment)
-   - [ ] References: 3-5 sites, screenshots + one line each in design/references/
+   - [x] References: 3-5 sites, screenshots + one line each in design/references/
    - [x] Install shadcn/ui
    - [x] Finder / filter / judge agents, run them
    - [x] Single agent on the same input, compare (first round, see design/benchmarks.md)
@@ -45,13 +45,12 @@ Courses pause until I've caught up with them myself. The site grows around them 
 16. [ ] Articles: what a quantum computer is (fill in the placeholder), ways to picture a qubit, physical vs logical qubits, simulator vs real hardware, hardware platforms, where things stand (dated), how to read a quantum paper (with a walk through one real paper). Placeholders and the `/articles` index are up (2026-12-20); writing each one comes later
     - Sources for later: my bookmarks from the summer school Discord (a lot of links), and a GitHub repo where people compiled every resource shared in that Discord. Also fits the resources page.
 17. [x] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
+18. [x] Cleanup: footer's double "Resources" link removed and footer links to the current page scroll to the top, Bloch widget numbers fixed-width (no more rewrap/wobble while dragging), `app-map.md` naming every page and UI part
+19. [ ] 3D Bloch sphere with phase: complex amplitudes, the point moves over the whole sphere (not just the front circle), S/T gates turn it around the z axis. Topic: complex numbers in TS, 3D projection in SVG (or a library?)
 
 Noted, not now (2026-12-19, after the footer PR):
-- Footer links overlap: "All resources" under the tiles and "Resources" under Learn both go to /resources. Clicking one, scrolling down and clicking the other doesn't jump back to the top (Next keeps the scroll position when the link points at the page you're already on).
 - I go through every link on the resources page myself and filter/check them.
 - A random fact, shown on the home page or in the footer's blue "Build circuits" band.
-- Bloch sphere widget only shows the front circle (2D), not a 3D sphere; the probability rows have formatting issues. Fine as is for now.
-- An `app-map.md`: every page and UI element (footer band, tiles, widgets...), what it's called and which file it lives in, so agents (and I) can find and name things quickly. Idea from a recent talk on guidance for agents working on UIs.
 
 Carried over: design references, `/design-bench`. Maybe later: a profile page (progress + certificates), circuit questions checked by the simulator, Qiskit in the browser (Pyodide), a hardware and noise course.
 Still out: forums, payments, leaderboards.
