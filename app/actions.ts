@@ -3,9 +3,8 @@
 import { answers } from "@/content/answers";
 import { db } from "@/db";
 import { progress } from "@/db/schema";
-
-// ponytail: everyone shares this id until login (step 5)
-const DEV_USER = "dev-user";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 type Result = { correct: boolean; answer: string };
 
@@ -29,8 +28,12 @@ export async function checkAnswer(
 
   const correct = normalize(answer) === normalize(answers[id]);
 
+  // logged out: still check the answer, just don't save it
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { correct, answer };
+
   // one row per user and question; solved only goes false -> true, never back
-  const row = { userId: DEV_USER, questionId: id, solved: correct };
+  const row = { userId: session.user.id, questionId: id, solved: correct };
   if (correct) {
     await db
       .insert(progress)

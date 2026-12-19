@@ -5,7 +5,7 @@ process.loadEnvFile(".env.local");
 
 export default defineConfig({
   dialect: "postgresql",
-  schema: "./db/schema.ts",
+  schema: ["./db/schema.ts", "./db/auth-schema.ts"],
   out: "./drizzle",
   // migrations use the direct connection, not the pooler
   dbCredentials: { url: process.env.DATABASE_URL_UNPOOLED! },

@@ -8,6 +8,20 @@
       "when": 1797548030366,
       "tag": "0000_gifted_gwen_stacy",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797690502931,
+      "tag": "0001_smart_dragon_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797690904421,
+      "tag": "0002_dusty_energizer",
+      "breakpoints": true
     }
   ]
 }

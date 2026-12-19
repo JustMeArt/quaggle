@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Silkscreen } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { AuthButton } from "@/app/ui/auth-button";
 
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["300", "400", "600"], variable: "--font-sans" });
 const pixel = Silkscreen({ subsets: ["latin"], weight: "400", variable: "--font-pixel" });
@@ -29,6 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Quaggle
             </Link>
             <Link href="/courses" className={nav}>Courses</Link>
+            <div className="ml-auto">
+              <AuthButton />
+            </div>
           </div>
         </header>
         {children}
