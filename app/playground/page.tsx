@@ -18,13 +18,13 @@ export default function Playground() {
       <section className="mb-12 border-t border-foreground pt-10">
         <SectionLabel n={1}>One qubit</SectionLabel>
         <p className="max-w-2xl text-muted-foreground">Drag the point around the Bloch sphere, or press a gate to move it. S and T turn the phase: the point goes around the vertical axis.</p>
-        <Qubit showGates phase />
+        <div className="max-w-2xl"><Qubit showGates phase /></div>
       </section>
 
       <section className="border-t border-foreground pt-10">
         <SectionLabel n={2}>Circuits</SectionLabel>
         <p className="max-w-2xl text-muted-foreground">Three qubits, all starting at |0⟩. Place gates and watch all eight amplitudes.</p>
-        <Circuit qubits={3} />
+        <div className="max-w-2xl"><Circuit qubits={3} /></div>
       </section>
     </main>
   );
