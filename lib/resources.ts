@@ -24,7 +24,7 @@ export const levels: { title: string; links: { kind: "watch" | "read" | "do"; hr
     title: "Deeper",
     links: [
       { kind: "read", href: "https://arxiv.org/abs/1907.09415", label: "Ronald de Wolf: Quantum Computing lecture notes", note: "Free, compact university course: algorithms, complexity, error correction." },
-      { kind: "read", href: "https://www.preskill.caltech.edu/ph229/", label: "John Preskill: Caltech Ph219 notes", note: "The classic graduate notes on quantum information and computation." },
+      { kind: "read", href: "https://www.preskill.caltech.edu/ph219/", label: "John Preskill: Caltech Ph219 notes", note: "The classic graduate notes on quantum information and computation." },
       { kind: "read", href: "https://quantumalgorithmzoo.org", label: "Quantum Algorithm Zoo", note: "Catalogue of known quantum algorithms and their speedups." },
       { kind: "read", href: "https://arxiv.org/list/quant-ph/new", label: "New papers on arXiv (quant-ph)", note: "Where research appears first, every weekday." },
       { kind: "read", href: "https://scottaaronson.blog/", label: "Shtetl-Optimized", note: "Aaronson's blog: sober takes on new quantum claims." },

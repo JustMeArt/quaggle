@@ -115,7 +115,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
       </div>
 
       <figcaption>
-        <table className="w-full font-mono text-sm">
+        <table className="w-full font-mono text-sm tabular-nums">
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
               <th className="pb-1 font-normal">pattern</th>

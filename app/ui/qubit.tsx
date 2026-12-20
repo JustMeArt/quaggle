@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { fmt as num } from "@/lib/sim";
 import { amplitudes, fromReal, gates, type Complex, type Vec } from "@/lib/bloch";
 
 // One qubit on the Bloch sphere (math in lib/bloch.ts).
@@ -13,8 +14,6 @@ const C = 110; // centre of the drawing
 const PAD = 24; // room for the side labels
 const DEG = Math.PI / 180;
 
-// always 3 decimals, so the text keeps its width while dragging (otherwise lines rewrap and the widget wobbles)
-const num = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "−");
 const cnum = ({ re, im }: Complex) => `${num(re)} ${im < -0.0005 ? "−" : "+"} ${num(Math.abs(im))}i`;
 
 // 3D point → drawing. First turn the sphere by A around the vertical axis, then tilt it by E towards you.
@@ -171,7 +170,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
             { text: phase ? cnum(b) : num(b.re), prob: b.re ** 2 + b.im ** 2 },
           ].map(({ text, prob }, result) => (
             <div key={result} className="col-span-3 grid grid-cols-subgrid">
-              <span>read {result}</span>
+              <span className="whitespace-nowrap">read {result}</span>
               <span className="text-right whitespace-pre">{text}</span>
               <span className="text-right">{num(prob)}</span>
               <div className="col-span-3 mb-2 h-2 bg-muted">

@@ -142,6 +142,9 @@
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
 }
 
+/* native parts (scrollbars, form controls) follow light/dark too */
+:root { color-scheme: light dark; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -13,7 +13,7 @@ export function AuthButton() {
   if (!session) {
     return (
       <Button size="sm" onClick={() => authClient.signIn.social({ provider: "github" })}>
-        Sign in with GitHub
+        Sign in<span className="hidden sm:inline"> with GitHub</span>
       </Button>
     );
   }

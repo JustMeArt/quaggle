@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
 // defaultColor false = colours only as --shiki-light/--shiki-dark variables, globals.css picks one.
 export default createMDX({
   options: {
+    // tables, strikethrough, task lists (GitHub-flavoured Markdown)
+    remarkPlugins: ["remark-gfm"],
     rehypePlugins: [["@shikijs/rehype", { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }]],
   },
 })(nextConfig);
