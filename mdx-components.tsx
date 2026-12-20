@@ -11,6 +11,8 @@ const components: MDXComponents = {
   Qubit,
   h1: (props) => <h1 className="mb-6 text-3xl font-light sm:text-4xl" {...props} />,
   h2: (props) => <h2 className="mt-12 mb-4 border-b border-foreground pb-1.5 font-mono text-sm font-semibold tracking-widest uppercase" {...props} />,
+  h3: (props) => <h3 className="mt-8 mb-3 text-lg font-semibold" {...props} />,
+  h4: (props) => <h4 className="mt-6 mb-2 font-mono text-sm font-semibold" {...props} />,
   p: (props) => <p className="my-4 max-w-[65ch] leading-relaxed" {...props} />,
   a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
   strong: (props) => <strong className="bg-highlight px-1 font-semibold text-highlight-foreground" {...props} />,
@@ -18,8 +20,16 @@ const components: MDXComponents = {
   // worked calculations: ``` blocks; the inner <code> drops its own background
   // Shiki gives highlighted blocks their own class, so merge instead of letting it replace ours
   pre: ({ className, ...props }) => <pre className={cn("my-6 max-w-[65ch] overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono text-sm leading-relaxed [&_code]:bg-transparent [&_code]:p-0", className)} {...props} />,
-  ul: (props) => <ul className="my-4 max-w-[65ch] list-disc space-y-1.5 pl-6 leading-relaxed" {...props} />,
-  ol: (props) => <ol className="my-4 max-w-[65ch] list-decimal space-y-1.5 pl-6 leading-relaxed" {...props} />,
+  ul: (props) => <ul className="my-4 max-w-[65ch] list-disc space-y-1.5 pl-6 leading-relaxed [&_ol]:my-1.5 [&_ul]:my-1.5" {...props} />,
+  ol: (props) => <ol className="my-4 max-w-[65ch] list-decimal space-y-1.5 pl-6 leading-relaxed [&_ol]:my-1.5 [&_ul]:my-1.5" {...props} />,
+  // wide tables scroll inside their own box instead of the page
+  table: (props) => (
+    <div className="my-6 max-w-[65ch] overflow-x-auto">
+      <table className="w-full border-collapse text-sm" {...props} />
+    </div>
+  ),
+  th: (props) => <th className="border-b border-foreground px-3 py-1.5 text-left font-mono text-xs font-semibold tracking-widest uppercase" {...props} />,
+  td: (props) => <td className="border-b border-border px-3 py-1.5" {...props} />,
   // "what this hides" notes
   blockquote: (props) => <blockquote className="my-6 max-w-[65ch] border-l-3 border-highlight pl-4 text-muted-foreground [&_p]:my-2" {...props} />,
 };

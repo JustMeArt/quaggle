@@ -115,7 +115,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
       </div>
 
       <figcaption>
-        <table className="w-full font-mono text-sm">
+        <table className="w-full font-mono text-sm tabular-nums">
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
               <th className="pb-1 font-normal">pattern</th>
@@ -128,7 +128,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
               <tr key={i} className={Math.abs(amp) < 0.0005 ? "text-muted-foreground" : ""}>
                 {/* binary digits, qubit 0 on the right */}
                 <td className="py-0.5">|{i.toString(2).padStart(qubits, "0")}⟩</td>
-                <td>{fmt(amp)}</td>
+                <td className="whitespace-pre">{fmt(amp).padStart(6)}</td>
                 <td>
                   <div className="flex items-center gap-2">
                     <div className="h-2 flex-1 bg-muted">

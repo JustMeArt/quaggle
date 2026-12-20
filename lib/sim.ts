@@ -50,4 +50,5 @@ export function cnot(state: State, control: number, target: number): State {
 }
 
 // at most 3 decimals like the lessons (0.707, 1, 0.6), real minus sign, no "-0"
-export const fmt = (x: number) => (Math.abs(x) < 0.0005 ? "0" : String(Number(x.toFixed(3))).replace("-", "−"));
+// always 3 decimals, so numbers keep their width (same as the Bloch sphere)
+export const fmt = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "−");

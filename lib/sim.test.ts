@@ -44,8 +44,8 @@ test("applyGate returns a new array, the old state stays", () => {
 test("fmt: 3 decimals, real minus, no -0", () => {
   expect(fmt(S)).toBe("0.707");
   expect(fmt(-S)).toBe("−0.707");
-  expect(fmt(-1e-17)).toBe("0");
-  expect(fmt(1)).toBe("1");
+  expect(fmt(-1e-17)).toBe("0.000");
+  expect(fmt(1)).toBe("1.000");
 });
 
 test("quantum-algorithms: kickback, Deutsch–Jozsa, Bernstein–Vazirani", () => {

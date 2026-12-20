@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* flex column: short pages still push the footer to the bottom */}
       <body className="flex min-h-dvh flex-col">
         <header className="border-b border-foreground">
-          <div className="mx-auto flex max-w-5xl items-center gap-8 px-4">
+          <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 sm:gap-8">
             <Link href="/" className="flex h-13 items-center gap-2 font-pixel text-xl">
               {/* pixel qubit mark, 7x7 */}
               <svg viewBox="0 0 7 7" className="size-5" shapeRendering="crispEdges" fill="currentColor" aria-hidden>
