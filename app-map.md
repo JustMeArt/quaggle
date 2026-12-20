@@ -14,7 +14,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
 | Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
 | Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |
-| Section label | Pixel number + uppercase mono label ("01 LEARNING PATHS") | `app/ui/section.tsx` (`SectionLabel`) |
+| Section label | Pixel number + uppercase mono label ("01 LEARNING PATHS"); numbered sections inside a page only, never a page header. Header jobs: big thin title = top-level pages, mono breadcrumb = pages inside another (lessons, articles) | `app/ui/section.tsx` (`SectionLabel`) |
 | 404 page | | `app/not-found.tsx` |
 
 ## Pages
@@ -27,7 +27,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
 | `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |
-| `/articles/<slug>` | One article, shared frame: back link to /articles, reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
+| `/articles/<slug>` | One article, shared frame: breadcrumb "Articles / <title>" (`app/ui/article-crumb.tsx`), reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
 | `/resources` | Curated links by level, watch/read/do icons (the footer's `icons`) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
