@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaggle home mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only: black and white, shades of grey, square panels. Fonts as on the live site. */
+  :root { --bg:#0b0b0b; --panel:#141414; --line:#2a2a2a; --line-strong:#4a4a4a; --fg:#ededed; --muted:#8c8c8c; --dim:#5a5a5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#060606; color:var(--fg); font-family:"IBM Plex Sans",system-ui,sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1024px; margin:0 auto; padding:0 16px; }
+  .mono { font-family:"IBM Plex Mono",monospace; }
+  .pixel { font-family:"Silkscreen",monospace; }
+
+  #bh { position:fixed; inset:0; width:100vw; height:100vh; image-rendering:pixelated; z-index:0; }
+  header, main, footer { position:relative; z-index:1; }
+  header { border-bottom:1px solid var(--line); background:#060606b3; }
+  header .wrap { display:flex; align-items:center; gap:28px; height:52px; }
+  header .logo { font-size:20px; letter-spacing:.06em; margin-right:8px; }
+  header nav { display:flex; gap:22px; font-size:14px; color:var(--muted); }
+  header nav a:hover, header nav a.on { color:var(--fg); }
+  header .signin { margin-left:auto; border:1px solid var(--fg); padding:5px 12px; font-size:13px; }
+  .menu { display:none; margin-left:auto; font-size:20px; }
+
+  .hero { position:relative; min-height:calc(100vh - 53px); display:flex; align-items:center; }
+  .hero .text { max-width:520px; padding:48px 0 96px; }
+  .eyebrow { font:600 12px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
+  .hero h1 { font-weight:300; font-size:64px; line-height:1.02; margin:18px 0; }
+  .hero p { color:#bdbdbd; font-size:17px; line-height:1.5; margin:0 0 28px; max-width:420px; }
+  .cta { display:inline-block; background:var(--fg); color:#000; padding:13px 26px; font-weight:600; }
+  .cta:hover { background:#fff; }
+  .stats { margin-top:40px; display:flex; gap:28px; font:13px "IBM Plex Mono",monospace; color:var(--muted); }
+  .stats b { color:var(--fg); font-family:"Silkscreen",monospace; font-weight:400; font-size:18px; margin-right:6px; }
+  .latest { position:absolute; right:0; bottom:48px; border:1px solid var(--line-strong); background:#0b0b0bcc; padding:10px 14px; font-size:13px; max-width:260px; }
+  .latest span { display:block; font:600 11px "IBM Plex Mono",monospace; letter-spacing:.12em; color:var(--muted); margin-bottom:4px; }
+
+  section { margin-top:72px; }
+  .label { background:#060606b3; display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--fg); padding-bottom:12px; margin-bottom:24px; }
+  .label .n { font-family:"Silkscreen",monospace; font-size:20px; }
+  .label .t { font:600 12px "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+
+  .explore { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); background:#0b0b0beb; }
+  .explore a { padding:22px 20px 26px; border-right:1px solid var(--line); min-height:150px; display:flex; flex-direction:column; gap:8px; }
+  .explore a:last-child { border-right:0; }
+  .explore a:hover { background:var(--panel); }
+  .explore h3 { margin:0; font-size:18px; font-weight:600; }
+  .explore p { margin:0; color:var(--muted); font-size:14px; line-height:1.45; }
+  .explore .go { margin-top:auto; font-family:"IBM Plex Mono",monospace; font-size:13px; }
+
+  .cat { font:600 11px "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:28px 0 10px; }
+  .course { display:grid; grid-template-columns:72px 1fr 300px; border:1px solid var(--line); margin-bottom:12px; background:#0b0b0beb; }
+  .course .num { font-family:"Silkscreen",monospace; font-size:28px; padding:20px; border-right:1px solid var(--line); }
+  .course .main { padding:20px 24px; }
+  .course h3 { margin:0 0 6px; font-size:22px; font-weight:600; }
+  .course .main p { margin:0; color:#bdbdbd; line-height:1.5; font-size:15px; }
+  .course .side { border-left:1px solid var(--line); padding:20px 24px; display:flex; flex-direction:column; gap:10px; background:var(--panel); font-size:14px; color:var(--muted); }
+  .course .side .start { margin-top:auto; color:var(--fg); font-weight:600; }
+  .course.first { border-color:var(--fg); }
+  .tag { align-self:flex-start; border:1px solid var(--fg); color:var(--fg); font:600 10px "IBM Plex Mono",monospace; letter-spacing:.12em; padding:3px 7px; text-transform:uppercase; }
+  .course.soon { opacity:.45; border-style:dashed; }
+  .course.soon .side { background:transparent; }
+
+  footer { margin-top:96px; border-top:1px solid var(--line); background:#0b0b0bf2; }
+  .band { border-bottom:1px solid var(--line); background:#101010;
+          background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px); background-size:24px 24px; }
+  .band .wrap { padding:36px 16px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
+  .band h4 { margin:0 0 6px; font-weight:300; font-size:26px; }
+  .band .fact { margin-top:22px; border-top:1px solid var(--line); padding-top:16px; font-size:14px; color:#bdbdbd; }
+  .band .fact b { font:600 11px "IBM Plex Mono",monospace; letter-spacing:.14em; color:var(--fg); margin-right:8px; }
+  .cols { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; padding:40px 16px; }
+  .cols h5 { margin:0 0 14px; font:600 11px "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+  .res { display:flex; gap:14px; margin-bottom:14px; }
+  .res .ic { width:40px; height:40px; border:1px solid var(--fg); display:grid; place-items:center; flex:none; }
+  .res div p { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  .cols ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; color:var(--muted); font-size:14px; }
+  .fine { padding:0 16px 32px; color:var(--dim); font:12px "IBM Plex Mono",monospace; }
+
+  @media (max-width:760px) {
+    header nav, header .signin { display:none; } .menu { display:block; }
+    .hero .text { padding:32px 0 140px; } .hero h1 { font-size:44px; }
+    .stats { gap:18px; } .latest { left:0; right:0; max-width:none; }
+    .explore { grid-template-columns:1fr 1fr; } .explore a:nth-child(2) { border-right:0; } .explore a:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    .course { grid-template-columns:1fr; } .course .num { border-right:0; border-bottom:1px solid var(--line); padding:12px 20px; } .course .side { border-left:0; border-top:1px solid var(--line); }
+    .cols { grid-template-columns:1fr; } .band svg { display:none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo pixel" href="#">QUAGGLE</a>
+  <nav><a class="on" href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav>
+  <a class="signin" href="#">Sign in with GitHub</a>
+  <span class="menu">☰</span>
+</div></header>
+
+<canvas id="bh" aria-hidden="true"></canvas>
+<main class="wrap">
+  <div class="hero">
+    <div class="text">
+      <div class="eyebrow">Quantum computing // from zero</div>
+      <h1>Learn quantum computing</h1>
+      <p>Short lessons that start at the bits in your laptop and end with you running Qiskit on your own machine.</p>
+      <a class="cta" href="#">Start learning →</a>
+      <div class="stats"><span><b>3</b>courses</span><span><b>22</b>lessons</span><span><b>52</b>questions</span></div>
+    </div>
+    <a class="latest" href="#"><span>LATEST ARTICLE</span>What is a quantum computer? →</a>
+  </div>
+
+  <section>
+    <div class="label"><span class="n">01</span><span class="t">Explore</span></div>
+    <div class="explore">
+      <a href="#"><h3>Courses</h3><p>Step by step, from bits to your first algorithm.</p><span class="go">→</span></a>
+      <a href="#"><h3>Playground</h3><p>Spin a qubit, build circuits, watch the amplitudes.</p><span class="go">→</span></a>
+      <a href="#"><h3>Articles</h3><p>The bigger picture: hardware, noise, where things stand.</p><span class="go">→</span></a>
+      <a href="#"><h3>Glossary</h3><p>Every term in one line, A to Z.</p><span class="go">→</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="label"><span class="n">02</span><span class="t">Courses</span></div>
+
+    <div class="cat">Foundations</div>
+    <a class="course first" href="#">
+      <div class="num">01</div>
+      <div class="main"><h3>Intro</h3><p>From the bits in a normal computer to qubits, gates and your first entangled pair. The only maths is probability and squares.</p></div>
+      <div class="side"><span class="tag">Start here</span><span>10 lessons · ~10 min each</span><span class="start">Start →</span></div>
+    </a>
+
+    <div class="cat">Coding</div>
+    <a class="course" href="#">
+      <div class="num">02</div>
+      <div class="main"><h3>Qiskit</h3><p>Install Python and Qiskit, build the Bell state on your own machine and read the counts it gives back.</p></div>
+      <div class="side"><span>After Intro</span><span>5 lessons</span><span class="start">Start →</span></div>
+    </a>
+
+    <div class="cat">Algorithms</div>
+    <a class="course" href="#">
+      <div class="num">03</div>
+      <div class="main"><h3>Quantum Algorithms</h3><p>Phase and Dirac notation, then Deutsch–Jozsa and Bernstein–Vazirani: the first problems where a quantum computer wins.</p></div>
+      <div class="side"><span>After Intro</span><span>7 lessons</span><span class="start">Start →</span></div>
+    </a>
+
+    <div class="cat">Hardware (placeholder)</div>
+    <div class="course soon">
+      <div class="num">04</div>
+      <div class="main"><h3>Hardware and noise</h3><p>Why real qubits make mistakes, and what that does to your circuit.</p></div>
+      <div class="side"><span>Coming later</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="band"><div class="wrap">
+    <div style="flex:1">
+      <h4>Build circuits</h4><a class="mono" href="#">Open the playground →</a>
+      <div class="fact"><b>DID YOU KNOW</b>Your qubit is in superposition until you look. Rude of you, honestly.</div>
+    </div>
+    <svg width="300" height="80" viewBox="0 0 300 80" fill="none" stroke="#ededed" stroke-width="1.5" aria-hidden="true">
+      <path d="M0 20h300M0 60h300"/><rect x="30" y="8" width="24" height="24" fill="#101010"/><text x="42" y="25" fill="#ededed" stroke="none" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">H</text>
+      <path d="M100 20v40"/><circle cx="100" cy="20" r="4" fill="#ededed"/><circle cx="100" cy="60" r="10" fill="#101010"/><path d="M90 60h20M100 50v20"/>
+      <rect x="150" y="48" width="24" height="24" fill="#101010"/><text x="162" y="65" fill="#ededed" stroke="none" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">X</text>
+      <rect x="210" y="8" width="24" height="24" fill="#101010"/><text x="222" y="25" fill="#ededed" stroke="none" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Z</text>
+    </svg>
+  </div></div>
+  <div class="wrap cols">
+    <div><h5>Additional resources</h5>
+      <div class="res"><span class="ic">▶</span><div>3Blue1Brown: But what is quantum computing? ↗<p>Watch · why it's not "trying every answer at once"</p></div></div>
+      <div class="res"><span class="ic">≡</span><div>Quantum Country ↗<p>Read · essays with built-in review questions</p></div></div>
+      <div class="res"><span class="ic">&lt;/&gt;</span><div>IBM Quantum Composer ↗<p>Do · drag gates, run it, no install</p></div></div>
+    </div>
+    <div><h5>Learn</h5><ul><li>Courses</li><li>Articles</li><li>Playground</li><li>Glossary</li><li>Resources</li></ul></div>
+    <div><h5>Project</h5><ul><li>Quaggle on GitHub ↗</li></ul></div>
+  </div>
+  <div class="wrap fine">Quaggle · learn quantum computing from zero</div>
+</footer>
+
+<script>
+// Pixel black hole: drawn at 1/4 resolution and scaled up, greys only.
+const c = document.getElementById('bh'), x = c.getContext('2d');
+const P = 4;                                   // CSS pixels per canvas pixel
+const SPIN = .35;                              // overall speed, lower = slower
+let W, H, cx, cy, R;                           // R = shadow radius
+const tilt = -0.62, squash = 0.3, cos = Math.cos(tilt), sin = Math.sin(tilt);
+// bands of the disk (inner, outer) in units of R, with gaps between them like the picture
+const bands = [[1.25, 1.75, 1], [1.9, 2.3, .8], [2.45, 2.75, .6], [2.9, 3.1, .45], [3.3, 3.45, .3]];
+let disk = [], dust = [];
+// far out the orbits get rounder, so the pull reaches the whole screen, not just the disk plane
+const at = (r, a) => { const s = Math.min(1, squash + Math.max(0, r / R - 4) * .07), dx = r * Math.cos(a), dy = r * Math.sin(a) * s;
+  return [Math.round(cx + dx * cos - dy * sin), Math.round(cy + dx * sin + dy * cos), Math.sin(a) < 0]; };
+const spawn = d => { d.r = R * 4 + Math.random() * Math.max(W, H) * .9; d.a = Math.random() * 6.283; return d; };
+let stars = [];
+function setup() {
+  W = Math.ceil(c.clientWidth / P); H = Math.ceil(c.clientHeight / P); c.width = W; c.height = H;
+  const wide = c.clientWidth > 760;
+  cx = Math.round(W * (wide ? .7 : .6)); cy = Math.round(H * (wide ? .46 : .62)); R = Math.max(8, Math.round(Math.min(W, H) * .1));
+  disk = [];
+  for (const [a, b, dens] of bands) for (let i = 0; i < 260 * dens * (b - a) * R / 2; i++)
+    disk.push({ r: R * (a + Math.random() * (b - a)), a: Math.random() * 6.283, g: 150 + Math.random() * 105 * dens });
+  dust = Array.from({ length: Math.round(W * H / 90) }, () => spawn({}));
+  stars = Array.from({ length: Math.round(W * H / 140) }, () => ({ x: Math.random() * W | 0, y: Math.random() * H | 0, g: 25 + Math.random() * 55 | 0 }));
+}
+const dot = (p, g) => { x.fillStyle = `rgb(${g},${g},${g})`; x.fillRect(p[0], p[1], 1, 1); };
+function frame() {
+  x.fillStyle = '#060606'; x.fillRect(0, 0, W, H);
+  for (const s of stars) { if (Math.random() < .002) s.g = 25 + Math.random() * 70 | 0; dot([s.x, s.y], s.g); }   // twinkle
+  for (let i = 0; i < R * 3.4; i++) { const g = 200 - i * 160 / (R * 3.4) | 0;   // jets
+    dot([cx - Math.round(i * .62), cy - Math.round(i * .78)], g); dot([cx + Math.round(i * .62), cy + Math.round(i * .78)], g); }
+  for (const d of dust) {                     // pulled in, faster near the hole
+    d.a += SPIN * 1.1 / (d.r / R) ** 1.3 * .02; d.r -= R * SPIN * (.006 + .05 / (d.r / R) ** 2);
+    if (d.r < R * 1.1) spawn(d);
+    dot(at(d.r, d.a), Math.min(255, 45 + 900 / (d.r / R) ** 2) | 0);
+  }
+  const front = [];
+  for (const d of disk) { d.a += SPIN * .012 / (d.r / R) ** 1.5;   // inner bands turn faster
+    const p = at(d.r, d.a); p[2] ? dot(p, d.g) : front.push([p, d.g]); }
+  x.fillStyle = '#000'; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+  for (let a = 0; a < 6.283; a += .5 / R) dot([Math.round(cx + Math.cos(a) * (R + .6)), Math.round(cy + Math.sin(a) * (R + .6))], 235);
+  for (const [p, g] of front) dot(p, g);
+}
+setup();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop() { frame(); if (!still) requestAnimationFrame(loop); })();
+addEventListener('resize', () => { setup(); if (still) frame(); });
+</script>
+</body></html>
