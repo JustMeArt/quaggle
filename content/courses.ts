@@ -29,3 +29,27 @@ export const titles: Record<string, Record<string, string>> = Object.fromEntries
 
 // "quantum-algorithms" → "Quantum algorithms"
 export const courseName = (course: string) => course[0].toUpperCase() + course.slice(1).replaceAll("-", " ");
+
+// what each course is, for the courses page; a course folder without an entry here still shows, just without text
+export const courseInfo: Record<string, { category: string; about: string; needs: string }> = {
+  intro: {
+    category: "Foundations",
+    about: "What a qubit is, from nothing: bits, probability, amplitudes, measurement, gates, interference and entanglement. Every word explained the first time it shows up.",
+    needs: "Nothing but everyday maths. Start here.",
+  },
+  qiskit: {
+    category: "Programming",
+    about: "From paper to code: install Python and Qiskit, build the Bell state, run it and read the counts.",
+    needs: "The intro course.",
+  },
+  "quantum-algorithms": {
+    category: "Algorithms",
+    about: "Dirac notation, phase and phase kickback, oracles, then your first two quantum algorithms, Deutsch–Jozsa and Bernstein–Vazirani, run in Qiskit.",
+    needs: "The intro and Qiskit courses.",
+  },
+};
+
+// planned, no lessons yet: shown greyed out on the courses page
+export const upcoming = [
+  { name: "Noise and error correction", category: "Hardware", about: "Why real qubits make mistakes, and how many noisy qubits make one reliable logical qubit." },
+];
