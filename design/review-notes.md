@@ -33,14 +33,15 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Bloch sphere numbers jumped with negative values (fixed in PR #25: sign slot, box grows to fit)
 - Circuit: start with 2 qubits, "+ qubit" button to add more (limit to settle, simulator does 2-3 now)
 - Keep "Build circuits · Open the playground →" in the footer here (Lennart: a random fact wouldn't fit)
-- Open: S/T gates and a measure step in the circuit (sphere has X H Z S T, circuit only H X Z CNOT)
-- Feature ideas, not yet answered: "Show as Qiskit code" under the circuit; share a circuit by link; click a circuit qubit to see it on the sphere
+- Cut for now (2026-12-20): S/T gates and a measure step in the circuit (sphere has X H Z S T, circuit only H X Z CNOT)
+- "Show as Qiskit code" under the circuit: done (PR #37). Cut for now (2026-12-20): share a circuit by link; click a circuit qubit to see it on the sphere
 
 ### Glossary
 - A–Z letter row + a search box
 - Lesson links show the folder name ("quantum-algorithms · 4"): show "Quantum Algorithms · Lesson 4" or the lesson title
 - Each term gets its own anchor (`/glossary#amplitude`). The lesson link jumps to the exact spot in the lesson where the term is introduced and marks it there (not yellow, a different highlight)
-- Later: hover a term in a lesson to see its definition
+- Yellow terms in lessons link to their glossary entry (not hover, no box in the lesson). On /glossary a click opens the explanation under the term: tiny worked example, "builds on" links, bottom-up style. Intro terms first; the glossary is where the explanations get room to grow
+  - Later (Lennart, 2026-12-20): the explanations are too thin. The glossary should give real help per term (more than one example: a proper bottom-up explanation). Write them when there's time; structure is in place (PR #38)
 
 ### Articles index
 - Looks solid. Add a date (and reading time) per article once written; some styling later
@@ -91,4 +92,5 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 7. **Playground** (PR #31): big widgets, circuit starts at 2 qubits with "+ qubit"
 8. **Resources** (PR #32): watch/read/do icons
 
-Open decisions: hero right side now that the black hole is parked; one page-header style; S/T gates + measure in the circuit; feature ideas (Qiskit code export, share link, hover definitions); funny facts rewrite.
+Open decisions: hero right side now that the black hole is parked; one page-header style.
+Cut for now (2026-12-20): S/T + measure in the circuit, share link, circuit qubit → sphere, funny facts rewrite, "sign in to save progress" hint on tiles.

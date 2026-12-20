@@ -27,12 +27,17 @@ const components: MDXComponents = {
   h4: (props) => <h4 className="mt-6 mb-2 font-mono text-sm font-semibold" {...props} />,
   p: (props) => <p className="my-4 leading-relaxed" {...props} />,
   a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
-  // yellow only for glossary terms; their id is where /glossary links jump to, outlined there (:target)
+  // yellow only for glossary terms, linked to their entry; their id is where /glossary links jump to, outlined there (:target)
   // ponytail: a term bolded twice in one lesson gives two equal ids, the first wins; fine while links only need the first
   strong: (props) => {
     const term = boldTerm(text(props.children));
     return term
-      ? <strong id={`term-${term}`} className="scroll-mt-8 bg-highlight px-1 font-semibold text-highlight-foreground target:outline-2 target:outline-offset-2 target:outline-link" {...props} />
+      ? (
+        <strong id={`term-${term}`} className="scroll-mt-8 bg-highlight px-1 font-semibold text-highlight-foreground target:outline-2 target:outline-offset-2 target:outline-link">
+          {/* to its glossary entry, which opens there (example, builds on); plain <a> like the glossary's links back */}
+          <a href={`/glossary#${term}`} className="decoration-dotted underline-offset-4 hover:underline">{props.children}</a>
+        </strong>
+      )
       : <strong className="font-semibold" {...props} />;
   },
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,

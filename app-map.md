@@ -31,7 +31,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
 | `/resources` | Curated links by level, watch/read/do icons in blue squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
-| `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
+| `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there); a term with an explanation (example, "Builds on" links; intro so far) opens under its row on click or when opened at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces
 
@@ -43,7 +43,8 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
-| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) | `mdx-components.tsx` |
+| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
+
 | Reading column | One width (`max-w-2xl`) for text, code and widgets in lessons and articles | `app/courses/[course]/[page]/page.tsx`, `app/articles/(article)/layout.tsx` |
 | On this page | Article's `##` headings, current one marked | `app/ui/on-this-page.tsx` |
 
