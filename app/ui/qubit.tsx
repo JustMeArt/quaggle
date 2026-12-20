@@ -43,7 +43,8 @@ const ring = (at: (s: number) => Vec, A: number, E: number) =>
     return `${i ? "L" : "M"}${sx.toFixed(1)} ${sy.toFixed(1)}`;
   }).join("");
 
-export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }: { a?: number; b?: number; showGates?: boolean; phase?: boolean }) {
+// `big`: a larger sphere, for the playground
+export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false, big = false }: { a?: number; b?: number; showGates?: boolean; phase?: boolean; big?: boolean }) {
   const [v, setV] = useState<Vec>(fromReal(a0, b0));
   const [dragging, setDragging] = useState(false);
   const A = phase ? -25 * DEG : 0;
@@ -99,7 +100,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
     <figure className="my-8 flex flex-col gap-6 border-l-3 border-primary bg-card p-4 sm:flex-row sm:items-center sm:p-6">
       <svg
         viewBox={`${-PAD} 0 ${2 * C + 2 * PAD} ${2 * C}`}
-        className="w-60 shrink-0 cursor-grab touch-none select-none active:cursor-grabbing"
+        className={`${big ? "w-60 sm:w-96" : "w-60"} shrink-0 cursor-grab touch-none select-none active:cursor-grabbing`}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           setDragging(true);

@@ -17,8 +17,10 @@ const EMPTY: Gate[] = []; // one shared default, so `circuit === start` works fo
 
 // Circuit playground: pick a gate, click a wire to add it, see every amplitude.
 // `start`: gates already placed when the lesson loads (e.g. an oracle); Reset goes back to them.
-export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?: Gate[] }) {
+// `maxQubits` above `qubits` shows a "+ qubit" button (playground); `cols`: how many gates fit before the wires grow.
+export function Circuit({ qubits: q0 = 2, start = EMPTY, maxQubits = q0, cols = 6 }: { qubits?: number; start?: Gate[]; maxQubits?: number; cols?: number }) {
   const [circuit, setCircuit] = useState<Gate[]>(start);
+  const [qubits, setQubits] = useState(q0);
   const [tool, setTool] = useState<Tool>("H");
   const [control, setControl] = useState<number | null>(null); // CNOT: first click picked the control
 
@@ -42,7 +44,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
 
   const rows = Array.from({ length: qubits }, (_, q) => q);
   const y = (q: number) => ROW / 2 + q * ROW;
-  const width = LEFT + Math.max(circuit.length + 1, 6) * COL; // wires at least 6 gates long, then grow
+  const width = LEFT + Math.max(circuit.length + 1, cols) * COL; // wires at least `cols` gates long, then grow
   const label = "font-mono text-sm";
 
   return (
@@ -56,7 +58,12 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
         <Button variant="ghost" disabled={!circuit.length} onClick={() => setCircuit(circuit.slice(0, -1))}>
           Undo
         </Button>
-        <Button variant="ghost" disabled={circuit === start} onClick={() => { setCircuit(start); setControl(null); }}>
+        {maxQubits > q0 && (
+          <Button variant="ghost" disabled={qubits >= maxQubits} onClick={() => setQubits(qubits + 1)}>
+            + qubit
+          </Button>
+        )}
+        <Button variant="ghost" disabled={circuit === start && qubits === q0} onClick={() => { setCircuit(start); setQubits(q0); setControl(null); }}>
           {start.length ? "Reset" : "Clear"}
         </Button>
       </div>
