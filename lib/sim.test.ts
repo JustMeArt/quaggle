@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { applyGate, cnot, fmt, H, X, Z, zeros, type State } from "./sim";
+import { applyGate, cnot, fmt, H, qiskit, X, Z, zeros, type State } from "./sim";
 
 const S = Math.SQRT1_2;
 // toBeCloseTo per amplitude: 1/√2 · 1/√2 isn't exactly 0.5 in floating point
@@ -58,4 +58,9 @@ test("quantum-algorithms: kickback, Deutsch–Jozsa, Bernstein–Vazirani", () =
   near(run([]), [S, 0, 0, 0, -S, 0, 0, 0]); // constant: inputs read 00
   near(run([0, 1]), [0, 0, 0, S, 0, 0, 0, -S]); // balanced x0 ⊕ x1: 11
   near(run([1]), [0, 0, S, 0, 0, 0, -S, 0]); // s = 10
+});
+
+test("qiskit code for the Bell circuit matches the qiskit course", () => {
+  const code = qiskit([{ name: "H", q: 1 }, { name: "CNOT", control: 1, target: 0 }], 2);
+  expect(code).toContain("qc = QuantumCircuit(2)\nqc.h(1)\nqc.cx(1, 0)\n");
 });

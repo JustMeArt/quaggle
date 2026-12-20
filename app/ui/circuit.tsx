@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { applyGate, cnot, fmt, H, X, Z, zeros } from "@/lib/sim";
+import { applyGate, cnot, fmt, type Gate, H, qiskit, X, Z, zeros } from "@/lib/sim";
 
 const matrices = { H, X, Z };
-type Tool = keyof typeof matrices | "CNOT";
-type Gate = { name: keyof typeof matrices; q: number } | { name: "CNOT"; control: number; target: number };
+type Tool = Gate["name"];
 
 // drawing sizes: one column per gate, one row per qubit, q0 on top like Qiskit's drawings
 const COL = 44;
@@ -149,6 +148,32 @@ export function Circuit({ qubits: q0 = 2, start = EMPTY, maxQubits = q0, cols = 
           </tbody>
         </table>
       </figcaption>
+
+      {/* native <details>: closed by default, no state needed */}
+      <details className="text-sm">
+        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Show as Qiskit code</summary>
+        <div className="mt-3 flex items-start gap-2">
+          <pre className="flex-1 overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono leading-relaxed">{qiskit(circuit, qubits)}</pre>
+          <CopyCode text={qiskit(circuit, qubits)} />
+        </div>
+      </details>
     </figure>
+  );
+}
+
+function CopyCode({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={async () => {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      }}
+    >
+      {copied ? "Copied ✓" : "Copy"}
+    </Button>
   );
 }
