@@ -8,7 +8,7 @@ export const metadata = { title: "Playground" };
 // the lesson widgets on their own: no lesson around them, nothing saved
 export default function Playground() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-4 text-4xl font-light sm:text-5xl">Playground</h1>
       <p className="mb-10 max-w-2xl text-muted-foreground">
         The widgets from the lessons, free to play with. New to them? <Link href="/courses/intro/3" className="underline underline-offset-4">The intro course</Link> explains

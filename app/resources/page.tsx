@@ -6,7 +6,7 @@ export const metadata = { title: "Resources" };
 
 export default function Resources() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-4 text-4xl font-light sm:text-5xl">Resources</h1>
       <p className="mb-10 max-w-2xl text-muted-foreground">Good things to watch, read and do outside Quaggle, easiest first.</p>
       {levels.map(({ title, links }, i) => (

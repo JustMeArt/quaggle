@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <header className="border-b border-foreground">
           {/* phones: links get their own row under logo + sign-in, sideways scroll if they don't fit */}
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-4 sm:flex-nowrap sm:gap-x-8">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 sm:flex-nowrap sm:gap-x-8">
             <Link href="/" className="flex h-13 items-center gap-2 font-pixel text-xl">
               {/* pixel qubit mark, 7x7 */}
               <svg viewBox="0 0 7 7" className="size-5" shapeRendering="crispEdges" fill="currentColor" aria-hidden>

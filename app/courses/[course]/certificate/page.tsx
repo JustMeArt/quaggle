@@ -17,7 +17,7 @@ type Params = Promise<{ course: string }>;
 
 export default function Page({ params }: { params: Params }) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <Suspense fallback={<p>Loading…</p>}>
         <Claim params={params} />
       </Suspense>

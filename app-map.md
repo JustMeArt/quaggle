@@ -22,7 +22,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | URL | Parts | File |
 |---|---|---|
 | `/` | Cover sheet (blueprint hero with corner brackets, "Start learning" button, counts strip, live Bloch sphere "Try it: one qubit" in blueprint colours via `blueprint-widget`), Learning paths, Explore row (playground, articles, glossary, resources) | `app/page.tsx` |
-| `/courses` | Course tiles, IBM-style, 2 wide (number, category, name, lesson count, what it is, "You need", question pixels, first-lesson link; whole tile opens lesson 1), greyed "Coming later" tile; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
+| `/courses` | IBM learning-page layout. "Start here": two big featured tiles (courses with a `headline`), left half headline + course name + lesson count + "Start this course", right half category, what it is, "You need", question pixels. "All courses": small tiles (category, name, lesson count, →) plus greyed "Coming later" tiles; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
 | `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (17rem, full-size text, numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |

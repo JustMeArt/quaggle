@@ -30,7 +30,7 @@ export function Footer() {
   return (
     <footer>
       <div className="blueprint-grid">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-8 px-4 py-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-8">
           <div>
             <p className="text-2xl font-light">Build circuits</p>
             <FooterLink href="/playground" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
           <CircuitDrawing />
         </div>
-        <div className="mx-auto max-w-5xl px-4 pb-5">
+        <div className="mx-auto max-w-6xl px-4 pb-5">
           <div className="border-t border-blueprint-muted/40 pt-5">
             <Fact />
           </div>
@@ -47,7 +47,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-foreground">
-        <div className="mx-auto grid max-w-5xl gap-10 px-4 py-10 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-[2fr_1fr_1fr]">
           <section aria-label="Additional resources">
             <h2 className={label}>Additional resources</h2>
             <ul className="space-y-4">
@@ -96,7 +96,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className="mx-auto max-w-5xl px-4 pb-8 font-mono text-xs text-muted-foreground">
+        <p className="mx-auto max-w-6xl px-4 pb-8 font-mono text-xs text-muted-foreground">
           Quaggle · learn quantum computing from zero
         </p>
       </div>

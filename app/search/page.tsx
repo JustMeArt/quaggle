@@ -7,7 +7,7 @@ export const metadata = { title: "Search" };
 
 export default function Search({ searchParams }: PageProps<"/search">) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-10 text-4xl font-light sm:text-5xl">Search</h1>
       {/* the query is per request, so only the results wait for it */}
       <Suspense
