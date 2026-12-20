@@ -10,6 +10,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
 | Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
 | Build band | Blue blueprint strip, "Build circuits", decorative circuit drawing | `app/ui/footer.tsx` (`CircuitDrawing`) |
+| Random fact | "Did you know" line in the build band, "Another fact" button; facts in `lib/facts.ts` | `app/ui/fact.tsx` |
 | Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
 | Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
 | Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |

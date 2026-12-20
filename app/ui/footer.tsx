@@ -1,6 +1,7 @@
 import { Code, FileText, Play } from "lucide-react";
 import { levels } from "@/lib/resources";
 import { FooterLink } from "@/app/ui/footer-link";
+import { Fact } from "@/app/ui/fact";
 
 const icons = { watch: Play, read: FileText, do: Code };
 const featured = levels.flatMap((l) => l.links).filter((l) => l.featured);
@@ -23,7 +24,7 @@ const columns = [
 
 const label = "mb-3 font-mono text-xs font-semibold tracking-widest uppercase";
 
-// IBM Learning-style footer: a blueprint band that invites you to build, then resource tiles and link columns
+// IBM Learning-style footer: a blueprint band that invites you to build (with a random fact), then resource tiles and link columns
 export function Footer() {
   return (
     <footer>
@@ -36,6 +37,11 @@ export function Footer() {
             </FooterLink>
           </div>
           <CircuitDrawing />
+        </div>
+        <div className="mx-auto max-w-5xl px-4 pb-5">
+          <div className="border-t border-blueprint-muted/40 pt-5">
+            <Fact />
+          </div>
         </div>
       </div>
 
