@@ -46,7 +46,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
   const label = "font-mono text-sm";
 
   return (
-    <figure className="my-8 max-w-[65ch] space-y-5 border-l-3 border-primary bg-card p-6">
+    <figure className="my-8 space-y-5 border-l-3 border-primary bg-card p-6">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Gate to place">
         {(["H", "X", "Z", "CNOT"] as const).map((t) => (
           <Button key={t} variant={tool === t ? "default" : "outline"} aria-pressed={tool === t} onClick={() => pick(t)}>

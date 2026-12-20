@@ -96,7 +96,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
   const shownGates = phase ? gates : { X: gates.X, H: gates.H, Z: gates.Z };
 
   return (
-    <figure className="my-8 flex w-fit max-w-full min-w-[min(65ch,100%)] flex-col gap-6 border-l-3 border-primary bg-card p-4 sm:flex-row sm:items-center sm:p-6">
+    <figure className="my-8 flex flex-col gap-6 border-l-3 border-primary bg-card p-4 sm:flex-row sm:items-center sm:p-6">
       <svg
         viewBox={`${-PAD} 0 ${2 * C + 2 * PAD} ${2 * C}`}
         className="w-60 shrink-0 cursor-grab touch-none select-none active:cursor-grabbing"

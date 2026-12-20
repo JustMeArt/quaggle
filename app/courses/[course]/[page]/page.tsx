@@ -60,8 +60,9 @@ async function Lesson({ params }: { params: Params }) {
             </Link>
           ))}
         </nav>
-        {/* min-w-0: a grid column won't shrink below its widest code block otherwise, so phones scroll sideways */}
-        <div className="min-w-0">
+        {/* min-w-0: a grid column won't shrink below its widest code block otherwise, so phones scroll sideways
+            max-w-2xl: the reading column, same as articles; fits the widest widget (Bloch sphere with phase) */}
+        <div className="min-w-0 max-w-2xl">
           <Content />
           <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
             {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}
