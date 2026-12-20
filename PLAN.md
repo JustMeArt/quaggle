@@ -48,9 +48,10 @@ Courses pause until I've caught up with them myself. The site grows around them 
 18. [x] Cleanup: footer's double "Resources" link removed and footer links to the current page scroll to the top, Bloch widget numbers fixed-width (no more rewrap/wobble while dragging), `app-map.md` naming every page and UI part
 19. [x] 3D Bloch sphere with phase: complex amplitudes, the point moves over the whole sphere (not just the front circle), S/T gates turn it around the z axis. Topic: complex numbers in TS, 3D projection in SVG (or a library?)
 
+20. [x] Random fact in the footer's blue "Build circuits" band: one fact per page load, each from a lesson and linked to it, "Another fact" button. Topic: why a random pick must happen in the browser (hydration)
+
 Noted, not now (2026-12-19, after the footer PR):
 - I go through every link on the resources page myself and filter/check them.
-- A random fact, shown on the home page or in the footer's blue "Build circuits" band.
 
 Carried over: design references, `/design-bench`. Maybe later: a profile page (progress + certificates), circuit questions checked by the simulator, Qiskit in the browser (Pyodide), a hardware and noise course.
 Still out: forums, payments, leaderboards.
