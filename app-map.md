@@ -43,7 +43,8 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
-| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) | `mdx-components.tsx` |
+| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`); `p`/`li` are `Para` so a clicked term opens its box | `mdx-components.tsx` |
+| Term box | Click a yellow term in a lesson or article: box under the paragraph with definition, example, "Builds on" links (← back), link to the lesson that introduces it; examples in `lib/glossary.ts` (intro only so far) | `app/ui/term.tsx` |
 | Reading column | One width (`max-w-2xl`) for text, code and widgets in lessons and articles | `app/courses/[course]/[page]/page.tsx`, `app/articles/(article)/layout.tsx` |
 | On this page | Article's `##` headings, current one marked | `app/ui/on-this-page.tsx` |
 

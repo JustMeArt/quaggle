@@ -22,3 +22,8 @@ test("bold phrases map to their term", () => {
   expect(boldTerm("binary")).toBeUndefined();
   expect(boldTerm("What this hides:")).toBeUndefined();
 });
+
+test("every term a term builds on exists", () => {
+  const names = new Set(terms.map((t) => t.term));
+  for (const t of terms) for (const n of t.needs ?? []) expect(names.has(n), `${t.term} needs ${n}`).toBe(true);
+});

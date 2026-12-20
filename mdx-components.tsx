@@ -3,7 +3,8 @@ import type { MDXComponents } from "mdx/types";
 import { Circuit } from "@/app/ui/circuit";
 import { Question } from "@/app/ui/question";
 import { Qubit } from "@/app/ui/qubit";
-import { boldTerm } from "@/lib/glossary";
+import { Para, Term } from "@/app/ui/term";
+import { boldTerm, termKey, terms } from "@/lib/glossary";
 import { cn } from "@/lib/utils";
 
 // the plain text inside a heading, for its id ("Amplitudes and `a`" -> "amplitudes-and-a")
@@ -25,14 +26,16 @@ const components: MDXComponents = {
   h2: (props) => <h2 id={slug(text(props.children))} className="mt-12 mb-4 border-b border-foreground pb-1.5 font-mono text-sm font-semibold tracking-widest uppercase" {...props} />,
   h3: (props) => <h3 className="mt-8 mb-3 text-lg font-semibold" {...props} />,
   h4: (props) => <h4 className="mt-6 mb-2 font-mono text-sm font-semibold" {...props} />,
-  p: (props) => <p className="my-4 leading-relaxed" {...props} />,
+  // Para: a clicked glossary term opens its explanation under the paragraph / list item
+  p: (props) => <Para className="my-4 leading-relaxed" {...props} />,
+  li: (props) => <Para li {...props} />,
   a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
   // yellow only for glossary terms; their id is where /glossary links jump to, outlined there (:target)
   // ponytail: a term bolded twice in one lesson gives two equal ids, the first wins; fine while links only need the first
   strong: (props) => {
     const term = boldTerm(text(props.children));
     return term
-      ? <strong id={`term-${term}`} className="scroll-mt-8 bg-highlight px-1 font-semibold text-highlight-foreground target:outline-2 target:outline-offset-2 target:outline-link" {...props} />
+      ? <Term name={terms.find((t) => termKey(t.term) === term)!.term} id={`term-${term}`} className="scroll-mt-8 bg-highlight px-1 font-semibold text-highlight-foreground target:outline-2 target:outline-offset-2 target:outline-link">{props.children}</Term>
       : <strong className="font-semibold" {...props} />;
   },
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,

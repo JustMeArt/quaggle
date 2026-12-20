@@ -27,8 +27,8 @@ export const titles: Record<string, Record<string, string>> = Object.fromEntries
   ]),
 );
 
-// "quantum-algorithms" → "Quantum algorithms"
-export const courseName = (course: string) => course[0].toUpperCase() + course.slice(1).replaceAll("-", " ");
+
+export { courseName } from "../lib/utils";
 
 // what each course is, for the courses page; a course folder without an entry here still shows, just without text
 export const courseInfo: Record<string, { category: string; about: string; needs: string }> = {
