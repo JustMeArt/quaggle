@@ -142,6 +142,20 @@
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
 }
 
+/* a lesson widget on blueprint paper (home hero): the same component, its colour tokens swapped for blueprint ones */
+@utility blueprint-widget {
+  --card: transparent;
+  --background: transparent;
+  --foreground: var(--blueprint-foreground);
+  --muted-foreground: var(--blueprint-muted);
+  --border: var(--blueprint-muted);
+  --input: var(--blueprint-muted);
+  --muted: rgb(232 237 243 / .2);
+  --primary: var(--highlight);
+  --primary-foreground: var(--highlight-foreground);
+  --ring: var(--highlight);
+}
+
 /* native parts (scrollbars, form controls) follow light/dark too */
 :root { color-scheme: light dark; }
 
