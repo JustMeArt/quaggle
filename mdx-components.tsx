@@ -3,6 +3,7 @@ import type { MDXComponents } from "mdx/types";
 import { Circuit } from "@/app/ui/circuit";
 import { Question } from "@/app/ui/question";
 import { Qubit } from "@/app/ui/qubit";
+import { boldTerm } from "@/lib/glossary";
 import { cn } from "@/lib/utils";
 
 // the plain text inside a heading, for its id ("Amplitudes and `a`" -> "amplitudes-and-a")
@@ -15,7 +16,7 @@ const text = (n: ReactNode): string =>
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // width: the column around the content sets it (lesson page, article layout), so text, code and widgets end at one edge
-// lessons = brutalist docs: thin headline, mono section heads with a hard line, highlighter for key terms
+// lessons = brutalist docs: thin headline, mono section heads with a hard line, highlighter for glossary terms
 const components: MDXComponents = {
   Circuit,
   Question,
@@ -26,7 +27,14 @@ const components: MDXComponents = {
   h4: (props) => <h4 className="mt-6 mb-2 font-mono text-sm font-semibold" {...props} />,
   p: (props) => <p className="my-4 leading-relaxed" {...props} />,
   a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
-  strong: (props) => <strong className="bg-highlight px-1 font-semibold text-highlight-foreground" {...props} />,
+  // yellow only for glossary terms; their id is where /glossary links jump to, outlined there (:target)
+  // ponytail: a term bolded twice in one lesson gives two equal ids, the first wins; fine while links only need the first
+  strong: (props) => {
+    const term = boldTerm(text(props.children));
+    return term
+      ? <strong id={`term-${term}`} className="scroll-mt-8 bg-highlight px-1 font-semibold text-highlight-foreground target:outline-2 target:outline-offset-2 target:outline-link" {...props} />
+      : <strong className="font-semibold" {...props} />;
+  },
   code: (props) => <code className="bg-muted px-1 font-mono text-sm" {...props} />,
   // worked calculations: ``` blocks; the inner <code> drops its own background
   // Shiki gives highlighted blocks their own class, so merge instead of letting it replace ours

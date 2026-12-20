@@ -1,30 +1,30 @@
-import Link from "next/link";
-import { terms } from "@/lib/glossary";
+import { courseName, titles } from "@/content/courses";
+import { termKey, terms } from "@/lib/glossary";
+import { GlossaryList } from "@/app/ui/glossary-list";
 
 export const metadata = { title: "Glossary" };
 
 // A to Z by letters only, so |+⟩ and |−⟩ (no letters) come first
-const key = (term: string) => term.replace(/[^a-z]/gi, "").toLowerCase();
-const sorted = terms.toSorted((a, b) => key(a.term).localeCompare(key(b.term)));
+const rows = terms
+  .toSorted((a, b) => termKey(a.term).localeCompare(termKey(b.term)))
+  .map(({ term, lesson, def }) => {
+    const [course, page] = lesson.split("/");
+    const key = termKey(term);
+    return {
+      term,
+      def,
+      key,
+      href: `/courses/${lesson}${key ? `#term-${key}` : ""}`,
+      label: `${courseName(course)} · ${page}. ${titles[course]?.[page] ?? ""}`,
+    };
+  });
 
 export default function Glossary() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <h1 className="mb-4 text-4xl font-light sm:text-5xl">Glossary</h1>
-      <p className="mb-10 max-w-2xl text-muted-foreground">Every term the courses define, in one line. Each links to the lesson that introduces it.</p>
-      <dl className="divide-y divide-border border-t border-foreground">
-        {sorted.map(({ term, lesson, def }) => (
-          <div key={term} id={key(term) || undefined} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr_auto] sm:gap-6">
-            <dt className="font-semibold">{term}</dt>
-            <dd className="text-muted-foreground">{def}</dd>
-            <dd>
-              <Link href={`/courses/${lesson}`} className="font-mono text-xs text-link hover:underline">
-                {lesson.replace("/", " · ")} <span aria-hidden>→</span>
-              </Link>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <p className="mb-10 max-w-2xl text-muted-foreground">Every term the courses define, in one line. Each links to the spot in the lesson that introduces it.</p>
+      <GlossaryList rows={rows} />
     </main>
   );
 }

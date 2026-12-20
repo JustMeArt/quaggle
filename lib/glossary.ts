@@ -57,3 +57,14 @@ export const terms: { term: string; lesson: string; def: string }[] = [
   { term: "Deutsch–Jozsa", lesson: "quantum-algorithms/5", def: "Deutsch's algorithm for several input bits: still one query." },
   { term: "Bernstein–Vazirani", lesson: "quantum-algorithms/6", def: "Reads a hidden bit string s out of an oracle in one query, with the Deutsch–Jozsa circuit." },
 ];
+
+// "Bell state" → "bellstate": the term's anchor on /glossary (and "term-…" in its lesson); "" for |+⟩ and |−⟩
+export const termKey = (term: string) => term.replace(/[^a-z]/gi, "").toLowerCase();
+
+// the glossary key a **bold** phrase in a lesson stands for, or undefined: "amplitudes" → "amplitude", "matrices" → "matrix"
+export function boldTerm(phrase: string) {
+  const b = termKey(phrase);
+  if (!b) return undefined;
+  return keys.find((t) => b === t || b === `${t}s` || b === `${t}es` || (t.length > 4 && b.startsWith(t.slice(0, -1)) && b.length <= t.length + 3));
+}
+const keys = terms.map((t) => termKey(t.term)).filter(Boolean);

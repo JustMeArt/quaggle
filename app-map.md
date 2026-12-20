@@ -30,7 +30,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/articles/<slug>` | One article, shared frame: back link to /articles, reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
 | `/playground` | Bloch sphere + circuit playground | `app/playground/page.tsx` |
 | `/resources` | Curated links by level | `app/resources/page.tsx`, data in `lib/resources.ts` |
-| `/glossary` | Every course term, linked to its lesson | `app/glossary/page.tsx`, data in `lib/glossary.ts` |
+| `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces
 
@@ -42,7 +42,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT on 2-3 qubits, see every amplitude | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
-| MDX components | Which tags lessons and articles can use; `##` headings get ids | `mdx-components.tsx` |
+| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) | `mdx-components.tsx` |
 | Reading column | One width (`max-w-2xl`) for text, code and widgets in lessons and articles | `app/courses/[course]/[page]/page.tsx`, `app/articles/(article)/layout.tsx` |
 | On this page | Article's `##` headings, current one marked | `app/ui/on-this-page.tsx` |
 
