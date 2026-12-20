@@ -52,7 +52,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 |---|---|
 | Colours, fonts, `blueprint-grid` | `app/globals.css` |
 | Simulator (`applyGate`, gates) | `lib/sim.ts` |
-| Course list (one folder in `content/` = one course) | `content/courses.ts` |
+| Course list (one folder in `content/` = one course), lesson titles (first `# ` line), `courseName` | `content/courses.ts` |
 | Progress and solved questions | `lib/progress.ts` |
 | Login (Better Auth) | `lib/auth.ts`, `lib/auth-client.ts`, `app/api/auth/[...all]/route.ts` |
 | Database schema | `db/` |
