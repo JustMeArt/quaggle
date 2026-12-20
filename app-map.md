@@ -22,7 +22,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | URL | Parts | File |
 |---|---|---|
 | `/` | Cover sheet (blueprint hero with corner brackets, "Start learning" button, title block with real counts), Learning paths, Explore row (playground, articles, glossary, resources) | `app/page.tsx` |
-| `/courses` | Course tiles | `app/courses/page.tsx` |
+| `/courses` | Stacked course rows (number, category, name, lesson count; what it is, "You need", first-lesson button), greyed "Coming later" rows; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
 | `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
