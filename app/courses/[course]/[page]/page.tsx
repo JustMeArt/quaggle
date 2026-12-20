@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 // to one link, so navigation between lessons can't be instant.
 export default function Page({ params }: { params: Params }) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       {/* tall placeholder so the footer doesn't jump up and back while the lesson loads */}
       <Suspense fallback={<p className="min-h-screen font-mono text-sm text-muted-foreground">Loading lesson…</p>}>
         <Lesson params={params} />

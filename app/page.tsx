@@ -17,7 +17,7 @@ export default function Home() {
   const lessons = Object.values(courses).flat().length;
 
   return (
-    <main className="mx-auto max-w-5xl px-4">
+    <main className="mx-auto max-w-6xl px-4">
       {/* blueprint cover sheet */}
       <div className="blueprint-grid relative my-10 grid gap-10 px-6 pt-14 pb-10 sm:px-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <span className={`${corner} top-3 left-3 border-t-2 border-l-2`} />

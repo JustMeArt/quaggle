@@ -23,7 +23,7 @@ const rows = terms
 
 export default function Glossary() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-4 text-4xl font-light sm:text-5xl">Glossary</h1>
       <p className="mb-10 max-w-2xl text-muted-foreground">Every term the courses define, in one line, most with a small example and the terms it builds on. Each links to the spot in the lesson that introduces it.</p>
       <GlossaryList rows={rows} />

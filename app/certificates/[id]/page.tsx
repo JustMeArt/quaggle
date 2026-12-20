@@ -15,7 +15,7 @@ const corner = "absolute size-5 border-blueprint-foreground";
 // Public: anyone with the link can see it, no login.
 export default function Page({ params }: { params: Params }) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <Suspense fallback={<p>Loading certificate…</p>}>
         <Certificate params={params} />
       </Suspense>

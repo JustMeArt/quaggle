@@ -1,48 +1,76 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { QuestionPixels } from "@/app/ui/section";
-import { courseInfo, courseName, courses, titles, upcoming } from "@/content/courses";
+import { buttonVariants } from "@/components/ui/button";
+import { courseInfo, courseName, courses, upcoming } from "@/content/courses";
 
 export const metadata = { title: "Courses" };
 
-const tile = "flex min-h-72 flex-col bg-card p-6 outline outline-border";
 const tag = "font-mono text-xs font-semibold tracking-widest text-muted-foreground uppercase";
+const all = Object.entries(courses);
+const featured = all.filter(([course]) => courseInfo[course]?.headline);
 
-// IBM-style tiles like the home page, with what each course is and what you need; the whole tile opens lesson 1
+// IBM learning page layout: two big featured tiles (headline | course info), then every course as a small tile
 export default function Courses() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="mb-4 text-4xl font-light sm:text-5xl">Courses</h1>
-      <p className="mb-10 max-w-2xl text-muted-foreground">Each course builds on the one before. New here? Start with Intro.</p>
-      <div className="grid gap-px p-px sm:grid-cols-2">
-        {Object.entries(courses).map(([course, lessons], i) => {
+      <p className="mb-12 max-w-2xl text-muted-foreground">Each course builds on the one before. New here? Start with Intro.</p>
+
+      <h2 className="mb-5 text-xl">Start here</h2>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {featured.map(([course, lessons]) => {
           const info = courseInfo[course];
           return (
-            <Link key={course} href={`/courses/${course}/${lessons[0]}`} className={`${tile} group transition-colors hover:bg-accent`}>
-              <p className={tag}>
-                <span className="font-pixel text-base text-foreground">{String(i + 1).padStart(2, "0")}</span> {info?.category}
-              </p>
-              <h2 className="mt-3 mb-1 text-3xl font-light">{courseName(course)}</h2>
-              <p className="mb-4 text-sm text-muted-foreground">{lessons.length} lessons</p>
-              {info && <p className="mb-3 leading-relaxed">{info.about}</p>}
-              {info && <p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">You need:</span> {info.needs}</p>}
-              <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-                {/* per visitor, so streamed in after the static tile */}
-                <Suspense fallback={<span />}>
-                  <QuestionPixels course={course} />
-                </Suspense>
-                <span className="truncate text-sm text-link group-hover:underline">1. {titles[course][lessons[0]]} <span aria-hidden>→</span></span>
+            <div key={course} className="grid outline outline-border sm:grid-cols-2">
+              <div className="flex flex-col bg-card p-5 sm:min-h-80">
+                <h3 className="text-3xl leading-tight font-light">{info.headline}</h3>
+                <p className="mt-8 text-xs text-muted-foreground">Course:</p>
+                <p>{courseName(course)}</p>
+                <p className="text-muted-foreground">{lessons.length} lessons</p>
+                <Link href={`/courses/${course}/${lessons[0]}`} className={buttonVariants({ variant: "outline", className: "mt-6 h-11 self-start px-4 sm:mt-auto" })}>
+                  Start this course
+                </Link>
               </div>
-            </Link>
+              {/* where IBM has a photo: what the course is */}
+              <div className="flex flex-col bg-muted p-5 text-sm">
+                <p className={tag}>{info.category}</p>
+                <p className="mt-3 mb-3 leading-relaxed">{info.about}</p>
+                <p className="text-muted-foreground"><span className="font-semibold text-foreground">You need:</span> {info.needs}</p>
+                <div className="mt-auto pt-6">
+                  {/* per visitor, so streamed in after the static tile */}
+                  <Suspense fallback={<span />}>
+                    <QuestionPixels course={course} />
+                  </Suspense>
+                </div>
+              </div>
+            </div>
           );
         })}
-        {upcoming.map(({ name, category, about }) => (
-          <div key={name} className={`${tile} text-muted-foreground`}>
-            <p className={tag}>Coming later · {category}</p>
-            <h2 className="mt-3 mb-4 text-3xl font-light">{name}</h2>
-            <p className="leading-relaxed">{about}</p>
-          </div>
-        ))}
+      </div>
+
+      <div className="mt-16 grid gap-6 lg:grid-cols-[1fr_3fr]">
+        <div>
+          <h2 className="mb-3 text-xl">All courses</h2>
+          <p className="text-muted-foreground">In order: each one builds on the ones before it.</p>
+        </div>
+        <div className="grid gap-px p-px sm:grid-cols-2 lg:grid-cols-3">
+          {all.map(([course, lessons]) => (
+            <Link key={course} href={`/courses/${course}/${lessons[0]}`} className="group flex min-h-24 flex-col bg-card p-4 outline outline-border transition-colors hover:bg-accent">
+              <p className={tag}>{courseInfo[course]?.category ?? "Course"}</p>
+              <span className="mt-auto flex items-end justify-between gap-4 pt-3">
+                <span>{courseName(course)}<span className="block text-sm text-muted-foreground">{lessons.length} lessons</span></span>
+                <span className="text-link" aria-hidden>→</span>
+              </span>
+            </Link>
+          ))}
+          {upcoming.map(({ name, category }) => (
+            <div key={name} className="flex min-h-24 flex-col bg-card p-4 text-muted-foreground outline outline-border">
+              <p className={tag}>Coming later · {category}</p>
+              <span className="mt-auto pt-3">{name}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </main>
   );
