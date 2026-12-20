@@ -3,7 +3,8 @@ import { levels } from "@/lib/resources";
 import { FooterLink } from "@/app/ui/footer-link";
 import { Fact } from "@/app/ui/fact";
 
-const icons = { watch: Play, read: FileText, do: Code };
+// watch / read / do, also used on /resources
+export const icons = { watch: Play, read: FileText, do: Code };
 const featured = levels.flatMap((l) => l.links).filter((l) => l.featured);
 
 const columns = [

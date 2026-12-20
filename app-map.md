@@ -29,7 +29,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: back link to /articles, reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
-| `/resources` | Curated links by level | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/resources` | Curated links by level, watch/read/do icons (the footer's `icons`) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces

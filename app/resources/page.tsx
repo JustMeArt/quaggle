@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/app/ui/section";
+import { icons } from "@/app/ui/footer";
 import { levels } from "@/lib/resources";
 
 export const metadata = { title: "Resources" };
@@ -12,17 +13,24 @@ export default function Resources() {
         <section key={title} className="mb-12 border-t border-foreground pt-10">
           <SectionLabel n={i + 1}>{title}</SectionLabel>
           <ul className="divide-y divide-border">
-            {links.map(({ kind, href, label, note }) => (
-              <li key={href} className="flex gap-4 py-4">
-                <span className="w-12 shrink-0 pt-0.5 font-mono text-xs text-muted-foreground uppercase">{kind}</span>
-                <div>
-                  <a href={href} className="font-semibold hover:underline">
-                    {label} <span aria-hidden>↗</span>
-                  </a>
-                  <p className="text-sm text-muted-foreground">{note}</p>
-                </div>
-              </li>
-            ))}
+            {links.map(({ kind, href, label, note }) => {
+              const Icon = icons[kind];
+              return (
+                <li key={href} className="flex gap-4 py-4">
+                  {/* same icons as the footer's resource tiles */}
+                  <span className="shrink-0 pt-0.5 text-muted-foreground" title={kind}>
+                    <Icon className="size-5" aria-hidden />
+                    <span className="sr-only">{kind}</span>
+                  </span>
+                  <div>
+                    <a href={href} className="font-semibold hover:underline">
+                      {label} <span aria-hidden>↗</span>
+                    </a>
+                    <p className="text-sm text-muted-foreground">{note}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
