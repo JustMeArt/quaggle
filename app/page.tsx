@@ -2,8 +2,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CourseTiles, SectionLabel } from "@/app/ui/section";
 import { courses } from "@/content/courses";
-import { terms } from "@/lib/glossary";
-import { levels } from "@/lib/resources";
+import { Qubit } from "@/app/ui/qubit";
 
 const corner = "absolute size-5 border-blueprint-foreground";
 
@@ -15,18 +14,12 @@ const explore = [
 ];
 
 export default function Home() {
-  // real numbers for the title block, not decoration
-  const counts = [
-    ["Courses", Object.keys(courses).length],
-    ["Lessons", Object.values(courses).flat().length],
-    ["Glossary terms", terms.length],
-    ["Resources", levels.flatMap((l) => l.links).length],
-  ] as const;
+  const lessons = Object.values(courses).flat().length;
 
   return (
     <main className="mx-auto max-w-5xl px-4">
       {/* blueprint cover sheet */}
-      <div className="blueprint-grid relative my-10 grid gap-10 px-6 pt-14 pb-10 sm:px-12 lg:grid-cols-[1fr_16rem] lg:items-end">
+      <div className="blueprint-grid relative my-10 grid gap-10 px-6 pt-14 pb-10 sm:px-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <span className={`${corner} top-3 left-3 border-t-2 border-l-2`} />
         <span className={`${corner} right-3 bottom-3 border-r-2 border-b-2`} />
 
@@ -44,19 +37,15 @@ export default function Home() {
             Start learning <span aria-hidden>→</span>
           </Link>
           <div className="mt-7 flex max-w-xs items-center gap-2 font-mono text-[11px] text-blueprint-muted before:flex-1 before:border-t before:border-dashed before:border-blueprint-muted after:flex-1 after:border-t after:border-dashed after:border-blueprint-muted">
-            ~ 10 min per lesson
+            {Object.keys(courses).length} courses · {lessons} lessons · ~10 min each
           </div>
         </div>
 
-        {/* title block: what's on the site, counted */}
-        <dl className="border border-blueprint-muted font-mono text-sm">
-          {counts.map(([label, n]) => (
-            <div key={label} className="flex items-baseline justify-between border-b border-blueprint-muted px-3 py-2 last:border-0">
-              <dt className="text-xs tracking-widest text-blueprint-muted uppercase">{label}</dt>
-              <dd className="font-pixel text-xl">{n}</dd>
-            </div>
-          ))}
-        </dl>
+        {/* a live qubit to try right away: the lesson widget in blueprint colours, sphere above its numbers */}
+        <div className="blueprint-widget lg:w-72 [&_figure]:my-0 [&_figure]:border-0 [&_figure]:p-0 [&_figure]:sm:flex-col [&_figure]:sm:items-stretch">
+          <p className="mb-3 font-mono text-xs font-semibold tracking-widest text-blueprint-muted uppercase">Try it: one qubit</p>
+          <Qubit showGates a={0.6} b={0.8} />
+        </div>
       </div>
 
       <section className="border-t border-foreground py-10">
