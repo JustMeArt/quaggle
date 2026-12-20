@@ -18,7 +18,7 @@ export default function Resources() {
               return (
                 <li key={href} className="flex gap-4 py-4">
                   {/* same icons as the footer's resource tiles */}
-                  <span className="shrink-0 pt-0.5 text-muted-foreground" title={kind}>
+                  <span className="flex size-11 shrink-0 items-center justify-center bg-primary text-primary-foreground" title={kind}>
                     <Icon className="size-5" aria-hidden />
                     <span className="sr-only">{kind}</span>
                   </span>

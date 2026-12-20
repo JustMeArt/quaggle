@@ -45,16 +45,16 @@ async function Lesson({ params }: { params: Params }) {
       <p className="mb-5 font-mono text-xs font-semibold tracking-widest uppercase">
         <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {courseName(course)} / Lesson {i + 1} of {lessons.length}
       </p>
-      <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[14rem_1fr]">
+      <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[17rem_1fr]">
         <nav aria-label="Lessons" className="hidden md:block md:border-r md:border-border">
           {/* sticky inside the full-height nav, so the border still runs down the page */}
-          <ol className="sticky top-8 space-y-1 pr-3 text-sm text-muted-foreground">
+          <ol className="sticky top-8 space-y-1 pr-4 text-muted-foreground">
             {lessons.map((l, j) => (
               <li key={l}>
                 <Link
                   href={`/courses/${course}/${l}`}
                   aria-current={j === i ? "page" : undefined}
-                  className={j === i ? "flex gap-2 bg-highlight px-1 text-highlight-foreground" : "flex gap-2 px-1 hover:text-foreground"}
+                  className={j === i ? "flex gap-2 bg-highlight px-1.5 py-1 text-highlight-foreground" : "flex gap-2 px-1.5 py-1 hover:text-foreground"}
                 >
                   <span className="font-mono">{j + 1}</span>
                   <span>
