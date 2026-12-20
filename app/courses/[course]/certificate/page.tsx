@@ -4,9 +4,8 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { claimCertificate } from "@/app/actions";
-import { SectionLabel } from "@/app/ui/section";
 import { Button } from "@/components/ui/button";
-import { courses } from "@/content/courses";
+import { courseName, courses } from "@/content/courses";
 import { db } from "@/db";
 import { certificate } from "@/db/schema";
 import { auth } from "@/lib/auth";
@@ -76,7 +75,9 @@ async function Claim({ params }: { params: Params }) {
 
   return (
     <>
-      <SectionLabel n={1}>{course} / certificate</SectionLabel>
+      <p className="mb-5 font-mono text-xs font-semibold tracking-widest uppercase">
+        <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {courseName(course)} / Certificate
+      </p>
       <h1 className="mb-8 text-4xl font-light">Course certificate</h1>
       {body}
     </>

@@ -69,7 +69,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Idea: a pixelated black hole in the background that spins and pulls white pixels in. First canvas sketch drawn in code (disk turns, inner rings faster, dust spirals in and vanishes at the edge)
 
 ### Site-wide
-- Two page-header styles (big plain title on playground/glossary/articles/resources vs pixel number + label on lessons/articles): pick one. Decide in the mockup
+- Two page-header styles (big plain title on playground/glossary/articles/resources vs pixel number + label on lessons/articles): pick one. **Decided (PR #33, certificate page fixed 2026-12-20):** big thin title on top-level pages, mono breadcrumb on pages inside another; pixel number + label only for sections inside a page
 
 ## Found, not yet discussed
 
@@ -92,5 +92,5 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 7. **Playground** (PR #31): big widgets, circuit starts at 2 qubits with "+ qubit"
 8. **Resources** (PR #32): watch/read/do icons
 
-Open decisions: hero right side now that the black hole is parked; one page-header style.
+Open decisions: none left from this list (hero right side: Bloch sphere, PR #34; page headers: see Site-wide).
 Cut for now (2026-12-20): S/T + measure in the circuit, share link, circuit qubit → sphere, funny facts rewrite, "sign in to save progress" hint on tiles.
