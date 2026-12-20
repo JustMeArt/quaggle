@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   description: "Learn quantum computing from zero",
 };
 
-const nav = "flex h-13 items-center text-sm hover:shadow-[inset_0_-3px_var(--primary)]";
+const nav = "flex h-13 shrink-0 items-center text-sm hover:shadow-[inset_0_-3px_var(--primary)]";
+const links = [["/courses", "Courses"], ["/articles", "Articles"], ["/playground", "Playground"], ["/glossary", "Glossary"], ["/resources", "Resources"]];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -24,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* flex column: short pages still push the footer to the bottom */}
       <body className="flex min-h-dvh flex-col">
         <header className="border-b border-foreground">
-          <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 sm:gap-8">
+          {/* phones: links get their own row under logo + sign-in, sideways scroll if they don't fit */}
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-4 sm:flex-nowrap sm:gap-x-8">
             <Link href="/" className="flex h-13 items-center gap-2 font-pixel text-xl">
               {/* pixel qubit mark, 7x7 */}
               <svg viewBox="0 0 7 7" className="size-5" shapeRendering="crispEdges" fill="currentColor" aria-hidden>
@@ -32,7 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </svg>
               Quaggle
             </Link>
-            <Link href="/courses" className={nav}>Courses</Link>
+            <nav className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-5 overflow-x-auto border-t border-border px-4 sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:px-0">
+              {links.map(([href, label]) => <Link key={href} href={href} className={nav}>{label}</Link>)}
+            </nav>
             <div className="ml-auto">
               <AuthButton />
             </div>

@@ -6,7 +6,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | Part | What it is | File |
 |---|---|---|
-| Header | Pixel logo, "Courses" link, sign-in button | `app/layout.tsx` |
+| Header | Pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), sign-in button | `app/layout.tsx` |
 | Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
 | Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
 | Build band | Blue blueprint strip, "Build circuits", decorative circuit drawing | `app/ui/footer.tsx` (`CircuitDrawing`) |
@@ -21,7 +21,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | URL | Parts | File |
 |---|---|---|
-| `/` | Cover sheet (blueprint hero with corner brackets, title block "SHEET 01", "Start learning" button), Learning paths | `app/page.tsx` |
+| `/` | Cover sheet (blueprint hero with corner brackets, "Start learning" button, title block with real counts), Learning paths, Explore row (playground, articles, glossary, resources) | `app/page.tsx` |
 | `/courses` | Course tiles | `app/courses/page.tsx` |
 | `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
