@@ -2,49 +2,97 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { applyGate, H, X, Z } from "@/lib/sim";
+import { amplitudes, fromReal, gates, type Complex, type Vec } from "@/lib/bloch";
 
-// One qubit a|0⟩ + b|1⟩ with real amplitudes, drawn on the Bloch sphere seen from the front.
-// Real amplitudes only reach this front circle; the depth direction is phase (complex numbers, a later course).
-// Point at angle t from the top, clockwise: a = cos(t/2), b = sin(t/2).
+// One qubit on the Bloch sphere (math in lib/bloch.ts).
+// Default: seen straight from the front, so only the front circle of real amplitudes (the intro lessons).
+// With `phase`: seen from a little above and to the side, the point moves over the whole sphere,
+// b becomes complex, and S/T turn the point around the vertical axis.
 const R = 90;
 const C = 110; // centre of the drawing
-const PAD = 24; // room for the |+⟩ and |−⟩ labels at the sides
-
-const gates = { X, H, Z };
+const PAD = 24; // room for the side labels
+const DEG = Math.PI / 180;
 
 // always 3 decimals, so the text keeps its width while dragging (otherwise lines rewrap and the widget wobbles)
 const num = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "−");
+const cnum = ({ re, im }: Complex) => `${num(re)} ${im < -0.0005 ? "−" : "+"} ${num(Math.abs(im))}i`;
 
-export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number; b?: number; showGates?: boolean }) {
-  const [[a, b], setState] = useState<number[]>([a0, b0]);
+// 3D point → drawing. First turn the sphere by A around the vertical axis, then tilt it by E towards you.
+// `front` is false when the point is on the far side of the sphere.
+function project([x, y, z]: Vec, A: number, E: number) {
+  const x1 = x * Math.cos(A) - y * Math.sin(A);
+  const y1 = x * Math.sin(A) + y * Math.cos(A); // into the screen
+  const up = z * Math.cos(E) + y1 * Math.sin(E);
+  const toYou = z * Math.sin(E) - y1 * Math.cos(E);
+  return { sx: C + R * x1, sy: C - R * up, front: toYou >= -0.01 };
+}
+
+// drawing → 3D point on the front half of the sphere (the same steps as project, backwards)
+function unproject(u: number, w: number, A: number, E: number): Vec {
+  const len = Math.hypot(u, w);
+  if (len > 1) [u, w] = [u / len, w / len]; // outside the circle: the rim
+  const toYou = Math.sqrt(Math.max(0, 1 - u * u - w * w));
+  const z = w * Math.cos(E) + toYou * Math.sin(E);
+  const y1 = w * Math.sin(E) - toYou * Math.cos(E);
+  return [u * Math.cos(A) + y1 * Math.sin(A), -u * Math.sin(A) + y1 * Math.cos(A), z];
+}
+
+// a circle on the sphere, drawn as an SVG path
+const ring = (at: (s: number) => Vec, A: number, E: number) =>
+  Array.from({ length: 65 }, (_, i) => {
+    const { sx, sy } = project(at((i / 64) * 2 * Math.PI), A, E);
+    return `${i ? "L" : "M"}${sx.toFixed(1)} ${sy.toFixed(1)}`;
+  }).join("");
+
+export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }: { a?: number; b?: number; showGates?: boolean; phase?: boolean }) {
+  const [v, setV] = useState<Vec>(fromReal(a0, b0));
   const [dragging, setDragging] = useState(false);
+  const A = phase ? -25 * DEG : 0;
+  const E = phase ? 20 * DEG : 0;
 
-  const t = 2 * Math.atan2(b, a);
-  const x = C + R * Math.sin(t);
-  const y = C - R * Math.cos(t);
-
-  // the drag gives an angle in (−180°, 180°], so a = cos(t/2) is never negative
-  const setAngle = (angle: number) => setState([Math.cos(angle / 2), Math.sin(angle / 2)]);
+  const { a, b, theta, phi } = amplitudes(v);
+  const p = project(v, A, E);
+  const t = Math.atan2(v[0], v[2]); // front view: angle from the top, clockwise
 
   function drag(e: React.PointerEvent<SVGSVGElement>) {
     const box = e.currentTarget.getBoundingClientRect();
-    const px = ((e.clientX - box.left) / box.width) * (2 * C + 2 * PAD) - PAD - C;
-    const py = ((e.clientY - box.top) / box.height) * 2 * C - C;
-    setAngle(Math.atan2(px, -py));
+    const u = (((e.clientX - box.left) / box.width) * (2 * C + 2 * PAD) - PAD - C) / R;
+    const w = (C - ((e.clientY - box.top) / box.height) * 2 * C) / R;
+    if (phase) return setV(unproject(u, w, A, E));
+    const len = Math.hypot(u, w) || 1;
+    setV([u / len, 0, w / len]); // front circle only
   }
 
-  // arrow keys turn the point 15°, for keyboards and screen readers
+  // arrow keys move the point 15°, for keyboards and screen readers.
+  // Front view: around the circle. With phase: up/down towards |0⟩/|1⟩, left/right around the vertical axis.
   function key(e: React.KeyboardEvent) {
     const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
-    const deg = Math.round((t * 180) / Math.PI / 15) * 15 + step * 15;
-    setAngle((((deg + 540) % 360) - 180) * (Math.PI / 180));
+    const snap = (rad: number, by: number) => (Math.round(rad / DEG / 15) * 15 + by * 15) * DEG;
+    if (!phase) {
+      const t2 = snap(t, step);
+      return setV([Math.sin(t2), 0, Math.cos(t2)]);
+    }
+    const vertical = e.key === "ArrowUp" || e.key === "ArrowDown";
+    const th = vertical ? Math.min(Math.PI, Math.max(0, snap(theta, -step))) : theta;
+    const ph = vertical ? phi : snap(phi, step);
+    setV([Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)]);
   }
 
-  const ket = `${num(a)}|0⟩ ${b < -0.0005 ? "−" : "+"} ${num(Math.abs(b))}|1⟩`;
+  const bText = phase ? `(${cnum(b)})` : num(Math.abs(b.re));
+  const ket = `${num(a)}|0⟩ ${!phase && b.re < -0.0005 ? "−" : "+"} ${bText}|1⟩`;
   const label = "font-mono text-sm fill-muted-foreground";
+
+  // axis ends with their labels: |0⟩ |1⟩ always, |±⟩ at the sides, |±i⟩ only when the depth axis is visible
+  const axes: [Vec, string][] = [
+    [[0, 0, 1], "|0⟩"],
+    [[0, 0, -1], "|1⟩"],
+    [[1, 0, 0], "|+⟩"],
+    [[-1, 0, 0], "|−⟩"],
+    ...(phase ? ([[[0, 1, 0], "|+i⟩"], [[0, -1, 0], "|−i⟩"]] as [Vec, string][]) : []),
+  ];
+  const shownGates = phase ? gates : { X: gates.X, H: gates.H, Z: gates.Z };
 
   return (
     <figure className="my-8 flex max-w-[65ch] flex-col gap-6 border-l-3 border-primary bg-card p-6 sm:flex-row sm:items-center">
@@ -60,26 +108,53 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
         onPointerUp={() => setDragging(false)}
       >
         <circle cx={C} cy={C} r={R} className="fill-none stroke-foreground" />
-        {/* equator, flattened so the circle reads as a sphere */}
-        <ellipse cx={C} cy={C} rx={R} ry={R / 4} className="fill-none stroke-border" strokeDasharray="4 4" />
-        <line x1={C} y1={C - R} x2={C} y2={C + R} className="stroke-border" />
-        <text x={C} y={C - R - 6} textAnchor="middle" className={label}>|0⟩</text>
-        <text x={C} y={C + R + 16} textAnchor="middle" className={label}>|1⟩</text>
-        <text x={C + R + 4} y={C + 4} className={label}>|+⟩</text>
-        <text x={C - R - 4} y={C + 4} textAnchor="end" className={label}>|−⟩</text>
-        <line x1={C} y1={C} x2={x} y2={y} className="stroke-primary" strokeWidth={2} />
+        {phase ? (
+          <>
+            {/* equator and the circle through |0⟩ and |+⟩ */}
+            <path d={ring((s) => [Math.cos(s), Math.sin(s), 0], A, E)} className="fill-none stroke-border" strokeDasharray="4 4" />
+            <path d={ring((s) => [Math.cos(s), 0, Math.sin(s)], A, E)} className="fill-none stroke-border" strokeDasharray="4 4" />
+            {axes.map(([end], i) =>
+              i % 2 ? null : (
+                <line
+                  key={i}
+                  x1={project(end.map((c) => -c) as Vec, A, E).sx}
+                  y1={project(end.map((c) => -c) as Vec, A, E).sy}
+                  x2={project(end, A, E).sx}
+                  y2={project(end, A, E).sy}
+                  className="stroke-border"
+                />
+              ),
+            )}
+          </>
+        ) : (
+          <>
+            {/* equator, flattened so the circle reads as a sphere */}
+            <ellipse cx={C} cy={C} rx={R} ry={R / 4} className="fill-none stroke-border" strokeDasharray="4 4" />
+            <line x1={C} y1={C - R} x2={C} y2={C + R} className="stroke-border" />
+          </>
+        )}
+        {axes.map(([end, name]) => {
+          const at = project(end.map((c) => c * 1.1) as Vec, A, E);
+          return (
+            <text key={name} x={at.sx} y={at.sy} textAnchor="middle" dominantBaseline="middle" className={label}>
+              {name}
+            </text>
+          );
+        })}
+        <line x1={C} y1={C} x2={p.sx} y2={p.sy} className="stroke-primary" strokeWidth={2} opacity={p.front ? 1 : 0.4} />
         <circle
-          cx={x}
-          cy={y}
+          cx={p.sx}
+          cy={p.sy}
           r={9}
           tabIndex={0}
           role="slider"
-          aria-label="Qubit state"
+          aria-label={phase ? "Qubit state: up and down tilt, left and right turn the phase" : "Qubit state"}
           aria-valuemin={-180}
           aria-valuemax={180}
-          aria-valuenow={Math.round((t * 180) / Math.PI)}
+          aria-valuenow={Math.round((phase ? theta : t) / DEG)}
           aria-valuetext={ket}
           onKeyDown={key}
+          opacity={p.front ? 1 : 0.4}
           className="fill-primary outline-none focus-visible:stroke-ring focus-visible:stroke-[3]"
         />
       </svg>
@@ -91,29 +166,41 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
           <span />
           <span className="text-right text-muted-foreground">amplitude</span>
           <span className="text-right text-muted-foreground">probability</span>
-          {[a, b].map((amp, result) => (
+          {[
+            { text: num(a), prob: a * a },
+            { text: phase ? cnum(b) : num(b.re), prob: b.re ** 2 + b.im ** 2 },
+          ].map(({ text, prob }, result) => (
             <div key={result} className="col-span-3 grid grid-cols-subgrid">
               <span>read {result}</span>
-              <span className="text-right">{num(amp)}</span>
-              <span className="text-right">{num(amp * amp)}</span>
+              <span className="text-right whitespace-pre">{text}</span>
+              <span className="text-right">{num(prob)}</span>
               <div className="col-span-3 mb-2 h-2 bg-muted">
-                <div className="h-full bg-primary" style={{ width: `${amp * amp * 100}%` }} />
+                <div className="h-full bg-primary" style={{ width: `${prob * 100}%` }} />
               </div>
             </div>
           ))}
+          {phase && (
+            <>
+              <span>phase</span>
+              <span className="col-span-2 text-right">{`${Math.round(phi / DEG)}°`.replace("-", "−")}</span>
+            </>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           {showGates &&
-            Object.entries(gates).map(([name, gate]) => (
-              <Button key={name} variant="outline" onClick={() => setState(applyGate([a, b], 0, gate))}>
+            Object.entries(shownGates).map(([name, gate]) => (
+              <Button key={name} variant="outline" onClick={() => setV(gate(v))}>
                 {name}
               </Button>
             ))}
-          <Button variant="ghost" onClick={() => setState([a0, b0])}>
+          <Button variant="ghost" onClick={() => setV(fromReal(a0, b0))}>
             Reset
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">Drag the point{showGates && ", or press a gate"}.</p>
+        <p className="text-xs text-muted-foreground">
+          {phase ? "Drag the point over the front of the sphere" : "Drag the point"}
+          {showGates && (phase ? "; gates reach the back too" : ", or press a gate")}.
+        </p>
       </figcaption>
     </figure>
   );
