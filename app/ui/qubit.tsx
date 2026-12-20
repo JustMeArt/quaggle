@@ -80,7 +80,9 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
   }
 
   const bText = phase ? `(${cnum(b)})` : num(Math.abs(b.re));
-  const ket = `${num(a)}|0⟩ ${!phase && b.re < -0.0005 ? "−" : "+"} ${bText}|1⟩`;
+  // a minus sign makes a number one character wider: keep a slot for it so nothing shifts when the sign flips
+  const slot = phase && num(b.re)[0] !== "−" ? " " : "";
+  const ket = `${num(a)}|0⟩ ${!phase && b.re < -0.0005 ? "−" : "+"} ${bText}|1⟩${slot}`;
   const label = "font-mono text-sm fill-muted-foreground";
 
   // axis ends with their labels: |0⟩ |1⟩ always, |±⟩ at the sides, |±i⟩ only when the depth axis is visible
@@ -94,7 +96,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
   const shownGates = phase ? gates : { X: gates.X, H: gates.H, Z: gates.Z };
 
   return (
-    <figure className="my-8 flex max-w-[65ch] flex-col gap-6 border-l-3 border-primary bg-card p-6 sm:flex-row sm:items-center">
+    <figure className="my-8 flex w-fit max-w-full min-w-[min(65ch,100%)] flex-col gap-6 border-l-3 border-primary bg-card p-4 sm:flex-row sm:items-center sm:p-6">
       <svg
         viewBox={`${-PAD} 0 ${2 * C + 2 * PAD} ${2 * C}`}
         className="w-60 shrink-0 cursor-grab touch-none select-none active:cursor-grabbing"
@@ -159,7 +161,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
       </svg>
 
       <figcaption className="flex-1 space-y-4">
-        <p className="font-mono text-lg whitespace-pre">{ket}</p>
+        <p className="font-mono text-base whitespace-pre sm:text-lg">{ket}</p>
         {/* fixed columns, numbers right-aligned: nothing moves when the values change */}
         <div className="grid grid-cols-[auto_1fr_1fr] gap-x-4 gap-y-1 font-mono text-sm tabular-nums">
           <span />
@@ -167,7 +169,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false, phase = false }
           <span className="text-right text-muted-foreground">probability</span>
           {[
             { text: num(a), prob: a * a },
-            { text: phase ? cnum(b) : num(b.re), prob: b.re ** 2 + b.im ** 2 },
+            { text: phase ? cnum(b).padStart(15) : num(b.re).padStart(6), prob: b.re ** 2 + b.im ** 2 },
           ].map(({ text, prob }, result) => (
             <div key={result} className="col-span-3 grid grid-cols-subgrid">
               <span className="whitespace-nowrap">read {result}</span>
