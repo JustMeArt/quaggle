@@ -2,15 +2,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
-import { courses } from "@/content/courses";
-import { LessonTick, SectionLabel } from "@/app/ui/section";
+import { courseName, courses, titles } from "@/content/courses";
+import { LessonTick } from "@/app/ui/section";
 
 type Params = Promise<{ course: string; page: string }>;
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { course, page } = await params;
-  const name = course.replaceAll("-", " ");
-  return { title: `${name[0].toUpperCase()}${name.slice(1)} · Lesson ${page}` };
+  return { title: `${titles[course]?.[page] ?? `Lesson ${page}`} · ${courseName(course)}` };
 }
 
 // Don't await params here: URL data outside <Suspense> ties the prefetched shell
@@ -18,7 +17,8 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default function Page({ params }: { params: Params }) {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
-      <Suspense fallback={<p>Loading lesson…</p>}>
+      {/* tall placeholder so the footer doesn't jump up and back while the lesson loads */}
+      <Suspense fallback={<p className="min-h-screen font-mono text-sm text-muted-foreground">Loading lesson…</p>}>
         <Lesson params={params} />
       </Suspense>
     </main>
@@ -38,36 +38,44 @@ async function Lesson({ params }: { params: Params }) {
   const i = lessons.indexOf(page);
   const prev = lessons[i - 1];
   const next = lessons[i + 1];
-  const link = buttonVariants({ variant: "outline", className: "h-11 border-input px-4" });
+  const link = buttonVariants({ variant: "outline", className: "h-11 min-w-0 max-w-[calc(50%-0.5rem)] border-input px-4" });
 
   return (
     <>
-      <SectionLabel n={i + 1}>
-        <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {course} / lesson {i + 1} of {lessons.length}
-      </SectionLabel>
-      <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[10rem_1fr]">
-        <nav className="hidden font-mono text-sm leading-loose text-muted-foreground md:block md:border-r md:border-border">
-          {lessons.map((l, j) => (
-            <Link
-              key={l}
-              href={`/courses/${course}/${l}`}
-              className={j === i ? "block w-fit bg-highlight px-1 text-highlight-foreground" : "block px-1 hover:text-foreground"}
-            >
-              Lesson {j + 1}
-              <Suspense fallback={null}>
-                <LessonTick course={course} page={l} />
-              </Suspense>
-            </Link>
-          ))}
+      <p className="mb-5 font-mono text-xs font-semibold tracking-widest uppercase">
+        <Link href="/courses" className="underline underline-offset-4">Courses</Link> / {courseName(course)} / Lesson {i + 1} of {lessons.length}
+      </p>
+      <div className="grid gap-8 border-t border-foreground pt-6 md:grid-cols-[14rem_1fr]">
+        <nav aria-label="Lessons" className="hidden md:block md:border-r md:border-border">
+          {/* sticky inside the full-height nav, so the border still runs down the page */}
+          <ol className="sticky top-8 space-y-1 pr-3 text-sm text-muted-foreground">
+            {lessons.map((l, j) => (
+              <li key={l}>
+                <Link
+                  href={`/courses/${course}/${l}`}
+                  aria-current={j === i ? "page" : undefined}
+                  className={j === i ? "flex gap-2 bg-highlight px-1 text-highlight-foreground" : "flex gap-2 px-1 hover:text-foreground"}
+                >
+                  <span className="font-mono">{j + 1}</span>
+                  <span>
+                    {titles[course][l]}
+                    <Suspense fallback={null}>
+                      <LessonTick course={course} page={l} />
+                    </Suspense>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </nav>
         {/* min-w-0: a grid column won't shrink below its widest code block otherwise, so phones scroll sideways
             max-w-2xl: the reading column, same as articles; fits the widest widget (Bloch sphere with phase) */}
         <div className="min-w-0 max-w-2xl">
           <Content />
           <nav className="mt-12 flex justify-between gap-4 border-t border-border pt-6">
-            {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← Lesson {i}</Link> : <span />}
+            {prev ? <Link href={`/courses/${course}/${prev}`} className={link}>← <span className="truncate">{titles[course][prev]}</span></Link> : <span />}
             {next ? (
-              <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "h-11 min-w-44 justify-between px-4" })}>Lesson {i + 2} <span aria-hidden>→</span></Link>
+              <Link href={`/courses/${course}/${next}`} className={buttonVariants({ className: "h-11 min-w-0 max-w-[calc(50%-0.5rem)] justify-between gap-3 px-4 sm:min-w-44" })}><span className="truncate">{titles[course][next]}</span> <span aria-hidden>→</span></Link>
             ) : (
               <Link href={`/courses/${course}/certificate`} className={buttonVariants({ className: "h-11 min-w-44 justify-between px-4" })}>Certificate <span aria-hidden>→</span></Link>
             )}
