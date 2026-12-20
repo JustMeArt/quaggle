@@ -31,7 +31,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
 | `/resources` | Curated links by level, watch/read/do icons in blue squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
-| `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
+| `/glossary` | A–Z row, search box, every course term with its example and "Builds on" links (intro so far), linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces
 

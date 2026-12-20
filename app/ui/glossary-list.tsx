@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Row = { term: string; def: string; key: string; href: string; label: string };
+type Row = { term: string; def: string; example?: string; needs: { term: string; key: string }[]; key: string; href: string; label: string };
 
 const letters = "abcdefghijklmnopqrstuvwxyz".split("");
 
@@ -37,10 +37,25 @@ export function GlossaryList({ rows }: { rows: Row[] }) {
         />
       </div>
       <dl className="divide-y divide-border border-t border-foreground">
-        {shown.map(({ term, def, key, href, label }) => (
+        {shown.map(({ term, def, example, needs, key, href, label }) => (
           <div key={term} id={key || undefined} className="grid scroll-mt-4 gap-1 py-4 sm:grid-cols-[14rem_1fr_16rem] sm:gap-6">
             <dt className="font-semibold">{term}</dt>
-            <dd className="text-muted-foreground">{def}</dd>
+            <dd className="min-w-0 space-y-3">
+              <p className="text-muted-foreground">{def}</p>
+              {example && <pre className="overflow-x-auto bg-muted p-3 font-mono text-sm">{example}</pre>}
+              {needs.length > 0 && (
+                <p className="text-sm">
+                  Builds on:{" "}
+                  {needs.map((n, i) => (
+                    <span key={n.term}>
+                      {i > 0 && " · "}
+                      {/* |+⟩ and |−⟩ have no anchor (no letters in the key), so plain text */}
+                      {n.key ? <a href={`#${n.key}`} className="underline underline-offset-4 hover:text-link">{n.term}</a> : n.term}
+                    </span>
+                  ))}
+                </p>
+              )}
+            </dd>
             <dd>
               {/* plain <a>, not <Link>: a full load is what scrolls to the term and marks it (:target) */}
               <a href={href} className="font-mono text-xs text-link hover:underline">
