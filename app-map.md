@@ -6,7 +6,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | Part | What it is | File |
 |---|---|---|
-| Header | Pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), sign-in button | `app/layout.tsx` |
+| Header | Pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), search box (icon linking to `/search` below 1024px), sign-in button | `app/layout.tsx` |
 | Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
 | Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
 | Build band | Blue blueprint strip, "Build circuits", decorative circuit drawing | `app/ui/footer.tsx` (`CircuitDrawing`) |
@@ -22,14 +22,15 @@ What each page and UI part is called, and where it lives. Use these names when a
 | URL | Parts | File |
 |---|---|---|
 | `/` | Cover sheet (blueprint hero with corner brackets, "Start learning" button, counts strip, live Bloch sphere "Try it: one qubit" in blueprint colours via `blueprint-widget`), Learning paths, Explore row (playground, articles, glossary, resources) | `app/page.tsx` |
-| `/courses` | Stacked course rows (number, category, name, lesson count; what it is, "You need", first-lesson button), greyed "Coming later" rows; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
-| `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
+| `/courses` | Course tiles, IBM-style, 2 wide (number, category, name, lesson count, what it is, "You need", question pixels, first-lesson link; whole tile opens lesson 1), greyed "Coming later" tile; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
+| `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (17rem, full-size text, numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
 | `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: breadcrumb "Articles / <title>" (`app/ui/article-crumb.tsx`), reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
-| `/resources` | Curated links by level, watch/read/do icons (the footer's `icons`) | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/resources` | Curated links by level, watch/read/do icons in blue squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
 | `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there) | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces

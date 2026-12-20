@@ -40,7 +40,7 @@ export function CourseTiles() {
 }
 
 // one pixel per question, filled when solved
-async function QuestionPixels({ course }: { course: string }) {
+export async function QuestionPixels({ course }: { course: string }) {
   const ids = Object.values(await lessonAnswers(course)).flatMap(Object.keys);
   const solved = await mySolved(course);
   const done = ids.filter((id) => solved.has(id)).length;
