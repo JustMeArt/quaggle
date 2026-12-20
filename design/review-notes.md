@@ -40,7 +40,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - A–Z letter row + a search box
 - Lesson links show the folder name ("quantum-algorithms · 4"): show "Quantum Algorithms · Lesson 4" or the lesson title
 - Each term gets its own anchor (`/glossary#amplitude`). The lesson link jumps to the exact spot in the lesson where the term is introduced and marks it there (not yellow, a different highlight)
-- Click a yellow term in a lesson (not hover): explanation box under the paragraph with definition, a tiny worked example and "builds on" links, bottom-up style. Intro terms first
+- Yellow terms in lessons link to their glossary entry (not hover, no box in the lesson). On /glossary a click opens the explanation under the term: tiny worked example, "builds on" links, bottom-up style. Intro terms first; the glossary is where the explanations get room to grow
 
 ### Articles index
 - Looks solid. Add a date (and reading time) per article once written; some styling later
