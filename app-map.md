@@ -23,7 +23,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 |---|---|---|
 | `/` | Cover sheet (blueprint hero with corner brackets, title block "SHEET 01", "Start learning" button), Learning paths | `app/page.tsx` |
 | `/courses` | Course tiles | `app/courses/page.tsx` |
-| `/courses/<course>/<n>` | Breadcrumb label, lesson sidebar (with ✓ ticks), lesson body, prev/next buttons | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
+| `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
 | `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |

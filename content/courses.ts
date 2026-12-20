@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 // Every folder in content/ is a course, every N.mdx in it a lesson, in number order.
@@ -16,3 +16,16 @@ export const courses: Record<string, string[]> = Object.fromEntries(
         .sort((a, b) => Number(a) - Number(b)),
     ]),
 );
+
+// lesson title = its first "# " line
+export const titles: Record<string, Record<string, string>> = Object.fromEntries(
+  Object.entries(courses).map(([course, pages]) => [
+    course,
+    Object.fromEntries(
+      pages.map((p) => [p, readFileSync(path.join(dir, course, `${p}.mdx`), "utf8").match(/^# (.+)$/m)?.[1] ?? `Lesson ${p}`]),
+    ),
+  ]),
+);
+
+// "quantum-algorithms" → "Quantum algorithms"
+export const courseName = (course: string) => course[0].toUpperCase() + course.slice(1).replaceAll("-", " ");
