@@ -40,7 +40,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Course tiles | IBM-style tiles with question pixels (one square per question, filled when solved) | `app/ui/section.tsx` (`CourseTiles`, `QuestionPixels`) |
 | Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
 | Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only by default; `phase` = whole 3D sphere, complex amplitudes, S/T | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
-| Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude; `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
+| Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
 | MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) | `mdx-components.tsx` |

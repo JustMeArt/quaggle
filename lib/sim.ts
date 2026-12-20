@@ -52,3 +52,21 @@ export function cnot(state: State, control: number, target: number): State {
 // at most 3 decimals like the lessons (0.707, 1, 0.6), real minus sign, no "-0"
 // always 3 decimals, so numbers keep their width (same as the Bloch sphere)
 export const fmt = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).replace("-", "−");
+
+// one placed gate in the circuit playground
+export type Gate = { name: "H" | "X" | "Z"; q: number } | { name: "CNOT"; control: number; target: number };
+
+// The same circuit as Qiskit code, in the style of the qiskit course (lesson 3), ready to paste into bell.py
+export function qiskit(gates: Gate[], qubits: number): string {
+  const lines = gates.map((g) => (g.name === "CNOT" ? `qc.cx(${g.control}, ${g.target})` : `qc.${g.name.toLowerCase()}(${g.q})`));
+  return [
+    "from qiskit import QuantumCircuit",
+    "from qiskit.quantum_info import Statevector",
+    "",
+    `qc = QuantumCircuit(${qubits})`,
+    ...lines,
+    "",
+    "print(qc)",
+    "print(Statevector(qc))",
+  ].join("\n");
+}
