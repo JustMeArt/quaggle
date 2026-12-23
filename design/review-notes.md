@@ -61,12 +61,12 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 ### Footer
 - Remove the "Another fact" button (gimmick; it also wraps oddly). Facts should be funny and light
 
-### Mockup direction (Lennart, 2026-12-20) — on the back burner
-- Lennart likes the black hole mockup but parks it: the site keeps its current design for now. A T3 Code theme is being made from it in a separate thread (lennart project)
-- Mostly colour and styling. References in `design/mockup/`: two T3 Code themes (koi_pond: deep teal/green with dim pixel-art koi behind the content; shark_puccin: navy-violet with an ASCII-character shark and a dot grid) and `blackhole.png` (1-bit pixel-art black hole on charcoal)
-- Decided: black, white and greys only; black hole as a full-page pixel background on the home page (stays put while you scroll, faint twinkling pixels everywhere, dust pulled in from the whole screen), no hero box, text at the left; grainy pixels; square panels stay (the T3 themes only showed the idea of a pixel-animated background)
-- Home mockup: `design/mockup/home.html` (open the file in a browser)
-- Idea: a pixelated black hole in the background that spins and pulls white pixels in. First canvas sketch drawn in code (disk turns, inner rings faster, dust spirals in and vanishes at the edge)
+### Mockup direction
+- The black hole home mockup was dropped (Lennart, 2026-12-23) and deleted; it is in git history (PR #24). New direction starts from reference sites: ibm.com/quantum (home page: scroll, big tiles, clear separation), anthropic.com/news and the IBM Quantum blog (articles: picture, headline, area)
+
+### Home page direction (2026-12-23)
+- Test page: `design/mockup/home-directions.html`. Three openings taking turns every 30s (double-slit dots, cooling machine, 0/1 cells), uneven course tiles, playground band, articles with picture + area + headline
+- Colours, for now: **Deep green** (`#0b3a33`) with mint (`#b8f2db`, `#a3ead0`) and coral (`#ff7d61`) on a light page (`#f8fcfa`), ink `#0b2e29`. On the site since 2026-12-23, with a dark mode; yellow dropped
 
 ### Site-wide
 - Two page-header styles (big plain title on playground/glossary/articles/resources vs pixel number + label on lessons/articles): pick one. **Decided (PR #33, certificate page fixed 2026-12-20):** big thin title on top-level pages, mono breadcrumb on pages inside another; pixel number + label only for sections inside a page

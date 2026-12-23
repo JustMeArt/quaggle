@@ -30,7 +30,8 @@ export function Footer() {
   return (
     <footer>
       <div className="blueprint-grid">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-8">
+        {/* not on the home page (data-home), which has its own big playground band */}
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-8 in-[body:has([data-home])]:hidden">
           <div>
             <p className="text-2xl font-light">Build circuits</p>
             <FooterLink href="/playground" className="mt-2 inline-block text-blueprint-muted hover:text-blueprint-foreground hover:underline">
@@ -40,7 +41,7 @@ export function Footer() {
           <CircuitDrawing />
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-5">
-          <div className="border-t border-blueprint-muted/40 pt-5">
+          <div className="border-t border-blueprint-muted/40 pt-5 in-[body:has([data-home])]:border-0">
             <Fact />
           </div>
         </div>

@@ -27,7 +27,7 @@ const components: MDXComponents = {
   h4: (props) => <h4 className="mt-6 mb-2 font-mono text-sm font-semibold" {...props} />,
   p: (props) => <p className="my-4 leading-relaxed" {...props} />,
   a: (props) => <a className="underline underline-offset-4 hover:text-link" {...props} />,
-  // yellow only for glossary terms, linked to their entry; their id is where /glossary links jump to, outlined there (:target)
+  // mint only for glossary terms, linked to their entry; their id is where /glossary links jump to, outlined there (:target)
   // ponytail: a term bolded twice in one lesson gives two equal ids, the first wins; fine while links only need the first
   strong: (props) => {
     const term = boldTerm(text(props.children));
@@ -55,7 +55,7 @@ const components: MDXComponents = {
   th: (props) => <th className="border-b border-foreground px-3 py-1.5 text-left font-mono text-xs font-semibold tracking-widest uppercase" {...props} />,
   td: (props) => <td className="border-b border-border px-3 py-1.5" {...props} />,
   // "what this hides" notes
-  blockquote: (props) => <blockquote className="my-6 border-l-3 border-highlight pl-4 text-muted-foreground [&_p]:my-2" {...props} />,
+  blockquote: (props) => <blockquote className="my-6 border-l-3 border-primary pl-4 text-muted-foreground [&_p]:my-2" {...props} />,
 };
 
 export function useMDXComponents(): MDXComponents {

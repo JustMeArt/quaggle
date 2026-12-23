@@ -8,7 +8,7 @@ const letters = "abcdefghijklmnopqrstuvwxyz".split("");
 const link = "underline underline-offset-4 hover:text-link";
 
 // A–Z row + search box over the glossary; rows come sorted from the page.
-// A term with an explanation opens under its row: on click, or when the page is opened at #term (yellow words in lessons link here).
+// A term with an explanation opens under its row: on click, or when the page is opened at #term (mint words in lessons link here).
 export function GlossaryList({ rows }: { rows: Row[] }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string[]>([]); // terms opened, by name (|+⟩ has no key)
@@ -78,7 +78,7 @@ export function GlossaryList({ rows }: { rows: Row[] }) {
               </dd>
               {isOpen && (
                 // the explanation: full width under the row, room to grow
-                <dd className="mt-3 space-y-3 border-l-3 border-highlight pl-4 sm:col-span-3 sm:ml-5">
+                <dd className="mt-3 space-y-3 border-l-3 border-primary pl-4 sm:col-span-3 sm:ml-5">
                   {example && <pre className="overflow-x-auto bg-muted p-3 font-mono text-sm">{example}</pre>}
                   {needs.length > 0 && (
                     <p className="text-sm">

@@ -6,10 +6,10 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | Part | What it is | File |
 |---|---|---|
-| Header | Pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), search box (icon linking to `/search` below 1024px), sign-in button | `app/layout.tsx` |
+| Header | Deep green strip (`on-blueprint`): pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), search box (icon linking to `/search` below 1024px), sign-in button | `app/layout.tsx` |
 | Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
 | Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
-| Build band | Blue blueprint strip, "Build circuits", decorative circuit drawing | `app/ui/footer.tsx` (`CircuitDrawing`) |
+| Build band | Deep green blueprint strip, "Build circuits", decorative circuit drawing. On the home page only the random fact is left of it | `app/ui/footer.tsx` (`CircuitDrawing`) |
 | Random fact | "Did you know" line in the build band, one per page load; facts in `lib/facts.ts` | `app/ui/fact.tsx` |
 | Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
 | Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
@@ -21,7 +21,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | URL | Parts | File |
 |---|---|---|
-| `/` | Cover sheet (blueprint hero with corner brackets, "Start learning" button, counts strip, live Bloch sphere "Try it: one qubit" in blueprint colours via `blueprint-widget`), Learning paths, Explore row (playground, articles, glossary, resources) | `app/page.tsx` |
+| `/` | Openings (three that take turns every 30s, with tabs and Pause: "One dot at a time" = live double slit, "Colder than space" = cooling machine drawing, "Until you look" = 0/1 cells to measure), course tiles (looks in `looks`), coral playground band, "Read around it" (lead story + two, `stories`) | `app/page.tsx`, `app/ui/openings.tsx` (dots math in `lib/slits.ts`), drawings in `app/ui/home-art.tsx` |
 | `/courses` | IBM learning-page layout. "Start here": two big featured tiles (courses with a `headline`), left half headline + course name + lesson count + "Start this course", right half category, what it is, "You need", question pixels. "All courses": small tiles (category, name, lesson count, →) plus greyed "Coming later" tiles; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
 | `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (17rem, full-size text, numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
@@ -29,7 +29,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/articles` | Article index ("coming soon" for drafts) | `app/articles/page.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: breadcrumb "Articles / <title>" (`app/ui/article-crumb.tsx`), reading column, "On this page" list (sticky, wide screens only) | `app/articles/(article)/<slug>/page.mdx`, `app/articles/(article)/layout.tsx` |
 | `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
-| `/resources` | Curated links by level, watch/read/do icons in blue squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/resources` | Curated links by level, watch/read/do icons in green squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
 | `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there); a term with an explanation (example, "Builds on" links; intro so far) opens under its row on click or when opened at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
@@ -37,13 +37,13 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | Part | What it is | File |
 |---|---|---|
-| Course tiles | IBM-style tiles with question pixels (one square per question, filled when solved) | `app/ui/section.tsx` (`CourseTiles`, `QuestionPixels`) |
+| Question pixels | One square per question, filled when solved; on the home and courses tiles | `app/ui/section.tsx` (`QuestionPixels`) |
 | Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
 | Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only by default; `phase` = whole 3D sphere, complex amplitudes, S/T | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
-| Button | shadcn button and its variants (`highlight` = yellow call to action) | `components/ui/button.tsx` |
-| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is yellow only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
+| Button | shadcn button and its variants (`cta` = coral call to action) | `components/ui/button.tsx` |
+| MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is mint only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
 
 | Reading column | One width (`max-w-2xl`) for text, code and widgets in lessons and articles | `app/courses/[course]/[page]/page.tsx`, `app/articles/(article)/layout.tsx` |
 | On this page | Article's `##` headings, current one marked | `app/ui/on-this-page.tsx` |
@@ -52,7 +52,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | What | File |
 |---|---|
-| Colours, fonts, `blueprint-grid`, `blueprint-widget` (a widget's tokens swapped for blueprint colours) | `app/globals.css` |
+| Colours (deep green = openings/header/drawings, coral `cta` = the thing to press, mint `highlight` = glossary terms and "you are here"), fonts, `blueprint-grid`, `on-blueprint` / `on-tile` (colour names swapped for parts on deep green / on the flat tiles) | `app/globals.css` |
 | Simulator (`applyGate`, gates) | `lib/sim.ts` |
 | Course list (one folder in `content/` = one course), lesson titles (first `# ` line), `courseName` | `content/courses.ts` |
 | Progress and solved questions | `lib/progress.ts` |

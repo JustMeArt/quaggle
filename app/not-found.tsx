@@ -10,7 +10,7 @@ export default function NotFound() {
       <div className="blueprint-grid px-6 py-14 sm:px-12">
         <span className="font-pixel text-6xl">404</span>
         <p className="mt-4 mb-8 max-w-md text-blueprint-muted">This page doesn&apos;t exist. Maybe it was measured and collapsed.</p>
-        <Link href="/courses" className={buttonVariants({ variant: "highlight", className: "h-12 min-w-52 justify-between px-4" })}>
+        <Link href="/courses" className={buttonVariants({ variant: "cta", className: "h-12 min-w-52 justify-between px-4" })}>
           All courses <span aria-hidden>→</span>
         </Link>
       </div>
