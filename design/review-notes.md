@@ -57,6 +57,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Page is almost empty: courses spaced out, maybe stacked under each other, each with a text box next to it saying what it is
 - Categories for courses (only three now, but add categories and placeholder courses to design with)
 - Update (2026-12-20, PR #35): after trying stacked rows, Lennart missed the IBM-style tiles, so the tiles are back with the description inside. Done 2026-12-20 from `design/references/course_titles_ibm.png`: two big featured tiles (photo half replaced by course info) + small tiles for all courses; whole site widened to `max-w-6xl`
+- Update (2026-12-23): replaced by one long circuit, a band per course and every lesson a gate on the wire ("Wire down" in `design/mockup/courses-page.html`)
 
 ### Footer
 - Remove the "Another fact" button (gimmick; it also wraps oddly). Facts should be funny and light

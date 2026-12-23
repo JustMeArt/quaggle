@@ -1,4 +1,9 @@
-// The drawings on the home page: dark lines on a flat colour, all in currentColor. Decoration, so hidden from screen readers.
+import type { CSSProperties } from "react";
+
+// The drawings on the home and courses pages: dark lines on a flat colour, all in currentColor. Decoration, so hidden from screen readers.
+
+// the part's place in line when a drawing builds itself up (<BuildUp>)
+const nth = (i: number) => ({ "--i": i }) as CSSProperties;
 
 // what the two-slit dots add up to: the chance of each place, as bars
 export function Bars() {
@@ -6,14 +11,14 @@ export function Bars() {
     <div className="flex h-38 items-end gap-1 sm:gap-1.5" aria-hidden>
       {Array.from({ length: 32 }, (_, i) => {
         const x = (i - 15.5) / 4.2;
-        return <i key={i} className="flex-1 bg-current" style={{ height: `${(4 + 96 * ((Math.sin(x) / x) * Math.cos(x * 1.6)) ** 2).toFixed(1)}%` }} />;
+        return <i key={i} className="flex-1 bg-current" style={{ ...nth(i), height: `${(4 + 96 * ((Math.sin(x) / x) * Math.cos(x * 1.6)) ** 2).toFixed(1)}%` }} />;
       })}
     </div>
   );
 }
 
 export function Code() {
-  return <pre className="font-mono text-sm leading-relaxed" aria-hidden>{"qc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()"}</pre>;
+  return <pre className="font-mono text-sm leading-relaxed" aria-hidden>{["qc = QuantumCircuit(2)", "qc.h(0)", "qc.cx(0, 1)", "qc.measure_all()"].map((line, i) => <span key={line} className="block" style={nth(i)}>{line}</span>)}</pre>;
 }
 
 // a gate: [x, wire, name], or a CNOT: [x, control wire, target wire]
@@ -26,15 +31,15 @@ export function CircuitArt({ wires, gates, fill }: { wires: number; gates: Gate[
   return (
     <svg viewBox={`0 0 560 ${wires * 80}`} className="w-full fill-none stroke-current" strokeWidth={2} aria-hidden>
       {Array.from({ length: wires }, (_, w) => <path key={w} d={`M10 ${y(w)}H550`} />)}
-      {gates.map(([x, w, g]) =>
+      {gates.map(([x, w, g], i) =>
         typeof g === "number" ? (
-          <g key={`${x} ${w}`}>
+          <g key={`${x} ${w}`} style={nth(i)}>
             <path d={`M${x} ${y(w)}V${y(g) + 17}M${x - 17} ${y(g)}h34`} />
             <circle cx={x} cy={y(w)} r={7} className="fill-current" />
             <circle cx={x} cy={y(g)} r={17} />
           </g>
         ) : (
-          <g key={`${x} ${w}`}>
+          <g key={`${x} ${w}`} style={nth(i)}>
             <rect x={x - 21} y={y(w) - 21} width={42} height={42} className={fill} />
             <text x={x} y={y(w) + 7} textAnchor="middle" className="fill-current stroke-none font-mono text-xl">{g}</text>
           </g>

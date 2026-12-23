@@ -195,6 +195,17 @@
 @keyframes turn { from { transform: scaleX(0); } }
 @keyframes signal { from { stroke-dashoffset: 134; } to { stroke-dashoffset: 0; } }
 
+/* <BuildUp>: parts of a drawing appear one after another (--i) once it scrolls into view */
+@utility build-up {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([data-wait]) i { transition: transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 22ms); }
+    &:not([data-wait]) :is(g, span) { transition: opacity .15s calc(var(--i) * 320ms + 200ms); }
+    & i { transform-origin: bottom; }
+    &[data-wait] i { transform: scaleY(0); }
+    &[data-wait] :is(g, span) { opacity: 0; }
+  }
+}
+
 /* native parts (scrollbars, form controls) follow light/dark too */
 :root { color-scheme: light dark; }
 

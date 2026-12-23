@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle courses page</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* the courses page as one long circuit: every lesson is a gate on the wire */
+:root{--page:#f8fcfa;--text:#0b2e29;--soft:#46645d;--ink:#0b2e29;--green:#0b3a33;--glow:#b8f2db;--mint:#a3ead0;--coral:#ff8f76;--pale:#dff4ec;--cta:#ff7d61;--pad:96px;--gate:44px}
+[data-mode=dark]{--page:#071c19;--text:#e0f3ec;--soft:#9fbfb5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+#site{background:var(--page);color:var(--text);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}
+h1,h2{font-weight:300;line-height:1.12;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1152px;margin:0 auto;padding-inline:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+
+header{background:var(--green);color:var(--glow);border-bottom:1px solid rgb(184 242 219/.3)}
+header .wrap{display:flex;gap:8px 28px;align-items:center;min-height:56px}
+header nav{display:flex;gap:22px;font-size:14px}
+.logo{font:22px Silkscreen,monospace;margin-right:12px}
+
+.go{display:inline-flex;gap:28px;align-items:center;min-height:52px;padding:12px 20px;background:var(--ink);color:var(--glow);font-weight:600}
+.go:hover{opacity:.87}
+.open .go{background:var(--cta);color:var(--ink)}
+
+/* opening and bands share these columns, so the wire is one straight line down the page */
+.cols{display:grid;grid-template-columns:1fr 1.05fr;gap:72px}
+.open{background:var(--green);color:var(--glow)}
+.open .cols>div:first-child{padding-block:72px 64px}
+.open h1{font-size:clamp(40px,5.4vw,68px)}
+.open p{font-size:18px;margin:20px 0 28px;max-width:42ch}
+.jump{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:32px;font-size:15px}
+.jump a{border-bottom:1px solid rgb(184 242 219/.45)}
+.jump a:hover{border-color:currentColor}
+.zero{position:relative;padding-top:120px;display:flex;flex-direction:column}
+.zero b{font:400 26px/1 "IBM Plex Mono",monospace;width:var(--gate);text-align:center}
+.zero i{flex:1;width:2px;margin:14px 0 0 calc(var(--gate)/2 - 1px);background:currentColor}
+.zero.go-on i{width:8px;margin-left:calc(var(--gate)/2 - 4px)}
+
+.band{color:var(--ink);scroll-margin-top:50px}
+.intro{background:var(--mint)}.qiskit{background:var(--coral)}.quantum-algorithms{background:var(--pale)}
+.info{padding-block:var(--pad);align-self:start;position:sticky;top:0}
+.num{display:flex;gap:16px;align-items:baseline;margin-bottom:20px}
+.num b{font:400 56px/1 Silkscreen,monospace}
+.info h2{font-size:clamp(32px,3.9vw,48px)}
+.info p{margin-top:16px;max-width:46ch}
+.art{margin:36px 0 32px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px}
+.bars i{flex:1;background:var(--ink);transform-origin:bottom}
+.art pre{margin:0;font:15px/1.75 "IBM Plex Mono",monospace}
+.art pre span{display:block}
+.art svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:2}
+.art text{fill:currentColor;stroke:none;font:20px "IBM Plex Mono",monospace;text-anchor:middle}
+
+/* each drawing builds itself up once, when it scrolls in */
+@media(prefers-reduced-motion:no-preference){
+.js .bars i{transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*22ms)}
+.js .in .bars i{transform:none}
+.js .art pre span,.js .art g{opacity:0;transition:opacity .15s calc(var(--i)*320ms + 200ms)}
+.js .in .art pre span,.js .in .art g{opacity:1}
+}
+
+.wire{position:relative;padding-block:var(--pad)}
+.wire::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gate)/2 - 1px);width:2px;background:currentColor}
+.wire li{position:relative}
+.wire li+li{margin-top:16px}
+.wire li.done::before{content:"";position:absolute;left:calc(var(--gate)/2 - 4px);width:8px;top:0;height:calc(100% + 16px);background:currentColor}
+.wire li.done:first-child::before{top:calc(-1*var(--pad));height:calc(100% + var(--pad) + 16px)}
+.wire.all::before{width:8px;left:calc(var(--gate)/2 - 4px)}
+.wire a{position:relative;display:grid;grid-template-columns:var(--gate) 1fr auto;gap:20px;align-items:center;min-height:var(--gate);font-size:18px;line-height:1.35}
+.gate{display:grid;place-items:center;width:var(--gate);height:var(--gate);border:2px solid var(--ink);background:var(--bg);font:400 17px "IBM Plex Mono",monospace;transition:background .15s,color .15s}
+.intro{--bg:var(--mint)}.qiskit{--bg:var(--coral)}.quantum-algorithms{--bg:var(--pale)}
+.done .gate,.wire a:hover .gate{background:var(--ink);color:var(--glow)}
+.now .gate{background:#fff;outline:4px solid var(--ink)}
+.now .t{font-weight:600}
+.now small{display:block;font-size:14px;font-weight:400}
+.wire a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.px{display:flex;gap:3px}.px i{width:9px;height:9px;border:1px solid var(--ink)}
+.done .px i{background:var(--ink)}
+
+.later .info{position:static}
+.later .info p{color:var(--soft)}
+.later .wire::before{background:none;border-left:2px dashed var(--soft);width:0;bottom:auto;height:calc(var(--pad) + 60px)}
+.later .end{position:absolute;top:calc(var(--pad) + 60px);left:0;display:grid;place-items:center;width:var(--gate);height:var(--gate);border:2px dashed var(--soft);color:var(--soft);font:17px "IBM Plex Mono",monospace}
+
+/* second layout: the wire runs left to right, five lessons to a row */
+@media(min-width:900px){
+[data-lay=across] .band:not(.later) .cols{display:block}
+[data-lay=across] .info{position:static;padding-bottom:0}
+[data-lay=across] .band:not(.later) .info{display:grid;grid-template-columns:1fr 1.05fr;gap:0 72px;align-items:end}
+[data-lay=across] .band:not(.later) .art{grid-column:2;grid-row:1/4;margin:0;align-self:center}
+[data-lay=across] .info .go{justify-self:start;margin-top:28px}
+[data-lay=across] .zero,[data-lay=across] .later .wire{visibility:hidden}
+[data-lay=across] ol.wire{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:48px 0;padding-top:64px}
+[data-lay=across] ol.wire::before{display:none}
+[data-lay=across] .wire li{margin:0}
+[data-lay=across] .wire li::before{content:"";position:absolute;top:calc(var(--gate)/2 - 1px);left:0;right:0;width:auto;height:2px;background:currentColor}
+[data-lay=across] .wire li.done::before{top:calc(var(--gate)/2 - 4px);height:8px}
+[data-lay=across] .wire a{display:block;padding-right:20px;font-size:17px}
+[data-lay=across] .gate{margin-bottom:16px}
+[data-lay=across] .px{margin-top:12px}
+}
+@media(max-width:899px){
+:root{--pad:56px}
+header nav{display:none}
+.cols{grid-template-columns:1fr;gap:0}
+.zero{display:none}
+.info{position:static;padding-bottom:0}
+.open .cols>div:first-child{padding-block:48px}
+.wire{padding-top:40px}
+.wire::before{top:40px}
+.wire li.done:first-child::before{top:0;height:calc(100% + 16px)}
+.wire a{gap:16px;font-size:17px}
+.later .wire{padding-bottom:120px}.later .wire::before{height:60px}.later .end{top:100px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="site">
+<header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+<main id="main"></main>
+</div>
+<script>
+const T={"intro": [["Bits: what a normal computer stores", 2], ["The only maths you need: probability and squares", 2], ["What is a qubit?", 2], ["Superposition", 2], ["Measurement", 2], ["Gates: changing a qubit", 2], ["Interference: why superposition isn't a hidden coin", 2], ["Two qubits", 2], ["The CNOT gate: one qubit controls another", 2], ["Entanglement", 2]], "qiskit": [["From paper to code", 2], ["Installing Python and Qiskit", 2], ["Building the Bell state", 2], ["Measuring and counting", 2], ["Predict, then run", 3]], "quantum-algorithms": [["Reading quantum notation", 3], ["Phase: the part you can't measure directly", 2], ["Phase kickback: when the target changes the control", 2], ["Oracles: a function in a closed box", 3], ["Deutsch–Jozsa: one query instead of many", 3], ["Bernstein–Vazirani: reading a hidden string", 4], ["Both algorithms in Qiskit", 4]]};
+const C=[
+ {id:"intro",name:"Intro",cat:"Foundations",h:"Start from nothing",about:"What a qubit is, from nothing: bits, probability, amplitudes, measurement, gates, interference and entanglement.",needs:"Nothing but everyday maths."},
+ {id:"qiskit",name:"Qiskit",cat:"Programming",h:"Write your first quantum program",about:"From paper to code: install Python and Qiskit, build the Bell state, run it and read the counts.",needs:"The intro course."},
+ {id:"quantum-algorithms",name:"Quantum algorithms",cat:"Algorithms",h:"Ask once, know the answer",about:"Dirac notation, phase and phase kickback, oracles, then your first two quantum algorithms, run in Qiskit.",needs:"The intro and Qiskit courses."}];
+const arr=' <span aria-hidden="true">→</span>';
+const art={
+ intro:'<div class="bars">'+Array.from({length:32},(_,i)=>{const x=(i-15.5)/4.2;return `<i style="--i:${i};height:${4+96*((Math.sin(x)/x)*Math.cos(x*1.6))**2}%"></i>`}).join("")+'</div>',
+ qiskit:'<pre>'+["qc = QuantumCircuit(2)","qc.h(0)","qc.cx(0, 1)","qc.measure_all()"].map((l,i)=>`<span style="--i:${i}">${l}</span>`).join("")+'</pre>',
+ "quantum-algorithms":(()=>{const g=(x,y,t,i)=>`<g style="--i:${i}"><rect x="${x-21}" y="${y-21}" width="42" height="42" fill="var(--pale)"/><text x="${x}" y="${y+7}">${t}</text></g>`;
+  return `<svg viewBox="0 0 560 160"><path d="M10 40H550M10 120H550"/>${g(80,40,"H",0)}${g(80,120,"H",0)}<g style="--i:1"><path d="M270 40V137M253 120h34"/><circle cx="270" cy="40" r="7" fill="currentColor"/><circle cx="270" cy="120" r="17"/></g>${g(400,40,"H",2)}${g(490,40,"M",3)}</svg>`})()};
+const S={who:"0",lay:"down",mode:"light"};
+const q=new URLSearchParams(location.search);for(const k in S)if(q.has(k))S[k]=q.get(k);
+const all=C.flatMap(c=>T[c.id].map((l,i)=>({c,i,title:l[0]})));
+let seen;
+function draw(){
+ const n=+S.who,next=all[n];let k=0;
+ const [p,b]=n===0?["3 courses, 22 lessons. Each one builds on the one before.","Start with Intro"]
+  :next?[`${n} of 22 lessons done. Pick up where you stopped.`,`Continue: ${next.title}`]
+  :["All 22 lessons done. Now build something of your own.","Open the playground"];
+ main.innerHTML=`<section class="open"><div class="wrap cols"><div><h1>From a coin flip to a quantum algorithm.</h1><p>${p}</p><a class="go" href="#">${b}${arr}</a>
+ <nav class="jump" aria-label="Jump to a course">${C.map(c=>`<a href="#${c.id}">${c.name}</a>`).join("")}</nav></div>
+ <div class="zero ${n?"go-on":""}" aria-hidden="true"><b>|0⟩</b><i></i></div></div></section>`
+ +C.map((c,ci)=>{const L=T[c.id],from=k;k+=L.length;const done=n>=k,here=n>from&&n<k;
+  return `<section class="band ${c.id}" id="${c.id}"><div class="wrap cols"><div class="info"><div><div class="num"><b>0${ci+1}</b><span>${c.name}, ${L.length} lessons</span></div><h2>${c.h}</h2><p>${c.about}</p><p><strong>You need:</strong> ${c.needs}</p></div>
+  <div class="art" aria-hidden="true">${art[c.id]}</div><a class="go" href="#">${done?"See your certificate":here?"Continue "+c.name:"Start "+c.name}${arr}</a></div>
+  <ol class="wire ${done?"all":""}" style="--n:${L.length===7?4:5}">${L.map(([t,q],i)=>{const d=from+i<n,now=from+i===n&&n>0;
+   return `<li class="${d?"done":now?"now":""}"><a href="#"><span class="gate">${i+1}</span><span class="t">${t}${now?"<small>You are here</small>":""}${d?'<span class="sr"> done</span>':""}</span><span class="px"><span class="sr">${q} questions</span>${"<i></i>".repeat(q)}</span></a></li>`}).join("")}</ol></div></section>`}).join("")
+ +`<section class="band later" style="color:var(--text)"><div class="wrap cols"><div class="info"><div class="num"><b>04</b><span>Coming later</span></div><h2>Noise and error correction</h2><p>Why real qubits make mistakes, and how many noisy qubits make one reliable logical qubit.</p></div><div class="wire" aria-hidden="true"><span class="end">?</span></div></div></section>`;
+ seen?.disconnect();seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.parentElement.classList.add("in");seen.unobserve(e.target)}}),{threshold:.35});
+ document.querySelectorAll(".art").forEach(a=>seen.observe(a));
+}
+const main=document.getElementById("main"),site=document.getElementById("site"),bar=document.getElementById("bar");
+document.documentElement.classList.add("js");
+site.addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+for(const [key,label,opts] of [["lay","Layout",{down:"Wire down",across:"Wire across"}],["who","Visitor",{0:"New",3:"3 lessons in",12:"12 lessons in",22:"All done"}],["mode","Mode",{light:"Light",dark:"Dark"}]]){
+ const d=document.createElement("div");d.innerHTML=`<b>${label}</b>`;
+ for(const v in opts){const b=document.createElement("button");b.textContent=opts[v];b.onclick=()=>{S[key]=v;apply(d,b)};if(v===S[key])b.setAttribute("aria-pressed",true);d.append(b)}
+ bar.append(d)}
+function apply(d,b){d?.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));site.dataset.lay=S.lay;site.dataset.mode=S.mode;draw()}
+apply();
+</script>
+</body>
+</html>
