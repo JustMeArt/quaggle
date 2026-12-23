@@ -14,7 +14,6 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
 | Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
 | Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |
-| Section label | Pixel number + uppercase mono label ("01 LEARNING PATHS"); numbered sections inside a page only, never a page header. Header jobs: big thin title = top-level pages, mono breadcrumb = pages inside another (lessons, articles) | `app/ui/section.tsx` (`SectionLabel`) |
 | 404 page | | `app/not-found.tsx` |
 
 ## Pages
@@ -29,7 +28,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/articles` | Big title, area buttons (All, Basics, Hardware, Research), the first article as one big story with moving waves (`BigStory`), the rest three in a row (`Story`) | `app/articles/page.tsx`, `app/ui/article-list.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: band in the area's colour (breadcrumb "Articles / Hardware", title, about, picture), reading column, "On this page" list (sticky, wide screens only), "Keep reading" (the next two). Drafts show a "still being written" note instead of text | `app/ui/article-frame.tsx`, text only in `app/articles/(article)/<slug>/page.mdx` |
 | `/playground` | Circuit workbench on deep green (gates, ready-made circuits, live Qiskit code, result columns, "Measure 200 times"), then the whole Bloch sphere on mint | `app/playground/page.tsx`, `app/ui/workbench.tsx`, `app/ui/bloch-sphere.tsx` |
-| `/resources` | Curated links by level, watch/read/do icons in green squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
+| `/resources` | Deep green opening with three big buttons (Watch, Read, Do) that show one kind only, second click = all; then a wall of tiles per level, colour = kind (watch mint, read pale, do coral), pixel number and one line on who it's for (`when`) | `app/resources/page.tsx`, `app/ui/resource-wall.tsx`, data and icons in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
 | `/glossary` | Deep green opening with the big search field; sticky row to jump (letters or courses) and to sort (A to Z, course order); pixel letters beside the terms. A click opens a tile under the term, a second one closes it: example, "Builds on", "And before that", "Leads to", link to the spot in its lesson (`#term-<key>`). Opens by itself at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 

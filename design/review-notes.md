@@ -53,6 +53,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 
 ### Resources
 - Bug: "Caltech Ph219" label but the link goes to ph229
+- **Done 2026-12-23** (`design/mockup/resources.html`, wall of tiles): colour = watch, read or do, big buttons to filter, one line per level
 - Use the footer's watch/read/do icons on the resources page too (Lennart likes the icons more than the text labels)
 - Footer repeating the top 3 on /resources is fine; maybe change which resources the footer shows
 

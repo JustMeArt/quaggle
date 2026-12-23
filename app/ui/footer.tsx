@@ -1,10 +1,7 @@
-import { Code, FileText, Play } from "lucide-react";
-import { levels } from "@/lib/resources";
+import { icons, levels } from "@/lib/resources";
 import { FooterLink } from "@/app/ui/footer-link";
 import { Fact } from "@/app/ui/fact";
 
-// watch / read / do, also used on /resources
-export const icons = { watch: Play, read: FileText, do: Code };
 const featured = levels.flatMap((l) => l.links).filter((l) => l.featured);
 
 const columns = [

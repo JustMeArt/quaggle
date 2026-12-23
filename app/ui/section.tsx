@@ -1,16 +1,6 @@
 import { lessonAnswers, mySolved } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
-// "01  LEARNING PATHS": pixel number + mono label
-export function SectionLabel({ n, children }: { n: number; children: React.ReactNode }) {
-  return (
-    <div className="mb-5 flex items-baseline gap-3">
-      <span className="font-pixel text-xl">{String(n).padStart(2, "0")}</span>
-      <span className="font-mono text-xs font-semibold tracking-widest uppercase">{children}</span>
-    </div>
-  );
-}
-
 // one pixel per question, filled when solved
 export async function QuestionPixels({ course }: { course: string }) {
   const ids = Object.values(await lessonAnswers(course)).flatMap(Object.keys);
