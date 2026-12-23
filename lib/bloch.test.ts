@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { amplitudes, fromReal, gates, type Vec } from "./bloch";
+import { amplitudes, fromReal, type GateName, gates, turn, type Vec } from "./bloch";
 
 const { X, H, Z, S, T } = gates;
 const near = (got: Vec, want: Vec) => got.forEach((c, i) => expect(c).toBeCloseTo(want[i]));
@@ -28,4 +28,18 @@ test("amplitudes of known points", () => {
   const lesson3 = amplitudes(fromReal(0.6, 0.8));
   expect(lesson3.a).toBeCloseTo(0.6);
   expect(lesson3.b.re).toBeCloseTo(0.8);
+});
+
+test("turn: a whole turn is the gate, half of S is T, nothing at 0", () => {
+  const v: Vec = [0.6, 0.48, 0.64];
+  for (const g of Object.keys(gates) as GateName[]) {
+    near(turn(v, g, 1), gates[g](v));
+    near(turn(v, g, 0), v);
+  }
+  near(turn(v, "S", 0.5), T(v));
+});
+
+test("phase doesn't jump from rounding: 0 at the poles, 180° at |−⟩", () => {
+  expect(amplitudes([-1e-17, 1e-17, 1]).phi).toBe(0);
+  expect(amplitudes([-1, -1e-16, 0]).phi).toBe(Math.PI);
 });

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle playground</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* the playground as a workbench: the circuit on deep green, the sphere on a flat colour. Same in light and dark mode */
+#site{--ink:#0b2e29;--green:#0b3a33;--glow:#b8f2db;--dim:#9ccfbd;--hair:rgb(184 242 219/.3);--mint:#a3ead0;--coral:#ff8f76;--cta:#ff7d61;--pale:#dff4ec;
+ background:var(--green);color:var(--glow);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,p,pre{margin:0}
+h1,h2{font-weight:300;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1152px;margin:0 auto;padding-inline:16px}
+#bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+header{border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;gap:28px;align-items:center;min-height:56px}
+header nav{display:flex;gap:22px;font-size:14px}
+header a{text-decoration:none}
+.logo{font:22px Silkscreen,monospace;margin-right:12px}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;padding-block:44px 28px}
+.top h1{font-size:clamp(40px,5.4vw,68px)}
+.top p{max-width:44ch;color:var(--dim)}
+.tabs{display:none;gap:0;border-bottom:1px solid var(--hair)}
+[data-lay=tabs] .tabs{display:flex}
+.tabs button{padding:14px 24px 14px 0;margin-right:16px;font-size:18px;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--glow);border-color:var(--cta);font-weight:600}
+
+/* circuit */
+.bench{padding-block:28px 88px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gate{min-width:52px;height:52px;padding-inline:14px;border:1px solid var(--dim);font:600 18px "IBM Plex Mono",monospace}
+.gate:hover{border-color:var(--glow);background:rgb(184 242 219/.12)}
+.gate[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.small{min-height:44px;padding-inline:14px}
+.small:not(:disabled):hover{text-decoration:underline;text-underline-offset:5px}
+.push{margin-left:auto}
+.try{margin-top:20px;font-size:15px;gap:6px 20px}
+.try button{padding:6px 0;border-bottom:1px solid var(--dim)}
+.try button:hover,.try button[aria-pressed=true]{border-color:var(--cta)}
+.try button[aria-pressed=true]{font-weight:600}
+.try span{color:var(--dim)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;margin-top:20px;align-items:start}
+.wires{overflow-x:auto;background-color:#0b3a33;background-image:linear-gradient(rgb(184 242 219/.08) 1px,transparent 1px),linear-gradient(90deg,rgb(184 242 219/.08) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--hair)}
+.wires svg{display:block;stroke:var(--glow);fill:none;stroke-width:2;user-select:none}
+.wires text{fill:var(--glow);stroke:none;font:18px "IBM Plex Mono",monospace;text-anchor:middle}
+.wires .hit{fill:transparent;stroke:none}
+.wires .line{cursor:pointer;outline:none}
+.wires .ghost{opacity:0;stroke-dasharray:4 4}
+.wires .line:hover .hit,.wires .line:focus-visible .hit{fill:rgb(184 242 219/.09)}
+.wires .line:hover .ghost,.wires .line:focus-visible .ghost{opacity:.8}
+.wires .put{cursor:pointer;outline:none}
+.wires .put rect{fill:var(--mint);stroke:none}.wires .put text{fill:var(--ink);font-weight:600}
+.wires .put .t{fill:#0b3a33}.wires .put .c{fill:var(--glow)}
+.wires .put:hover rect,.wires .put:focus-visible rect{fill:var(--cta)}
+.wires .put:hover :is(line,circle,path),.wires .put:focus-visible :is(line,circle,path){stroke:var(--cta)}
+.wires .pulse{stroke:var(--cta);stroke-width:5;stroke-dasharray:18 400;display:none}
+.run .pulse{display:block;animation:go .9s linear infinite}
+@keyframes go{from{stroke-dashoffset:18}to{stroke-dashoffset:-400}}
+.hint{margin-top:12px;color:var(--dim);font-size:15px;min-height:24px}
+.code{font-size:14px}
+.code div{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.code pre{font:13px/1.7 "IBM Plex Mono",monospace;border-left:3px solid var(--hair);padding:4px 0 4px 16px;overflow-x:auto}
+
+.out{margin-top:36px;border-top:1px solid var(--hair);padding-top:28px}
+.out .head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.out h2{font-size:clamp(26px,3vw,36px)}
+.key{display:flex;gap:20px;font-size:14px;color:var(--dim);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;background:var(--mint);margin-right:8px}.key i.neg{background:var(--coral)}
+.go{display:inline-flex;gap:24px;align-items:center;min-height:52px;padding:12px 20px;background:var(--cta);color:var(--ink);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(var(--w),1fr));gap:clamp(6px,1.2vw,20px);margin-top:28px;overflow-x:auto;padding-bottom:6px}
+.tube{height:240px;position:relative;border-bottom:2px solid var(--glow);background:rgb(184 242 219/.05)}
+.fill{position:absolute;inset:auto 0 0;background:var(--mint);border:2px solid var(--mint);height:0;transition:height .45s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.neg .fill{background:var(--coral);border-color:var(--coral)}
+.zero .fill{border-width:0}
+.shots .fill{background:transparent!important;border-style:dashed}
+.tube s{position:absolute;background:var(--mint)}
+.neg .tube s{background:var(--coral)}
+@media(prefers-reduced-motion:no-preference){.tube s{animation:land .35s}}
+@keyframes land{from{background:#fff;transform:translateY(-26px) scale(1.7)}}
+.num{font:14px/1.6 "IBM Plex Mono",monospace;margin-top:10px;white-space:nowrap}
+.num b{display:block;font-size:17px}.num span{display:block}.num .p{color:var(--dim)}
+.zero .num{color:var(--dim)}.zero .num b{font-weight:400}
+.dense .num{font-size:12px}.dense .num b{font-size:13px}
+
+/* one qubit */
+.one{background:var(--tile,var(--mint));color:var(--ink)}
+.one .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 64px;align-items:center;padding-block:72px}
+.one svg{display:block;width:100%;max-height:600px;touch-action:none;cursor:grab;user-select:none;fill:none;stroke:var(--ink);stroke-width:1.2}
+.one svg:active{cursor:grabbing}
+.one text{fill:var(--ink);stroke:none;font:15px "IBM Plex Mono",monospace;text-anchor:middle;dominant-baseline:middle}
+.one .back{opacity:.35;stroke-dasharray:3 4}
+.one #trail{stroke-width:3;opacity:.45}
+.one h2{font-size:clamp(32px,4.2vw,52px)}
+.one .say{margin-top:14px;max-width:42ch}
+.ket{font:20px "IBM Plex Mono",monospace;margin:28px 0 18px;white-space:pre}
+.read{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;font:15px "IBM Plex Mono",monospace}
+.read i{display:block;height:20px;border:1.5px solid var(--ink)}
+.read i u{display:block;height:100%;background:var(--ink)}
+.one .row{margin-top:28px}
+.one .gate{border-color:var(--ink)}
+.one .gate:hover{background:var(--ink);color:var(--mint)}
+[data-lay=tabs][data-tab=circuit] .one,[data-lay=tabs][data-tab=one] .bench{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){header nav{display:none}.stage,.one .wrap{grid-template-columns:minmax(0,1fr)}.one .wrap{padding-block:48px}.push{margin-left:0}.ket{font-size:15px}.tube{height:190px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}.run .pulse{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="site" data-lay="both" data-tab="circuit">
+<header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+<main>
+<div class="wrap"><div class="top"><h1>Playground</h1><p>Nothing here is saved and nothing can break. New to this? <a href="#">The intro course</a> explains it all.</p></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="circuit">Circuit</button><button role="tab" data-tab="one">One qubit</button></div></div>
+
+<section class="bench" aria-label="Circuit"><div class="wrap">
+ <div class="row" role="group" aria-label="Gate to place"><span id="gates" class="row"></span><span class="row push"><button class="small" id="less">− qubit</button><button class="small" id="more">+ qubit</button><button class="small" id="undo">Undo</button><button class="small" id="clear">Clear</button></span></div>
+ <div class="row try" id="try"><span>Or start from:</span></div>
+ <div class="stage"><div><div class="wires" id="wires"></div><p class="hint" id="hint" aria-live="polite"></p></div>
+ <div class="code"><div><span>The same in Qiskit</span><button class="small" id="copy">Copy</button></div><pre id="code"></pre></div></div>
+ <div class="out"><div class="head"><div><h2>What you'd read at the end</h2><div class="key"><span><i></i>amplitude above 0</span><span><i class="neg"></i>below 0</span></div></div><button class="go" id="shoot">Measure 200 times <span aria-hidden="true">→</span></button></div>
+ <div class="cols" id="cols"></div><p class="sr" id="said" aria-live="polite"></p></div>
+</div></section>
+
+<section class="one" aria-label="One qubit"><div class="wrap">
+ <svg id="ball" viewBox="-150 -142 300 284"></svg>
+ <div><h2>One qubit, all the way round.</h2><p class="say">Drag the point, or press a gate and watch it turn. Up is 0, down is 1, and going around changes the phase.</p>
+ <p class="ket" id="ket"></p><div class="read" id="read"></div>
+ <div class="row" id="turns"></div></div>
+</div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id),site=$("site"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const fmt=x=>(Math.abs(x)<.0005?0:x).toFixed(3).replace("-","−");
+/* ---------- circuit ---------- */
+const r2=Math.SQRT1_2,M={H:[[r2,r2],[r2,-r2]],X:[[0,1],[1,0]],Z:[[1,0],[0,-1]]};
+const starts={"Coin flip":[1,[["H",0]]],"Bell pair":[2,[["H",0],["CNOT",0,1]]],"Three in step":[3,[["H",0],["CNOT",0,1],["CNOT",1,2]]],"Cancel out":[1,[["H",0],["H",0]]],"Hidden minus":[2,[["H",0],["H",1],["Z",0]]]};
+let n=2,gates=starts["Bell pair"][1],tool="H",ctrl=null,timer;
+function sim(){let s=Array.from({length:2**n},(_,i)=>i?0:1);
+ for(const [g,a,b] of gates){const o=[...s];
+  for(let i=0;i<s.length;i++){if(g==="CNOT"){if(i>>a&1)o[i]=s[i^(1<<b)]}
+   else if(!(i>>a&1)){const j=i|1<<a,m=M[g];o[i]=m[0][0]*s[i]+m[0][1]*s[j];o[j]=m[1][0]*s[i]+m[1][1]*s[j]}}
+  s=o}return s}
+const COL=64,ROW=76,L=58,y=q=>ROW/2+8+q*ROW,cx=i=>L+20+i*COL+COL/2;
+function wires(){
+ const w=Math.max($("wires").clientWidth-2,cx(gates.length+1)+40),h=n*ROW+16,k=gates.length,g=cx(k);
+ const box=(x,q,t,c="")=>`<rect ${c} x="${x-22}" y="${y(q)-22}" width="44" height="44"/><text x="${x}" y="${y(q)+6}">${t}</text>`;
+ $("wires").innerHTML=`<svg width="${w}" height="${h}">`+Array.from({length:n},(_,q)=>`<g class="line" role="button" tabindex="0" data-q="${q}" aria-label="Add ${tool} on qubit ${q}"><rect class="hit" x="0" y="${8+q*ROW}" width="${w}" height="${ROW}"/><text x="28" y="${y(q)+6}">q${q}</text><path d="M${L-8} ${y(q)}H${w}"/><path class="pulse" d="M${L-8} ${y(q)}H${w}"/>`
+  +`<g class="ghost">${tool!=="CNOT"?box(g,q,tool,'fill="#0b3a33"'):ctrl===null?`<circle cx="${g}" cy="${y(q)}" r="8"/>`:ctrl!==q?`<path d="M${g} ${y(ctrl)}V${y(q)}"/><circle cx="${g}" cy="${y(q)}" r="17"/>`:""}</g></g>`).join("")
+  +(ctrl!==null?`<circle cx="${g}" cy="${y(ctrl)}" r="8" fill="#ff7d61" style="stroke:#ff7d61"/>`:"")
+  +gates.map(([t,a,b],i)=>`<g class="put" role="button" tabindex="0" data-i="${i}" aria-label="Remove ${t}">`+(t==="CNOT"?`<path d="M${cx(i)} ${y(a)}V${y(b)}"/><circle class="c" cx="${cx(i)}" cy="${y(a)}" r="7"/><circle class="t" cx="${cx(i)}" cy="${y(b)}" r="17"/><path d="M${cx(i)-17} ${y(b)}h34M${cx(i)} ${y(b)-17}v34"/>`:box(cx(i),a,t))+"</g>").join("")+"</svg>"}
+function cols(){const N=2**n;$("cols").style.cssText=`--n:${N};--w:${N>8?"54px":"64px"}`;$("cols").classList.toggle("dense",N>8);
+ $("cols").innerHTML=Array.from({length:N},(_,i)=>`<div class="col"><div class="tube"><div class="fill"></div></div><div class="num"><b>|${i.toString(2).padStart(n,"0")}⟩</b><span class="a"></span><span class="p"></span></div></div>`).join("")}
+const code=()=>["from qiskit import QuantumCircuit","from qiskit.quantum_info import Statevector","",`qc = QuantumCircuit(${n})`,...gates.map(([t,a,b])=>t==="CNOT"?`qc.cx(${a}, ${b})`:`qc.${t.toLowerCase()}(${a})`),"","print(qc)","print(Statevector(qc))"].join("\n");
+function stop(){clearInterval(timer);timer=0;site.classList.remove("run");$("cols").classList.remove("shots");document.querySelectorAll(".tube s").forEach(e=>e.remove());$("said").textContent=""}
+function draw(){stop();
+ if($("cols").children.length!==2**n)cols();
+ wires();
+ // next frame, so new columns grow from 0
+ requestAnimationFrame(()=>{const s=sim();[...$("cols").children].forEach((c,i)=>{const a=s[i],p=a*a;c.className="col "+(p<1e-6?"zero":a<0?"neg":"");c.querySelector(".fill").style.height=p*100+"%";c.querySelector(".a").textContent=fmt(a);c.querySelector(".p").textContent=Math.round(p*1000)/10+"%"})});
+ $("code").textContent=code();
+ $("hint").textContent=tool!=="CNOT"?`Click a wire to add ${tool}. Click a gate to remove it.`:ctrl===null?"Click the wire of the qubit that decides (the control).":`q${ctrl} decides. Now click the wire it should flip.`;
+ $("gates").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===tool));
+ $("try").querySelectorAll("button").forEach(b=>{const [m,g]=starts[b.textContent];b.setAttribute("aria-pressed",m===n&&JSON.stringify(g)===JSON.stringify(gates))});
+ $("undo").disabled=$("clear").disabled=!gates.length;$("more").disabled=n>=4;$("less").disabled=n<=1}
+for(const t of ["H","X","Z","CNOT"]){const b=document.createElement("button");b.className="gate";b.textContent=t;b.onclick=()=>{tool=t;ctrl=null;draw()};$("gates").append(b)}
+for(const t in starts){const b=document.createElement("button");b.textContent=t;b.onclick=()=>{[n,gates]=starts[t];ctrl=null;draw()};$("try").append(b)}
+$("undo").onclick=()=>{gates=gates.slice(0,-1);ctrl=null;draw()};$("clear").onclick=()=>{gates=[];ctrl=null;draw()};
+$("more").onclick=()=>{n++;draw()};$("less").onclick=()=>{n--;ctrl=null;gates=gates.filter(([,a,b=0])=>a<n&&b<n);draw()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(code());$("copy").textContent="Copied ✓"}catch{$("copy").textContent="Can't copy here"}setTimeout(()=>$("copy").textContent="Copy",1500)};
+function click(e){const p=e.target.closest(".put"),l=e.target.closest(".line");
+ if(p){gates=gates.filter((_,i)=>i!==+p.dataset.i);ctrl=null}
+ else if(l){const q=+l.dataset.q;if(tool!=="CNOT")gates=[...gates,[tool,q]];else if(ctrl===null)ctrl=q;else{if(ctrl!==q)gates=[...gates,["CNOT",ctrl,q]];ctrl=null}}
+ else return;
+ draw();if(l)$("wires").querySelector(`.line[data-q="${l.dataset.q}"]`).focus({preventScroll:true});$("wires").scrollLeft=1e5}
+$("wires").onclick=click;$("wires").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();click(e)}};
+// 200 runs: each one lands as a square in its column; the dashed outline is what the numbers predict
+$("shoot").onclick=()=>{stop();const s=sim(),c=[...$("cols").children],count=c.map(()=>0),T=200;$("cols").classList.add("shots");site.classList.add("run");
+ const tube=c[0].firstChild,W=tube.clientWidth,H=tube.clientHeight,per=Math.max(3,Math.round(W/Math.sqrt(W*H/T))),sw=W/per,sh=H/(T/per);let k=0;
+ const one=()=>{let r=Math.random(),i=0;while(i<s.length-1&&(r-=s[i]**2)>0)i++;while(s[i]**2<1e-9)i--;const m=count[i]++,d=document.createElement("s");d.style.cssText=`width:${sw-1.5}px;height:${sh-1.5}px;left:${m%per*sw}px;bottom:${Math.floor(m/per)*sh}px`;c[i].firstChild.append(d);c[i].querySelector(".p").textContent=count[i]+" ×";k++};
+ const end=()=>{clearInterval(timer);site.classList.remove("run");$("said").textContent="200 measurements: "+count.map((m,i)=>m?`${i.toString(2).padStart(n,"0")} ${m} times`:"").filter(Boolean).join(", ")};
+ if(still){while(k<T)one();end()}else timer=setInterval(()=>{for(let j=0;j<(k<12?1:3)&&k<T;j++)one();if(k>=T)end()},k<12?45:30)};
+
+/* ---------- one qubit ---------- */
+const D=Math.PI/180,A=-25*D,E=20*D,R=112;
+let v=[0,0,1],trail=[],anim;
+const pr=([x,yy,z])=>{const a=x*Math.cos(A)-yy*Math.sin(A),b=x*Math.sin(A)+yy*Math.cos(A);return [R*a,-R*(z*Math.cos(E)+b*Math.sin(E)),z*Math.sin(E)-b*Math.cos(E)]};
+const un=(u,w)=>{const l=Math.hypot(u,w);if(l>1){u/=l;w/=l}const t=Math.sqrt(Math.max(0,1-u*u-w*w)),z=w*Math.cos(E)+t*Math.sin(E),b=w*Math.sin(E)-t*Math.cos(E);return [u*Math.cos(A)+b*Math.sin(A),-u*Math.sin(A)+b*Math.cos(A),z]};
+// turn point p around axis k by angle t
+const rot=(p,k,t)=>{const c=Math.cos(t),s=Math.sin(t),d=p[0]*k[0]+p[1]*k[1]+p[2]*k[2],x=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];return p.map((q,i)=>q*c+x[i]*s+k[i]*d*(1-c))};
+const turns={X:[[1,0,0],180],H:[[r2,0,r2],180],Z:[[0,0,1],180],S:[[0,0,1],90],T:[[0,0,1],45]};
+// a circle on the sphere as two paths: the near half and the far half
+const ring=f=>{let near="",far="",was=null;for(let i=0;i<=96;i++){const [x,yy,d]=pr(f(i/96*2*Math.PI)),on=d>=0,pt=`${x.toFixed(1)} ${yy.toFixed(1)}`;if(was!==null){const seg=`M${was}L${pt}`;on?near+=seg:far+=seg}was=pt}return `<path class="back" d="${far}"/><path d="${near}"/>`};
+const grid=ring(s=>[Math.cos(s),Math.sin(s),0])+[0,60,120].map(m=>`<g opacity="${m?".45":"1"}">${ring(s=>[Math.sin(s)*Math.cos(m*D),Math.sin(s)*Math.sin(m*D),Math.cos(s)])}</g>`).join("")+[-45,45].map(l=>`<g opacity=".45">${ring(s=>[Math.cos(l*D)*Math.cos(s),Math.cos(l*D)*Math.sin(s),Math.sin(l*D)])}</g>`).join("");
+const names=[[[0,0,1],"|0⟩"],[[0,0,-1],"|1⟩"],[[1,0,0],"|+⟩"],[[-1,0,0],"|−⟩"],[[0,1,0],"|+i⟩"],[[0,-1,0],"|−i⟩"]].map(([p,t])=>{const [x,yy]=pr(p),l=Math.hypot(x,yy),far=l>90?(p[2]?R+16:R+26)/l:1.3;return `<text x="${x*far}" y="${yy*far}">${t}</text>`}).join("");
+$("ball").innerHTML=`<circle r="${R}" fill="rgb(255 255 255/.28)" stroke-width="2"/>${grid}${names}<path id="trail"/><line id="arm" stroke-width="4"/><circle id="dot" r="12" tabindex="0" role="slider" aria-label="Qubit state: up and down tilt, left and right turn the phase" aria-valuemin="0" aria-valuemax="180" style="fill:#ff7d61;stroke:#0b2e29;stroke-width:2.5"/>`;
+function ball(){const [x,yy,d]=pr(v),th=Math.acos(Math.max(-1,Math.min(1,v[2]))),ph=Math.hypot(v[0],v[1])<1e-6?0:Math.atan2(v[1],v[0]),a=Math.cos(th/2),s=Math.sin(th/2),re=s*Math.cos(ph),im=s*Math.sin(ph);
+ $("arm").setAttribute("x2",x);$("arm").setAttribute("y2",yy);$("dot").setAttribute("cx",x);$("dot").setAttribute("cy",yy);$("dot").style.fillOpacity=d>=-.01?1:.45;
+ $("trail").setAttribute("d",trail.map((p,i)=>(i?"L":"M")+pr(p).slice(0,2).map(c=>c.toFixed(1)).join(" ")).join(""));
+ const slot=fmt(re)[0]==="−"?"":" ",ket=`${fmt(a)}|0⟩ + (${fmt(re)} ${im<-.0005?"−":"+"} ${fmt(Math.abs(im))}i)|1⟩${slot}`;$("ket").textContent=ket;$("dot").setAttribute("aria-valuenow",Math.round(th/D));$("dot").setAttribute("aria-valuetext",ket);
+ $("read").innerHTML=[[0,a*a],[1,s*s]].map(([b,p])=>`<span>read ${b}</span><i><u style="width:${p*100}%"></u></i><span>${(p*100).toFixed(1).padStart(5," ")}%</span>`).join("")+`<span>phase</span><span></span><span style="text-align:right">${String(Math.round(ph/D)).replace("-","−")}°</span>`}
+for(const g in turns){const b=document.createElement("button");b.className="gate";b.textContent=g;b.onclick=()=>{cancelAnimationFrame(anim);if(b.parentNode.to)v=b.parentNode.to;const [k,deg]=turns[g],from=v,to=rot(v,k,deg*D);b.parentNode.to=to;
+  if(still){trail=[];v=to;b.parentNode.to=null;return ball()}
+  const t0=performance.now();trail=[from];const step=now=>{const u=Math.min(1,Math.max(0,(now-t0)/750)),e=1-(1-u)**3;v=rot(from,k,deg*D*e);trail.push(v);ball();if(u<1)anim=requestAnimationFrame(step);else{v=to;b.parentNode.to=null;ball()}};anim=requestAnimationFrame(step)};$("turns").append(b)}
+{const b=document.createElement("button");b.className="small";b.textContent="Reset";b.onclick=()=>{halt();v=[0,0,1];ball()};$("turns").append(b)}
+function halt(){cancelAnimationFrame(anim);$("turns").to=null;trail=[]}
+const svg=$("ball");let held=false;
+const move=e=>{const m=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());v=un(m.x/R,-m.y/R);ball()};
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);held=true;halt();move(e)};svg.onpointermove=e=>held&&move(e);svg.onpointerup=svg.onpointercancel=()=>held=false;
+$("dot").onkeydown=e=>{const up={ArrowUp:-1,ArrowDown:1}[e.key],side={ArrowRight:1,ArrowLeft:-1}[e.key];if(!up&&!side)return;e.preventDefault();halt();let th=Math.acos(Math.max(-1,Math.min(1,v[2]))),ph=Math.atan2(v[1],v[0]);if(up)th=Math.min(Math.PI,Math.max(0,th+up*15*D));else ph+=side*15*D;v=[Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)];ball()};
+
+/* ---------- mockup switches ---------- */
+const S={lay:"both",tile:"mint"};
+const query=new URLSearchParams(location.search);for(const k in S)if(query.has(k))S[k]=query.get(k);
+const set=()=>{site.dataset.lay=S.lay;document.querySelector(".one").style.setProperty("--tile",`var(--${S.tile})`);$("bar").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));tab(site.dataset.tab)};
+const tab=t=>{site.dataset.tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));if($("wires").clientWidth)draw()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("bar").innerHTML=[["lay","Layout",{both:"Both on one page",tabs:"One at a time"}],["tile","Sphere on",{mint:"Mint",coral:"Coral",pale:"Pale"}]].map(([k,l,o])=>`<div><b>${l}</b>${Object.entries(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
+$("bar").onclick=e=>{const b=e.target.closest("button");if(b){S[b.dataset.k]=b.dataset.v;set()}};
+site.addEventListener("click",e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+addEventListener("resize",()=>$("wires").clientWidth&&wires());
+if(query.has("tab"))site.dataset.tab=query.get("tab");
+ball();set();
+if(query.has("demo")){if(query.get("demo")==="4"){n=4;gates=[["H",0],["H",1],["H",2],["H",3],["Z",0],["CNOT",0,3]];draw()}setTimeout(()=>$("shoot").click(),600);$("turns").children[1].click()}
+</script>
+</body>
+</html>

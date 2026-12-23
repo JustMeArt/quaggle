@@ -56,6 +56,25 @@ export const fmt = (x: number) => (Math.abs(x) < 0.0005 ? 0 : x).toFixed(3).repl
 // one placed gate in the circuit playground
 export type Gate = { name: "H" | "X" | "Z"; q: number } | { name: "CNOT"; control: number; target: number };
 
+// the whole simulation: start at |00…⟩ and apply the gates in order
+const matrices = { H, X, Z };
+export const run = (gates: Gate[], qubits: number): State =>
+  gates.reduce((s, g) => (g.name === "CNOT" ? cnot(s, g.control, g.target) : applyGate(s, g.q, matrices[g.name])), zeros(qubits));
+
+// One measurement: r is a random number from 0 to 1, the answer is the pattern it lands on.
+// Patterns with probability 0 are skipped, so rounding can never pick one.
+export function measure(state: State, r: number): number {
+  let last = 0;
+  for (let i = 0; i < state.length; i++) {
+    const p = state[i] ** 2;
+    if (p < 1e-9) continue;
+    last = i;
+    r -= p;
+    if (r < 0) break;
+  }
+  return last;
+}
+
 // The same circuit as Qiskit code, in the style of the qiskit course (lesson 3), ready to paste into bell.py
 export function qiskit(gates: Gate[], qubits: number): string {
   const lines = gates.map((g) => (g.name === "CNOT" ? `qc.cx(${g.control}, ${g.target})` : `qc.${g.name.toLowerCase()}(${g.q})`));

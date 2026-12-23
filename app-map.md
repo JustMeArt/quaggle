@@ -28,7 +28,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
 | `/articles` | Big title, area buttons (All, Basics, Hardware, Research), the first article as one big story with moving waves (`BigStory`), the rest three in a row (`Story`) | `app/articles/page.tsx`, `app/ui/article-list.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: band in the area's colour (breadcrumb "Articles / Hardware", title, about, picture), reading column, "On this page" list (sticky, wide screens only), "Keep reading" (the next two). Drafts show a "still being written" note instead of text | `app/ui/article-frame.tsx`, text only in `app/articles/(article)/<slug>/page.mdx` |
-| `/playground` | Big Bloch sphere (`big`) + wide circuit (2 qubits, "+ qubit" up to 4) | `app/playground/page.tsx` |
+| `/playground` | Circuit workbench on deep green (gates, ready-made circuits, live Qiskit code, result columns, "Measure 200 times"), then the whole Bloch sphere on mint | `app/playground/page.tsx`, `app/ui/workbench.tsx`, `app/ui/bloch-sphere.tsx` |
 | `/resources` | Curated links by level, watch/read/do icons in green squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
 | `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there); a term with an explanation (example, "Builds on" links; intro so far) opens under its row on click or when opened at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
@@ -41,8 +41,8 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Build-up (`<BuildUp>`) | A drawing that builds itself up once when it scrolls into view | `app/ui/build-up.tsx`, `build-up` in `app/globals.css` |
 | Story | An article as a link: picture, area, headline. The area picks the colour (`areaTile`), the slug the drawing (`art`); home page, `/articles`, "Keep reading" | `app/ui/story.tsx`, drawings in `app/ui/home-art.tsx` |
 | Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
-| Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only by default; `phase` = whole 3D sphere, complex amplitudes, S/T | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
-| Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |
+| Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only; the whole sphere with S/T is `<BlochSphere>` (playground) | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
+| Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`). Lessons only; the playground has `<Workbench>` | `app/ui/circuit.tsx` |
 | Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`cta` = coral call to action) | `components/ui/button.tsx` |
 | MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is mint only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
