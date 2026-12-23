@@ -31,7 +31,7 @@ export const titles: Record<string, Record<string, string>> = Object.fromEntries
 export const courseName = (course: string) => course[0].toUpperCase() + course.slice(1).replaceAll("-", " ");
 
 // what each course is, for the courses page; a course folder without an entry here still shows, just without text
-// headline: the course is featured as a big tile at the top of the courses page
+// headline: the big line on its home page tile and courses page band
 export const courseInfo: Record<string, { category: string; about: string; needs: string; headline?: string }> = {
   intro: {
     headline: "Start from nothing",
@@ -46,6 +46,7 @@ export const courseInfo: Record<string, { category: string; about: string; needs
     needs: "The intro course.",
   },
   "quantum-algorithms": {
+    headline: "Ask once, know the answer",
     category: "Algorithms",
     about: "Dirac notation, phase and phase kickback, oracles, then your first two quantum algorithms, Deutsch–Jozsa and Bernstein–Vazirani, run in Qiskit.",
     needs: "The intro and Qiskit courses.",

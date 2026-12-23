@@ -22,7 +22,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | URL | Parts | File |
 |---|---|---|
 | `/` | Openings (three that take turns every 30s, with tabs and Pause: "One dot at a time" = live double slit, "Colder than space" = cooling machine drawing, "Until you look" = 0/1 cells to measure), course tiles (looks in `looks`), coral playground band, "Read around it" (lead story + two, `stories`) | `app/page.tsx`, `app/ui/openings.tsx` (dots math in `lib/slits.ts`), drawings in `app/ui/home-art.tsx` |
-| `/courses` | IBM learning-page layout. "Start here": two big featured tiles (courses with a `headline`), left half headline + course name + lesson count + "Start this course", right half category, what it is, "You need", question pixels. "All courses": small tiles (category, name, lesson count, →) plus greyed "Coming later" tiles; text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts` |
+| `/courses` | One long circuit. Opening (deep green, coral start/continue button, jump links, \|0⟩ where the wire begins), one colour band per course (colour and drawing in `looks`; number, headline, "You need", start/continue/certificate button on the left, the wire with every lesson as a gate on the right), dashed "Coming later" end. Finished lessons fill in, "You are here" marks the next one (`nextUp`); text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts`, `lib/path.ts` |
 | `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (17rem, full-size text, numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
@@ -37,7 +37,8 @@ What each page and UI part is called, and where it lives. Use these names when a
 
 | Part | What it is | File |
 |---|---|---|
-| Question pixels | One square per question, filled when solved; on the home and courses tiles | `app/ui/section.tsx` (`QuestionPixels`) |
+| Question pixels | One square per question, filled when solved; on the home page tiles | `app/ui/section.tsx` (`QuestionPixels`) |
+| Build-up (`<BuildUp>`) | A drawing that builds itself up once when it scrolls into view | `app/ui/build-up.tsx`, `build-up` in `app/globals.css` |
 | Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
 | Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only by default; `phase` = whole 3D sphere, complex amplitudes, S/T | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`); `maxQubits` adds a "+ qubit" button, `cols` sets the wire length | `app/ui/circuit.tsx` |

@@ -12,10 +12,10 @@ const wrap = "mx-auto max-w-6xl px-4";
 const big = "text-3xl leading-[1.12] font-light tracking-tight text-balance sm:text-5xl";
 
 // how each course looks here; a course without an entry still gets a plain wide tile
-const looks: Record<string, { title?: string; className: string; art: ReactNode }> = {
+const looks: Record<string, { className: string; art: ReactNode }> = {
   intro: { className: "bg-mint", art: <Bars /> },
   qiskit: { className: "bg-coral", art: <Code /> },
-  "quantum-algorithms": { title: "Ask once, know the answer", className: "bg-pale lg:col-span-2", art: <CircuitArt wires={2} gates={kickback} fill="fill-pale" /> },
+  "quantum-algorithms": { className: "bg-pale lg:col-span-2", art: <CircuitArt wires={2} gates={kickback} fill="fill-pale" /> },
 };
 
 // the lead story, then two next to it
@@ -54,7 +54,7 @@ export default function Home() {
             return (
               <Link key={course} href={`/courses/${course}/${pages[0]}`} className={cn("on-tile group grid gap-6 p-6", wide ? "min-h-72 lg:grid-cols-[1fr_1.2fr]" : "min-h-96", look.className)}>
                 <div className="flex flex-col">
-                  <h3 className="text-3xl leading-tight font-light text-balance group-hover:underline group-hover:decoration-1 group-hover:underline-offset-6">{look.title ?? courseInfo[course]?.headline ?? courseName(course)}</h3>
+                  <h3 className="text-3xl leading-tight font-light text-balance group-hover:underline group-hover:decoration-1 group-hover:underline-offset-6">{courseInfo[course]?.headline ?? courseName(course)}</h3>
                   <p className="mt-3 max-w-[46ch]">{courseInfo[course]?.about}</p>
                   {!wide && <div className="mt-auto pt-8">{look.art}</div>}
                   <div className="mt-auto flex items-end justify-between gap-4 pt-6 text-sm">
