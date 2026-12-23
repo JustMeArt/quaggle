@@ -2,31 +2,33 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useTurn } from "@/app/ui/use-turn";
 import { fmt as num } from "@/lib/sim";
-import { amplitudes, fromReal, gates, type Vec } from "@/lib/bloch";
+import { amplitudes, fromReal, type Vec } from "@/lib/bloch";
 
 // One qubit in the lessons (math in lib/bloch.ts): the Bloch sphere seen straight from the front,
 // so only the front circle of real amplitudes. The playground has the whole sphere: <BlochSphere>.
 const R = 90;
 const C = 110; // centre of the drawing
-const PAD = 24; // room for the side labels
+const PAD = 24; // room for the labels
 const DEG = Math.PI / 180;
 
 export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number; b?: number; showGates?: boolean }) {
-  const [v, setV] = useState<Vec>(fromReal(a0, b0));
+  const { point: v, end, put, press } = useTurn(fromReal(a0, b0));
   const [dragging, setDragging] = useState(false);
 
-  const { a, b } = amplitudes(v);
+  // the numbers jump to the result at once; on the way the point leaves the front circle, where b isn't real
+  const { a, b } = amplitudes(end);
   const at = ([x, , z]: Vec) => ({ x: C + R * x, y: C - R * z }); // point → drawing
   const p = at(v);
-  const t = Math.atan2(v[0], v[2]); // angle from the top, clockwise
+  const t = Math.atan2(end[0], end[2]); // angle from the top, clockwise
 
   function drag(e: React.PointerEvent<SVGSVGElement>) {
-    const box = e.currentTarget.getBoundingClientRect();
-    const u = (((e.clientX - box.left) / box.width) * (2 * C + 2 * PAD) - PAD - C) / R;
-    const w = (C - ((e.clientY - box.top) / box.height) * 2 * C) / R;
+    const m = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse());
+    const u = (m.x - C) / R;
+    const w = (C - m.y) / R;
     const len = Math.hypot(u, w) || 1;
-    setV([u / len, 0, w / len]); // front circle only
+    put([u / len, 0, w / len]); // front circle only
   }
 
   // arrow keys move the point 15°, for keyboards and screen readers.
@@ -35,7 +37,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
     if (!step) return;
     e.preventDefault();
     const t2 = (Math.round(t / DEG / 15) + step) * 15 * DEG;
-    setV([Math.sin(t2), 0, Math.cos(t2)]);
+    put([Math.sin(t2), 0, Math.cos(t2)]);
   }
 
   const ket = `${num(a)}|0⟩ ${b.re < -0.0005 ? "−" : "+"} ${num(Math.abs(b.re))}|1⟩`;
@@ -49,9 +51,9 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
   ];
 
   return (
-    <figure className="my-8 flex flex-col gap-6 border-l-3 border-primary bg-card p-4 sm:flex-row sm:items-center sm:p-6">
+    <figure className="my-8 flex flex-col gap-6 on-blueprint p-4 sm:flex-row sm:items-center sm:p-6 md:max-lg:flex-col md:max-lg:items-stretch">
       <svg
-        viewBox={`${-PAD} 0 ${2 * C + 2 * PAD} ${2 * C}`}
+        viewBox={`${-PAD} ${-PAD / 2} ${2 * C + 2 * PAD} ${2 * C + PAD}`}
         className="w-60 shrink-0 cursor-grab touch-none select-none active:cursor-grabbing"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -66,7 +68,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
         <ellipse cx={C} cy={C} rx={R} ry={R / 4} className="fill-none stroke-border" strokeDasharray="4 4" />
         <line x1={C} y1={C - R} x2={C} y2={C + R} className="stroke-border" />
         {axes.map(([end, name]) => {
-          const { x, y } = at(end.map((c) => c * 1.1) as Vec);
+          const { x, y } = at(end.map((c) => c * 1.24) as Vec);
           return (
             <text key={name} x={x} y={y} textAnchor="middle" dominantBaseline="middle" className={label}>
               {name}
@@ -77,7 +79,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
         <circle
           cx={p.x}
           cy={p.y}
-          r={9}
+          r={10}
           tabIndex={0}
           role="slider"
           aria-label="Qubit state"
@@ -86,7 +88,7 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
           aria-valuenow={Math.round(t / DEG)}
           aria-valuetext={ket}
           onKeyDown={key}
-          className="fill-primary outline-none focus-visible:stroke-ring focus-visible:stroke-[3]"
+          className="fill-cta outline-none focus-visible:stroke-ring focus-visible:stroke-[3]"
         />
       </svg>
 
@@ -105,8 +107,8 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
               <span className="whitespace-nowrap">read {result}</span>
               <span className="text-right whitespace-pre">{text}</span>
               <span className="text-right">{num(prob)}</span>
-              <div className="col-span-3 mb-2 h-2 bg-muted">
-                <div className="h-full bg-primary" style={{ width: `${prob * 100}%` }} />
+              <div className="col-span-3 mb-2 h-3 bg-muted">
+                <div className="h-full bg-primary transition-[width] motion-reduce:transition-none" style={{ width: `${prob * 100}%` }} />
               </div>
             </div>
           ))}
@@ -114,11 +116,11 @@ export function Qubit({ a: a0 = 1, b: b0 = 0, showGates = false }: { a?: number;
         <div className="flex flex-wrap gap-2">
           {showGates &&
             (["X", "H", "Z"] as const).map((name) => (
-              <Button key={name} variant="outline" onClick={() => setV(gates[name](v))}>
+              <Button key={name} variant="outline" className="size-11 border-input font-mono text-base font-semibold dark:bg-transparent" onClick={() => press(name)}>
                 {name}
               </Button>
             ))}
-          <Button variant="ghost" onClick={() => setV(fromReal(a0, b0))}>
+          <Button variant="ghost" className="h-11" onClick={() => put(fromReal(a0, b0))}>
             Reset
           </Button>
         </div>

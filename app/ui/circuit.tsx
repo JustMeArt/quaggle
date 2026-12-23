@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CodeWindow } from "@/app/ui/code-window";
 import { fmt, type Gate, qiskit, run } from "@/lib/sim";
+import { cn } from "@/lib/utils";
 
 type Tool = Gate["name"];
 
@@ -40,17 +42,17 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
   const label = "font-mono text-sm";
 
   return (
-    <figure className="my-8 space-y-5 border-l-3 border-primary bg-card p-6">
+    <figure className="my-8 space-y-5 on-blueprint p-4 sm:p-6">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Gate to place">
         {(["H", "X", "Z", "CNOT"] as const).map((t) => (
-          <Button key={t} variant={tool === t ? "default" : "outline"} aria-pressed={tool === t} onClick={() => pick(t)}>
+          <Button key={t} variant={tool === t ? "default" : "outline"} aria-pressed={tool === t} className={cn("h-11 min-w-11 font-mono text-base font-semibold", tool !== t && "border-input dark:bg-transparent")} onClick={() => pick(t)}>
             {t}
           </Button>
         ))}
-        <Button variant="ghost" disabled={!circuit.length} onClick={() => setCircuit(circuit.slice(0, -1))}>
+        <Button variant="ghost" className="h-11" disabled={!circuit.length} onClick={() => setCircuit(circuit.slice(0, -1))}>
           Undo
         </Button>
-        <Button variant="ghost" disabled={circuit === start} onClick={() => { setCircuit(start); setControl(null); }}>
+        <Button variant="ghost" className="h-11" disabled={circuit === start} onClick={() => { setCircuit(start); setControl(null); }}>
           {start.length ? "Reset" : "Clear"}
         </Button>
       </div>
@@ -93,7 +95,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
                 <g key={i} className="pointer-events-none">
                   <line x1={cx} y1={y(g.control)} x2={cx} y2={y(g.target)} className="stroke-foreground" strokeWidth={2} />
                   <circle cx={cx} cy={y(g.control)} r={5} className="fill-foreground" />
-                  <circle cx={cx} cy={y(g.target)} r={11} className="fill-card stroke-foreground" strokeWidth={2} />
+                  <circle cx={cx} cy={y(g.target)} r={11} className="fill-blueprint stroke-foreground" strokeWidth={2} />
                   <path d={`M${cx - 11} ${y(g.target)}h22M${cx} ${y(g.target) - 11}v22`} className="stroke-foreground" strokeWidth={2} />
                 </g>
               );
@@ -125,7 +127,7 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
                 <td className="whitespace-pre">{fmt(amp).padStart(6)}</td>
                 <td>
                   <div className="flex items-center gap-2">
-                    <div className="h-2 flex-1 bg-muted">
+                    <div className="h-3 flex-1 bg-muted">
                       <div className="h-full bg-primary" style={{ width: `${amp * amp * 100}%` }} />
                     </div>
                     <span className="w-12 text-right">{fmt(amp * amp)}</span>
@@ -140,29 +142,8 @@ export function Circuit({ qubits = 2, start = EMPTY }: { qubits?: number; start?
       {/* native <details>: closed by default, no state needed */}
       <details className="text-sm">
         <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Show as Qiskit code</summary>
-        <div className="mt-3 flex items-start gap-2">
-          <pre className="flex-1 overflow-x-auto border-l-3 border-border bg-muted p-4 font-mono leading-relaxed">{qiskit(circuit, qubits)}</pre>
-          <CopyCode text={qiskit(circuit, qubits)} />
-        </div>
+        <CodeWindow title="Qiskit" code={qiskit(circuit, qubits)} className="mt-3" />
       </details>
     </figure>
-  );
-}
-
-export function CopyCode({ text, className }: { text: string; className?: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <Button
-      variant="outline"
-      size="sm"
-      className={className}
-      onClick={async () => {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-      }}
-    >
-      {copied ? "Copied ✓" : "Copy"}
-    </Button>
   );
 }

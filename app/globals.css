@@ -20,6 +20,8 @@
     --color-coral: var(--coral);
     --color-pale: var(--pale);
     --color-blueprint-muted: var(--blueprint-muted);
+    --color-code: var(--code);
+    --color-code-bar: var(--code-bar);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -107,6 +109,8 @@
     --blueprint: #0b3a33;
     --blueprint-foreground: #b8f2db;
     --blueprint-muted: #9ccfbd;
+    --code: #051a17; /* code windows: darker than deep green, with a lighter title bar */
+    --code-bar: #15534a;
     --success: #1d7a4c;
 }
 
@@ -179,6 +183,7 @@
   --foreground: var(--cta-foreground);
   --muted-foreground: var(--cta-foreground);
   --ring: var(--cta-foreground);
+  --muted: rgb(11 46 41 / .12);
   color: var(--cta-foreground);
 }
 
@@ -227,8 +232,5 @@
     @apply font-sans;
     }
 }
-/* Shiki code colours (next.config.ts): one variable per theme, the system setting picks */
-.shiki span { color: var(--shiki-light); }
-@media (prefers-color-scheme: dark) {
-  .shiki span { color: var(--shiki-dark); }
-}
+/* Shiki code colours (next.config.ts). Code windows are dark in both modes, so there is one theme */
+.shiki span { color: var(--shiki-dark); }

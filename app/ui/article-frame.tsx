@@ -47,8 +47,7 @@ export function ArticleFrame({ children }: { children: ReactNode }) {
       ) : (
         // reading column max 42rem (same as lessons), the list in the space to its right on wide screens
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[minmax(0,42rem)_1fr]">
-          {/* calmer than a lesson: larger text, big light headings instead of the lessons' mono ones */}
-          <article className="min-w-0 text-[1.0625rem] [&_h2]:border-0 [&_h2]:font-sans [&_h2]:text-3xl [&_h2]:font-light [&_h2]:tracking-tight [&_h2]:normal-case [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">{children}</article>
+          <article className="min-w-0 text-[1.0625rem] [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">{children}</article>
           <aside className="hidden lg:block lg:border-l lg:border-border lg:pl-6">
             <OnThisPage />
           </aside>

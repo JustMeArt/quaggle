@@ -1,4 +1,5 @@
 import { lessonAnswers, mySolved } from "@/lib/progress";
+import { cn } from "@/lib/utils";
 
 // "01  LEARNING PATHS": pixel number + mono label
 export function SectionLabel({ n, children }: { n: number; children: React.ReactNode }) {
@@ -26,10 +27,18 @@ export async function QuestionPixels({ course }: { course: string }) {
   );
 }
 
-// ✓ after a lesson in the sidebar once all its questions are solved
-export async function LessonTick({ course, page }: { course: string; page: string }) {
+// A lesson as a gate on its course's wire (lesson page), filled in once all its questions are solved.
+// --gate is the colour behind it, --tile the course's colour, which marks the lesson you're in.
+export function Gate({ n, here, done }: { n: number; here: boolean; done?: boolean }) {
+  return (
+    <span className={cn("grid size-8 shrink-0 place-items-center border-2 border-foreground font-mono sm:size-10", done ? "bg-foreground text-(--gate)" : here ? "bg-(--tile) text-cta-foreground" : "bg-(--gate) text-foreground", here && "outline-3 outline-offset-3 outline-foreground")}>
+      {n}
+      {done && <span className="sr-only"> done</span>}
+    </span>
+  );
+}
+export async function MyGate({ course, page, ...gate }: { course: string; page: string; n: number; here: boolean }) {
   const ids = Object.keys((await lessonAnswers(course))[page]);
   const solved = await mySolved(course);
-  if (ids.length === 0 || !ids.every((id) => solved.has(id))) return null;
-  return <span className="ml-1 text-success">✓<span className="sr-only"> done</span></span>;
+  return <Gate {...gate} done={ids.length > 0 && ids.every((id) => solved.has(id))} />;
 }

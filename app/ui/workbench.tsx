@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { CopyCode } from "@/app/ui/circuit";
+import { CodeWindow } from "@/app/ui/code-window";
 import { fmt, type Gate, measure, qiskit, run } from "@/lib/sim";
 import { cn } from "@/lib/utils";
 
@@ -80,7 +80,6 @@ export function Workbench() {
   const seen = shots?.results.slice(0, shots.shown);
   const pattern = (i: number) => i.toString(2).padStart(qubits, "0"); // qubit 0 on the right
   const perRow = [20, 14, 10, 7][qubits - 1]; // squares side by side, so that they come out roughly square
-  const code = qiskit(gates, qubits);
   const next = x(gates.length);
   const small = "h-11 px-3.5 text-base font-normal";
 
@@ -121,7 +120,7 @@ export function Workbench() {
         })}
       </div>
 
-      <div className="mt-4 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+      <div className="mt-4 grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_23.5rem]">
         <div className="min-w-0">
           <div ref={wires} className="blueprint-grid overflow-x-auto border">
             <svg width="100%" height={qubits * ROW + 16} style={{ minWidth: x(gates.length + 1) + 40 }} className="block fill-none stroke-current stroke-2 select-none">
@@ -188,13 +187,7 @@ export function Workbench() {
         </div>
 
         {/* narrow screens: results first, code last. Fixed height on wide ones, so the results stay put while the code grows */}
-        <div className="order-last min-w-0 text-sm lg:order-none">
-          <div className="mb-1.5 flex min-h-11 items-center justify-between">
-            <span>The same in Qiskit</span>
-            <CopyCode text={code} className="dark:bg-transparent" />
-          </div>
-          <pre className="overflow-auto border-l-3 py-1 pl-4 font-mono text-[13px] leading-relaxed lg:h-60">{code}</pre>
-        </div>
+        <CodeWindow title="The same in Qiskit" code={qiskit(gates, qubits)} className="order-last self-start lg:order-none" preClassName="text-[13px] lg:h-64" />
 
         <section className="min-w-0 border-t pt-7 lg:col-span-2" aria-labelledby="results">
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">

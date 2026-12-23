@@ -31,27 +31,33 @@ export const titles: Record<string, Record<string, string>> = Object.fromEntries
 export const courseName = (course: string) => course[0].toUpperCase() + course.slice(1).replaceAll("-", " ");
 
 // what each course is, for the courses page; a course folder without an entry here still shows, just without text
+// tile: its colour on the courses page and in its lessons
 // headline: the big line on its home page tile and courses page band
-export const courseInfo: Record<string, { category: string; about: string; needs: string; headline?: string }> = {
+export const courseInfo: Record<string, { category: string; about: string; needs: string; tile: string; headline?: string }> = {
   intro: {
+    tile: "var(--mint)",
     headline: "Start from nothing",
     category: "Foundations",
     about: "What a qubit is, from nothing: bits, probability, amplitudes, measurement, gates, interference and entanglement. Every word explained the first time it shows up.",
     needs: "Nothing but everyday maths. Start here.",
   },
   qiskit: {
+    tile: "var(--coral)",
     headline: "Write your first quantum program",
     category: "Programming",
     about: "From paper to code: install Python and Qiskit, build the Bell state, run it and read the counts.",
     needs: "The intro course.",
   },
   "quantum-algorithms": {
+    tile: "var(--pale)",
     headline: "Ask once, know the answer",
     category: "Algorithms",
     about: "Dirac notation, phase and phase kickback, oracles, then your first two quantum algorithms, Deutsch–Jozsa and Bernstein–Vazirani, run in Qiskit.",
     needs: "The intro and Qiskit courses.",
   },
 };
+
+export const courseTile = (course: string) => courseInfo[course]?.tile ?? "var(--pale)";
 
 // planned, no lessons yet: shown greyed out on the courses page
 export const upcoming = [

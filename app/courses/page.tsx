@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BuildUp } from "@/app/ui/build-up";
 import { Bars, CircuitArt, Code, kickback } from "@/app/ui/home-art";
 import { buttonVariants } from "@/components/ui/button";
-import { courseInfo, courseName, courses, titles, upcoming } from "@/content/courses";
+import { courseInfo, courseName, courses, courseTile, titles, upcoming } from "@/content/courses";
 import { isDone, nextUp, type Step } from "@/lib/path";
 import { lessonAnswers, mySolved } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -19,11 +19,11 @@ const thick = "left-[18px] w-2 bg-current";
 const action = "h-13 gap-7 px-5 text-base font-semibold";
 const dark = "bg-cta-foreground text-mint hover:bg-cta-foreground/85";
 
-// band colour and drawing; beside: a small drawing that fits next to the button. A course without an entry gets a plain pale band
-const looks: Record<string, { tile: string; art: ReactNode; beside?: boolean }> = {
-  intro: { tile: "var(--mint)", art: <Bars /> },
-  qiskit: { tile: "var(--coral)", art: <Code />, beside: true },
-  "quantum-algorithms": { tile: "var(--pale)", art: <CircuitArt wires={2} gates={kickback} fill="fill-(--tile)" /> },
+// a band's drawing; beside: a small drawing that fits next to the button. The colour is courseInfo's
+const looks: Record<string, { art: ReactNode; beside?: boolean }> = {
+  intro: { art: <Bars /> },
+  qiskit: { art: <Code />, beside: true },
+  "quantum-algorithms": { art: <CircuitArt wires={2} gates={kickback} fill="fill-(--tile)" /> },
 };
 
 const href = (s: Step) => `/courses/${s.course}/${s.page}`;
@@ -79,10 +79,10 @@ export default async function Courses() {
 
       {Object.entries(courses).map(([course, pages], i) => {
         const info = courseInfo[course];
-        const look = looks[course] ?? { tile: "var(--pale)", art: null };
+        const look = looks[course] ?? { art: null };
         const name = courseName(course);
         return (
-          <section key={course} id={course} className="on-tile bg-(--tile)" style={{ "--tile": look.tile } as CSSProperties}>
+          <section key={course} id={course} className="on-tile bg-(--tile)" style={{ "--tile": courseTile(course) } as CSSProperties}>
             <div className={cols}>
               <div className={cn("grid content-start self-start pt-14 lg:sticky lg:top-0 lg:py-24", look.beside && "sm:grid-cols-[1fr_auto] sm:gap-x-8")}>
                 <div className="col-span-full">
