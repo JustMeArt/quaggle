@@ -31,7 +31,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/playground` | Circuit workbench on deep green (gates, ready-made circuits, live Qiskit code, result columns, "Measure 200 times"), then the whole Bloch sphere on mint | `app/playground/page.tsx`, `app/ui/workbench.tsx`, `app/ui/bloch-sphere.tsx` |
 | `/resources` | Curated links by level, watch/read/do icons in green squares (same as the footer tiles) | `app/resources/page.tsx`, data in `lib/resources.ts` |
 | `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
-| `/glossary` | A–Z row, search box, every course term linked to the spot in its lesson (`#term-<key>`, outlined there); a term with an explanation (example, "Builds on" links; intro so far) opens under its row on click or when opened at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
+| `/glossary` | Deep green opening with the big search field; sticky row to jump (letters or courses) and to sort (A to Z, course order); pixel letters beside the terms. A click opens a tile under the term, a second one closes it: example, "Builds on", "And before that", "Leads to", link to the spot in its lesson (`#term-<key>`). Opens by itself at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces
 

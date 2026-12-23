@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+#site{--page:#f8fcfa;--text:#0b2e29;--soft:#46645d;--line:#cbdfd8;--box:#e4f1ec;--ink:#0b2e29;--green:#0b3a33;--glow:#b8f2db;--dim:#9ccfbd;--mint:#a3ead0;--coral:#ff8f76;--pale:#dff4ec;--cta:#ff7d61;
+ background:var(--page);color:var(--text);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+#site.dark{--page:#071c19;--text:#e0f3ec;--soft:#9fbfb5;--line:#1f4740;--box:#143731}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p,pre,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-weight:300;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1152px;margin:0 auto;padding-inline:16px}
+#bar{background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+header{border-bottom:1px solid rgb(184 242 219/.3)}
+header .wrap{display:flex;gap:28px;align-items:center;min-height:52px}
+header nav{display:flex;gap:22px;font-size:14px}
+header a{text-decoration:none}
+.logo{font:22px Silkscreen,monospace;margin-right:12px}
+.green{background:var(--green);color:var(--glow)}
+
+.top{display:grid;grid-template-columns:1fr 1.05fr;gap:24px 72px;align-items:end;padding-block:48px 40px}
+.top h1{font-size:clamp(40px,5.4vw,68px)}
+.top p{margin-top:14px;color:var(--dim);max-width:40ch}
+.find{display:flex;align-items:center;border-bottom:3px solid var(--glow);gap:14px}
+.find input{flex:1;min-width:0;font:300 clamp(24px,3vw,36px)/1.2 "IBM Plex Sans",sans-serif;color:var(--glow);background:none;border:0;outline:0;padding:10px 0;border-radius:0}
+.find input::placeholder{color:var(--dim);opacity:.75}
+.find:focus-within{border-color:var(--cta)}
+.find span{font-size:15px;color:var(--dim);white-space:nowrap}
+.tools{position:sticky;top:0;z-index:5;border-top:1px solid rgb(184 242 219/.3)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between}
+.az{display:flex;overflow-x:auto;margin-left:-9px}
+.az button{font:16px "IBM Plex Mono",monospace;padding:13px 9px}
+.az button:hover:not(:disabled),.az .on{background:var(--mint);color:var(--ink)}
+.az button:disabled{opacity:.3;cursor:default}
+.sort{display:flex;gap:18px;font-size:15px}
+.sort button{padding:11px 0;border-bottom:3px solid transparent}
+.sort [aria-pressed=true]{border-color:var(--cta);font-weight:600}
+
+/* the list: a big pixel letter (or the course) beside its terms */
+.group{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 40px;border-top:1px solid var(--text);scroll-margin-top:52px}
+.group:first-child{border-top:0}
+.group>h2{font:84px/.8 Silkscreen,monospace;letter-spacing:0;padding-block:12px 34px;position:sticky;top:50px;align-self:start}
+.group>h2.word{padding-top:28px;font:300 32px/1.12 "IBM Plex Sans",sans-serif}
+.group>h2 small{display:block;font:15px "IBM Plex Sans",sans-serif;color:var(--soft);margin-top:8px;letter-spacing:0}
+.group>ul{padding-block:14px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 20px;gap:4px 28px;width:100%;padding:15px 0;align-items:baseline;border-top:1px solid var(--line)}
+li:first-child>.row{border-top:0}
+.row strong{font-size:21px;font-weight:400;line-height:1.25}
+.row:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.row span{color:var(--soft)}
+.row i{font:normal 20px "IBM Plex Mono",monospace}
+li{scroll-margin-top:62px}
+
+/* an opened term: a tile in its course's colour */
+.card{background:var(--tile);color:var(--ink);padding:30px 32px 32px;position:relative}
+.list .card{margin-block:10px 18px}
+.card h3{font-size:clamp(38px,5vw,60px);padding-right:44px}
+.card .def{font-size:21px;line-height:1.4;margin-top:14px;max-width:34em}
+.card pre{font:15px/1.75 "IBM Plex Mono",monospace;background:rgb(255 255 255/.5);padding:16px 20px;margin-top:22px;overflow-x:auto}
+.x{position:absolute;right:16px;top:14px;width:44px;height:44px;font-size:26px;text-align:center}
+.x:hover{background:var(--ink);color:var(--tile)}
+.rel{display:grid;grid-template-columns:120px 1fr;gap:12px 16px;margin-top:24px;align-items:baseline;font-size:15px}
+.rel div{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{border:2px solid var(--ink);padding:5px 12px}
+.rel button:hover{background:var(--ink);color:var(--tile)}
+.rel .first button{background:var(--ink);color:var(--tile)}
+.rel .first button:hover{background:none;color:var(--ink)}
+.rel .thin{gap:4px 16px}.rel .thin button{border:0;padding:3px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rel .thin button:hover{background:none;color:inherit;text-decoration-thickness:3px}
+.go{display:inline-flex;gap:24px;align-items:center;min-height:50px;padding:10px 18px;background:var(--ink);color:var(--tile);font-weight:600;text-decoration:none;margin-top:28px;line-height:1.3}
+
+/* list beside card */
+.two{display:grid;grid-template-columns:330px minmax(0,1fr);gap:48px;align-items:start}
+.two .side{padding-block:28px 60px}
+.two .side h2{font:30px/1 Silkscreen,monospace;padding:22px 0 8px;scroll-margin-top:50px}
+.two .side h2.word{font:600 15px "IBM Plex Sans",sans-serif}
+.two .side button{display:flex;gap:12px;align-items:center;width:100%;padding:8px 12px;font-size:18px;line-height:1.25}
+.two .side button:before{content:"";width:10px;height:10px;background:var(--tile);border:1px solid var(--soft);flex:none}
+.two .side button:hover{background:var(--box)}
+.two .side [aria-current]{background:var(--tile)!important;color:var(--ink)}.two .side [aria-current]:before{background:var(--ink);border-color:var(--ink)}
+.two .pane{position:sticky;top:50px;padding-block:40px}
+.none{padding-block:50px 80px;font-size:21px}
+.end{height:90px}
+@media(max-width:860px){header nav{display:none}.top{grid-template-columns:1fr;padding-block:32px 28px}.group{grid-template-columns:1fr}.group>h2{position:static;font-size:56px;padding-block:26px 0}.row{grid-template-columns:minmax(0,1fr) 20px}.row span{grid-row:2;grid-column:1/-1}.card{padding:22px 18px}.list .card{margin-inline:-16px}.rel{grid-template-columns:1fr;gap:8px}.rel div{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="site"></div>
+<script>
+const terms=[{"term":"Bit","lesson":"intro/1","def":"The smallest piece of information a normal computer stores: 0 or 1.","example":"Two bits give 4 patterns:\n00   01   10   11","title":"Bits: what a normal computer stores"},{"term":"Probability","lesson":"intro/2","def":"How likely something is, from 0 (never) to 1 (always). All outcomes add up to 1.","example":"A bent coin lands heads with probability 0.3,\nso tails has 1 − 0.3 = 0.7. Together: 1.","title":"The only maths you need: probability and squares"},{"term":"Square","lesson":"intro/2","def":"A number multiplied by itself, written with a small 2: 0.6² = 0.36.","example":"0.6² = 0.6 × 0.6 = 0.36\n(−0.5)² = 0.25   minus times minus is plus","title":"The only maths you need: probability and squares"},{"term":"Square root","lesson":"intro/2","def":"The number that, squared, gives this one: √0.25 = 0.5.","example":"√0.25 = 0.5      because 0.5² = 0.25\n√0.5  ≈ 0.707    because 0.707² ≈ 0.5","needs":["Square"],"title":"The only maths you need: probability and squares"},{"term":"Qubit","lesson":"intro/3","def":"A quantum bit. Measuring it gives 0 or 1, but before that it holds an amplitude for each.","example":"0.6|0⟩ + 0.8|1⟩\nmeasure it: 0 with probability 0.36, 1 with probability 0.64","needs":["Bit","Probability"],"title":"What is a qubit?"},{"term":"Amplitude","lesson":"intro/3","def":"A qubit's number for one result. Its square is the probability of getting that result.","example":"0.6|0⟩ + 0.8|1⟩\n0.6² = 0.36   chance of reading 0\n0.8² = 0.64   chance of reading 1\n0.36 + 0.64 = 1","needs":["Qubit","Square","Probability"],"title":"What is a qubit?"},{"term":"Bloch sphere","lesson":"intro/3","def":"A drawing of one qubit's state as a point on a sphere: |0⟩ at the top, |1⟩ at the bottom.","example":"top: |0⟩   bottom: |1⟩\nhalfway between, on the side: |+⟩, 50/50","needs":["Qubit","Amplitude"],"title":"What is a qubit?"},{"term":"Superposition","lesson":"intro/4","def":"A state where more than one result has an amplitude that isn't zero.","example":"0.6|0⟩ + 0.8|1⟩   superposition: both amplitudes there\n|0⟩               not one: the amplitude for 1 is 0","needs":["Amplitude"],"title":"Superposition"},{"term":"|+⟩","lesson":"intro/4","def":"\"Ket plus\": 0.707|0⟩ + 0.707|1⟩, a 50/50 superposition.","example":"0.707|0⟩ + 0.707|1⟩\n0.707² ≈ 0.5 for 0, 0.5 for 1: a fair coin","needs":["Superposition","Square root"],"title":"Superposition"},{"term":"Measure","lesson":"intro/5","def":"The only way to get information out of a qubit: you get one result, and the qubit changes to match it.","example":"measure 0.6|0⟩ + 0.8|1⟩, get 1 (chance 0.64)\nnow the qubit is |1⟩: the 0.6 and 0.8 are gone","needs":["Qubit","Amplitude","Probability"],"title":"Measurement"},{"term":"Collapse","lesson":"intro/5","def":"What measuring does to a superposition: only the measured result is left.","example":"before:  0.707|0⟩ + 0.707|1⟩\nmeasure, get 0\nafter:   |0⟩, every later measurement gives 0","needs":["Measure","Superposition"],"title":"Measurement"},{"term":"Logic gate","lesson":"intro/6","def":"A small part of a normal computer that changes bits, like NOT turning 0 into 1.","example":"NOT:  0 → 1\n      1 → 0","needs":["Bit"],"title":"Gates: changing a qubit"},{"term":"Quantum gate","lesson":"intro/6","def":"An operation that turns a qubit's amplitudes into new amplitudes.","example":"X on 0.6|0⟩ + 0.8|1⟩   gives   0.8|0⟩ + 0.6|1⟩","needs":["Logic gate","Amplitude"],"title":"Gates: changing a qubit"},{"term":"Circuit","lesson":"intro/6","def":"A quantum program: a list of gates in order, usually ending with measurements.","example":"H on q1, then CNOT from q1 to q0, then measure:\nthe circuit that builds the Bell state","needs":["Quantum gate","Measure"],"title":"Gates: changing a qubit"},{"term":"X gate","lesson":"intro/6","def":"Swaps the two amplitudes: the quantum NOT.","example":"X on |0⟩               gives  |1⟩\nX on 0.6|0⟩ + 0.8|1⟩   gives  0.8|0⟩ + 0.6|1⟩","needs":["Quantum gate","Logic gate"],"title":"Gates: changing a qubit"},{"term":"H gate","lesson":"intro/6","def":"The Hadamard gate: turns |0⟩ into |+⟩ and |1⟩ into |−⟩, creating superpositions.","example":"new a = 0.707 × (a + b)\nnew b = 0.707 × (a − b)\non |0⟩ (a = 1, b = 0): 0.707|0⟩ + 0.707|1⟩ = |+⟩","needs":["Quantum gate","|+⟩"],"title":"Gates: changing a qubit"},{"term":"|−⟩","lesson":"intro/6","def":"\"Ket minus\": 0.707|0⟩ − 0.707|1⟩. Also 50/50, with a negative amplitude.","example":"H on |1⟩ (a = 0, b = 1):\na = 0.707 × (0 + 1) =  0.707\nb = 0.707 × (0 − 1) = −0.707\n(−0.707)² ≈ 0.5, still 50/50","needs":["H gate","Square"],"title":"Gates: changing a qubit"},{"term":"Z gate","lesson":"intro/6","def":"Leaves the amplitude of 0 alone and flips the sign of the amplitude of 1.","example":"Z on 0.707|0⟩ + 0.707|1⟩   (|+⟩)\ngives 0.707|0⟩ − 0.707|1⟩  (|−⟩)","needs":["Quantum gate","|+⟩","|−⟩"],"title":"Gates: changing a qubit"},{"term":"Interference","lesson":"intro/7","def":"Amplitudes adding up or cancelling out, like water waves. The core trick of quantum computing.","example":"H twice on |0⟩. The second H, on a = b = 0.707:\na = 0.707 × (0.707 + 0.707) ≈ 1   added up\nb = 0.707 × (0.707 − 0.707) = 0   cancelled out","needs":["H gate","Amplitude"],"title":"Interference: why superposition isn't a hidden coin"},{"term":"CNOT","lesson":"intro/9","def":"Controlled NOT: flips the target qubit only when the control qubit is 1.","example":"|10⟩ → |11⟩   control 1: target flips\n|00⟩ → |00⟩   control 0: nothing","needs":["X gate","Bit"],"title":"The CNOT gate: one qubit controls another"},{"term":"Control","lesson":"intro/9","def":"The qubit that decides whether a controlled gate like CNOT acts.","example":"in |10⟩ the control (left digit) is 1,\nso CNOT flips the target: |11⟩","needs":["CNOT"],"title":"The CNOT gate: one qubit controls another"},{"term":"Target","lesson":"intro/9","def":"The qubit a controlled gate like CNOT acts on.","example":"in |10⟩ the control is 1,\nso the target (right digit) flips 0 → 1: |11⟩","needs":["CNOT"],"title":"The CNOT gate: one qubit controls another"},{"term":"Bell state","lesson":"intro/10","def":"0.707|00⟩ + 0.707|11⟩, made by H then CNOT: the two qubits always measure the same.","example":"|00⟩\nH on q1:           0.707|00⟩ + 0.707|10⟩\nCNOT q1 → q0:      0.707|00⟩ + 0.707|11⟩","needs":["H gate","CNOT"],"title":"Entanglement"},{"term":"Entangled","lesson":"intro/10","def":"A state of several qubits that can't be split into one state per qubit.","example":"0.707|00⟩ + 0.707|01⟩   splits: q1 is |0⟩, q0 is |+⟩\n0.707|00⟩ + 0.707|11⟩   can't split: entangled","needs":["Bell state","Qubit"],"title":"Entanglement"},{"term":"Qiskit","lesson":"qiskit/1","def":"IBM's Python library for describing quantum circuits and running them.","title":"From paper to code"},{"term":"Library","lesson":"qiskit/1","def":"Code someone else wrote that your program can use.","title":"From paper to code"},{"term":"Simulator","lesson":"qiskit/1","def":"A normal program that does the amplitude maths and pretends to be a quantum computer.","title":"From paper to code"},{"term":"Terminal","lesson":"qiskit/2","def":"A window where you type commands instead of clicking.","title":"Installing Python and Qiskit"},{"term":"Virtual environment","lesson":"qiskit/2","def":"A folder that holds the Python libraries for one project only.","title":"Installing Python and Qiskit"},{"term":"pip","lesson":"qiskit/2","def":"Python's tool for downloading libraries.","title":"Installing Python and Qiskit"},{"term":"Sampler","lesson":"qiskit/4","def":"Runs a circuit and returns the measured patterns, like a real quantum computer.","title":"Measuring and counting"},{"term":"Shot","lesson":"qiskit/4","def":"One run of a circuit: build the state, measure it, write down the pattern.","title":"Measuring and counting"},{"term":"Dirac notation","lesson":"quantum-algorithms/1","def":"The standard way to write quantum states, with kets like |0⟩.","title":"Reading quantum notation"},{"term":"Ket","lesson":"quantum-algorithms/1","def":"A name for a state wrapped in | and ⟩, like |0⟩ or |+⟩.","title":"Reading quantum notation"},{"term":"Vector","lesson":"quantum-algorithms/1","def":"A column of numbers. A qubit's state is a vector of its amplitudes.","title":"Reading quantum notation"},{"term":"Matrix","lesson":"quantum-algorithms/1","def":"A table of numbers. Every gate is one; plural matrices.","title":"Reading quantum notation"},{"term":"Tensor product","lesson":"quantum-algorithms/1","def":"The sign ⊗, meaning \"these qubits side by side\": |0⟩ ⊗ |1⟩ = |01⟩.","title":"Reading quantum notation"},{"term":"Bra","lesson":"quantum-algorithms/1","def":"The mirrored symbol ⟨ψ|. ⟨0|ψ⟩ is the amplitude of 0 in ψ.","title":"Reading quantum notation"},{"term":"Phase","lesson":"quantum-algorithms/2","def":"The sign of an amplitude (in general an angle). In these courses: positive or negative.","title":"Phase: the part you can't measure directly"},{"term":"Global phase","lesson":"quantum-algorithms/2","def":"A sign in front of the whole state. It changes no measurement, so it means nothing.","title":"Phase: the part you can't measure directly"},{"term":"Relative phase","lesson":"quantum-algorithms/2","def":"A sign between parts of a state, like |+⟩ vs |−⟩. H turns it into something you can measure.","title":"Phase: the part you can't measure directly"},{"term":"Complex number","lesson":"quantum-algorithms/2","def":"The general kind of amplitude, whose phase can be any angle, not just plus or minus.","title":"Phase: the part you can't measure directly"},{"term":"Phase kickback","lesson":"quantum-algorithms/3","def":"A controlled gate changing the phase of its control instead of the target.","title":"Phase kickback: when the target changes the control"},{"term":"Constant","lesson":"quantum-algorithms/4","def":"A function with the same output for every input.","title":"Oracles: a function in a closed box"},{"term":"Balanced","lesson":"quantum-algorithms/4","def":"A function that outputs 0 for half the inputs and 1 for the other half.","title":"Oracles: a function in a closed box"},{"term":"Query","lesson":"quantum-algorithms/4","def":"One use of a function: put an input in, get the output.","title":"Oracles: a function in a closed box"},{"term":"XOR","lesson":"quantum-algorithms/4","def":"The sign ⊕: adds bits with 1 ⊕ 1 = 0. y ⊕ 1 flips y.","title":"Oracles: a function in a closed box"},{"term":"Oracle","lesson":"quantum-algorithms/4","def":"A circuit U_f that computes a function f, flipping an extra qubit when f(x) is 1.","title":"Oracles: a function in a closed box"},{"term":"Phase oracle","lesson":"quantum-algorithms/4","def":"An oracle that puts a minus sign on the inputs where f(x) = 1.","title":"Oracles: a function in a closed box"},{"term":"Deutsch's algorithm","lesson":"quantum-algorithms/5","def":"Tells constant from balanced with one query, where a normal computer needs two.","title":"Deutsch–Jozsa: one query instead of many"},{"term":"Deutsch–Jozsa","lesson":"quantum-algorithms/5","def":"Deutsch's algorithm for several input bits: still one query.","title":"Deutsch–Jozsa: one query instead of many"},{"term":"Bernstein–Vazirani","lesson":"quantum-algorithms/6","def":"Reads a hidden bit string s out of an oracle in one query, with the Deutsch–Jozsa circuit.","title":"Bernstein–Vazirani: reading a hidden string"}];
+const courses={intro:["Intro","mint"],qiskit:["Qiskit","coral"],"quantum-algorithms":["Quantum algorithms","pale"]};
+const by=Object.fromEntries(terms.map(t=>[t.term,t])),key=t=>t.replace(/[^a-z]/gi,"").toLowerCase();
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"),$=id=>document.getElementById(id),site=$("site");
+const S={lay:"rows",mode:"light"},P={sort:"az",q:"",open:""};
+const query=new URLSearchParams(location.search);for(const o of [S,P])for(const k in o)if(query.has(k))o[k]=query.get(k);
+const tile=t=>`--tile:var(--${courses[t.lesson.split("/")[0]][1]})`;
+// everything below a term, without the ones it names itself; course order = basics first
+function below(t){const seen=new Set(),walk=n=>{for(const m of by[n].needs||[])if(!seen.has(m)){seen.add(m);walk(m)}};walk(t.term);return terms.filter(x=>seen.has(x.term)&&!(t.needs||[]).includes(x.term)&&x!==t)}
+const btns=l=>l.map(n=>`<button data-term="${esc(n)}">${esc(n)}</button>`).join("");
+function card(t,close){const [c,n]=t.lesson.split("/"),up=terms.filter(x=>(x.needs||[]).includes(t.term)).map(x=>x.term),deep=below(t).map(x=>x.term);
+ return `<article class="card" style="${tile(t)}">${close?`<button class="x" data-term="" aria-label="Close">×</button>`:""}<h3>${esc(t.term)}</h3><p class="def">${esc(t.def)}</p>${t.example?`<pre>${esc(t.example)}</pre>`:""}
+ ${t.needs||up.length?`<div class="rel">${t.needs?`<span>Builds on</span><div class="first">${btns(t.needs)}</div>`:""}${deep.length?`<span>And before that</span><div class="thin">${btns(deep)}</div>`:""}${up.length?`<span>Leads to</span><div>${btns(up)}</div>`:""}</div>`:""}
+ <a class="go" href="#">${courses[c][0]}, lesson ${n}: ${esc(t.title)} <span aria-hidden="true">→</span></a></article>`}
+function groups(){const q=P.q.trim().toLowerCase(),hit=terms.filter(t=>`${t.term} ${t.def} ${t.example||""}`.toLowerCase().includes(q));
+ // a name that matches comes before a text that matches
+ if(q)return [["",hit.sort((a,b)=>b.term.toLowerCase().includes(q)-a.term.toLowerCase().includes(q))]];
+ if(P.sort==="course")return Object.keys(courses).map(c=>[c,hit.filter(t=>t.lesson.startsWith(c+"/"))]);
+ const m=new Map();for(const t of hit.sort((a,b)=>key(a.term).localeCompare(key(b.term)))){const l=key(t.term)[0]||"|⟩";m.set(l,[...m.get(l)||[],t])}return [...m]}
+const head=(g,l)=>!g?`<h2 class="word">Found<small>${l.length} term${l.length===1?"":"s"}</small></h2>`:courses[g]?`<h2 class="word" id="g-${g}">${courses[g][0]}<small>${l.length} terms</small></h2>`:`<h2 id="g-${g==="|⟩"?"ket":g}">${g}</h2>`;
+function body(){const gs=groups(),count=gs.reduce((n,[,l])=>n+l.length,0);
+ $("n").textContent=P.q?`${count} found`:`${terms.length} terms`;
+ const has=new Set(gs.map(g=>g[0]));$("az").innerHTML=P.q||P.sort==="az"?["|⟩",..."abcdefghijklmnopqrstuvwxyz"].map(l=>`<button data-jump="${l==="|⟩"?"ket":l}"${has.has(l)?"":" disabled"}>${l.toUpperCase()}</button>`).join(""):Object.entries(courses).map(([c,[n]])=>`<button data-jump="${c}" style="font-family:inherit">${n}</button>`).join("");
+ $("sort").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===P.sort));
+ if(!count)return $("out").innerHTML=`<div class="wrap none">No term matches “${esc(P.q)}”.</div>`;
+ const two=S.lay==="card"&&innerWidth>860;
+ if(two){const shown=gs.flatMap(g=>g[1]),cur=by[P.open]||(P.q?shown[0]:by.Amplitude);
+  $("out").innerHTML=`<div class="wrap two"><nav class="side" aria-label="Terms">${gs.map(([g,l])=>(g?head(g,l).replace(/<small>.*<\/small>/,""):"")+l.map(t=>`<button data-term="${esc(t.term)}" style="${tile(t)}"${t===cur?' aria-current="true"':""}>${esc(t.term)}</button>`).join("")).join("")}</nav><div class="pane">${card(cur)}</div></div>`}
+ else $("out").innerHTML=`<div class="wrap list">${gs.map(([g,l])=>`<section class="group">${head(g,l)}<ul>${l.map(t=>`<li data-li="${esc(t.term)}">${t.term===P.open?card(t,true):`<button class="row" data-term="${esc(t.term)}" aria-expanded="false"><strong>${esc(t.term)}</strong><span>${esc(t.def)}</span><i aria-hidden="true">+</i></button>`}</li>`).join("")}</ul></section>`).join("")}</div>`}
+const li=n=>[...document.querySelectorAll("[data-li]")].find(e=>e.dataset.li===n);
+function open(n,from){const inRow=from.classList.contains("row"),was=inRow&&from.getBoundingClientRect().top,old=P.open;
+ P.open=n;const hidden=n&&!groups().some(g=>g[1].includes(by[n]));if(hidden){P.q="";$("q").value=""}
+ const side=document.querySelector(".pane")&&scrollY;body();
+ if(side!==null&&document.querySelector(".pane")){const c=document.querySelector("[aria-current]");if(!from.closest(".side"))c.scrollIntoView({block:"center"});return}
+ // the clicked row stays where it was, even when a card above it closes; a link inside a card goes to its term
+ const el=li(n||old);if(!el)return;if(inRow)scrollBy(0,el.getBoundingClientRect().top-was);else el.scrollIntoView({block:"start"})}
+function draw(){site.className=S.mode;
+ site.innerHTML=`<div class="green"><header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+ <div class="wrap top"><div><h1>Glossary</h1><p>Every term from the courses in plain words, with the lesson that explains it.</p></div><label class="find"><input id="q" type="search" placeholder="Look up a word" aria-label="Look up a word" value="${esc(P.q)}" autocomplete="off"><span id="n" role="status"></span></label></div></div>
+ <div class="green tools"><div class="wrap"><nav class="az" id="az" aria-label="Jump to"></nav><div class="sort" id="sort"><button data-sort="az">A to Z</button><button data-sort="course">In course order</button></div></div></div><main id="out"></main><div class="end"></div>`;
+ $("q").oninput=e=>{P.q=e.target.value;P.open="";body()};
+ $("bar").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));body()}
+site.onclick=e=>{const b=e.target.closest("button"),a=e.target.closest("a");if(a)e.preventDefault();if(!b)return;
+ if("term" in b.dataset)open(b.dataset.term,b);
+ else if(b.dataset.jump){if(P.q){P.q="";$("q").value="";body()}const h=$("g-"+b.dataset.jump);(h.closest(".group")||h).scrollIntoView()}
+ else if(b.dataset.sort){P.sort=b.dataset.sort;body()}};
+$("bar").innerHTML=[["lay","Layout",{rows:"Big letters, terms open in place",card:"List beside one card"}],["mode","Mode",{light:"Light",dark:"Dark"}]].map(([k,l,o])=>`<div><b>${l}</b>${Object.entries(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
+$("bar").onclick=e=>{const b=e.target.closest("button");if(b){S[b.dataset.k]=b.dataset.v;draw()}};
+addEventListener("resize",()=>{if(document.querySelector(".pane")?innerWidth<=860:S.lay==="card"&&innerWidth>860)body()});
+draw();
+</script>
+</body>
+</html>
