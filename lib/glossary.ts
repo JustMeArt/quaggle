@@ -1,7 +1,7 @@
 // Every term a lesson defines, one line each. lesson = "course/page" of the lesson that introduces it.
 // Kept in course order here; the glossary page sorts them. glossary.test.ts checks each lesson exists and names its term.
-// example + needs (the terms it builds on) open under the paragraph when a term is clicked in a lesson; intro only so far
-export const terms: { term: string; lesson: string; def: string; example?: string; needs?: string[] }[] = [
+// example + needs (the terms it builds on) are what opens under a term on the glossary page
+export const terms: { term: string; lesson: string; def: string; example: string; needs?: string[] }[] = [
   // intro
   { term: "Bit", lesson: "intro/1", def: "The smallest piece of information a normal computer stores: 0 or 1.", example: "Two bits give 4 patterns:\n00   01   10   11" },
   { term: "Probability", lesson: "intro/2", def: "How likely something is, from 0 (never) to 1 (always). All outcomes add up to 1.", example: "A bent coin lands heads with probability 0.3,\nso tails has 1 − 0.3 = 0.7. Together: 1." },
@@ -28,35 +28,35 @@ export const terms: { term: string; lesson: string; def: string; example?: strin
   { term: "Bell state", lesson: "intro/10", def: "0.707|00⟩ + 0.707|11⟩, made by H then CNOT: the two qubits always measure the same.", example: "|00⟩\nH on q1:           0.707|00⟩ + 0.707|10⟩\nCNOT q1 → q0:      0.707|00⟩ + 0.707|11⟩", needs: ["H gate", "CNOT"] },
   { term: "Entangled", lesson: "intro/10", def: "A state of several qubits that can't be split into one state per qubit.", example: "0.707|00⟩ + 0.707|01⟩   splits: q1 is |0⟩, q0 is |+⟩\n0.707|00⟩ + 0.707|11⟩   can't split: entangled", needs: ["Bell state", "Qubit"] },
   // qiskit
-  { term: "Qiskit", lesson: "qiskit/1", def: "IBM's Python library for describing quantum circuits and running them." },
-  { term: "Library", lesson: "qiskit/1", def: "Code someone else wrote that your program can use." },
-  { term: "Simulator", lesson: "qiskit/1", def: "A normal program that does the amplitude maths and pretends to be a quantum computer." },
-  { term: "Terminal", lesson: "qiskit/2", def: "A window where you type commands instead of clicking." },
-  { term: "Virtual environment", lesson: "qiskit/2", def: "A folder that holds the Python libraries for one project only." },
-  { term: "pip", lesson: "qiskit/2", def: "Python's tool for downloading libraries." },
-  { term: "Sampler", lesson: "qiskit/4", def: "Runs a circuit and returns the measured patterns, like a real quantum computer." },
-  { term: "Shot", lesson: "qiskit/4", def: "One run of a circuit: build the state, measure it, write down the pattern." },
+  { term: "Qiskit", lesson: "qiskit/1", def: "IBM's Python library for describing quantum circuits and running them.", example: "qc = QuantumCircuit(2)   two qubits\nqc.h(1)                  H on qubit 1\nqc.cx(1, 0)              CNOT: the Bell state", needs: ["Library", "Circuit"] },
+  { term: "Library", lesson: "qiskit/1", def: "Code someone else wrote that your program can use.", example: "from qiskit import QuantumCircuit\nnow your program can build circuits,\nwithout you writing that part yourself" },
+  { term: "Simulator", lesson: "qiskit/1", def: "A normal program that does the amplitude maths and pretends to be a quantum computer.", example: "2 qubits:    4 amplitudes to keep track of\n3 qubits:    8\n30 qubits:   about a billion, too many for a laptop", needs: ["Circuit", "Amplitude"] },
+  { term: "Terminal", lesson: "qiskit/2", def: "A window where you type commands instead of clicking.", example: "type:     python3 --version\nanswer:   Python 3.12.4" },
+  { term: "Virtual environment", lesson: "qiskit/2", def: "A folder that holds the Python libraries for one project only.", example: "python3 -m venv .venv        make it\nsource .venv/bin/activate    go into it (Mac, Linux)\n(.venv) in front of the line: you're in", needs: ["Library", "Terminal"] },
+  { term: "pip", lesson: "qiskit/2", def: "Python's tool for downloading libraries.", example: "pip install qiskit\ndownloads Qiskit and the libraries it needs", needs: ["Library", "Terminal"] },
+  { term: "Sampler", lesson: "qiskit/4", def: "Runs a circuit and returns the measured patterns, like a real quantum computer.", example: "the Bell circuit, run 1000 times:\n{'11': 517, '00': 483}\nonly counts come back, never the amplitudes", needs: ["Circuit", "Measure", "Shot"] },
+  { term: "Shot", lesson: "qiskit/4", def: "One run of a circuit: build the state, measure it, write down the pattern.", example: "shots=1000 on the Bell state:\n517 shots gave 11, 483 gave 00\nmore shots: the shares get closer to 0.5 each", needs: ["Circuit", "Measure"] },
   // quantum-algorithms
-  { term: "Dirac notation", lesson: "quantum-algorithms/1", def: "The standard way to write quantum states, with kets like |0⟩." },
-  { term: "Ket", lesson: "quantum-algorithms/1", def: "A name for a state wrapped in | and ⟩, like |0⟩ or |+⟩." },
-  { term: "Vector", lesson: "quantum-algorithms/1", def: "A column of numbers. A qubit's state is a vector of its amplitudes." },
-  { term: "Matrix", lesson: "quantum-algorithms/1", def: "A table of numbers. Every gate is one; plural matrices." },
-  { term: "Tensor product", lesson: "quantum-algorithms/1", def: "The sign ⊗, meaning \"these qubits side by side\": |0⟩ ⊗ |1⟩ = |01⟩." },
-  { term: "Bra", lesson: "quantum-algorithms/1", def: "The mirrored symbol ⟨ψ|. ⟨0|ψ⟩ is the amplitude of 0 in ψ." },
-  { term: "Phase", lesson: "quantum-algorithms/2", def: "The sign of an amplitude (in general an angle). In these courses: positive or negative." },
-  { term: "Global phase", lesson: "quantum-algorithms/2", def: "A sign in front of the whole state. It changes no measurement, so it means nothing." },
-  { term: "Relative phase", lesson: "quantum-algorithms/2", def: "A sign between parts of a state, like |+⟩ vs |−⟩. H turns it into something you can measure." },
-  { term: "Complex number", lesson: "quantum-algorithms/2", def: "The general kind of amplitude, whose phase can be any angle, not just plus or minus." },
-  { term: "Phase kickback", lesson: "quantum-algorithms/3", def: "A controlled gate changing the phase of its control instead of the target." },
-  { term: "Constant", lesson: "quantum-algorithms/4", def: "A function with the same output for every input." },
-  { term: "Balanced", lesson: "quantum-algorithms/4", def: "A function that outputs 0 for half the inputs and 1 for the other half." },
-  { term: "Query", lesson: "quantum-algorithms/4", def: "One use of a function: put an input in, get the output." },
-  { term: "XOR", lesson: "quantum-algorithms/4", def: "The sign ⊕: adds bits with 1 ⊕ 1 = 0. y ⊕ 1 flips y." },
-  { term: "Oracle", lesson: "quantum-algorithms/4", def: "A circuit U_f that computes a function f, flipping an extra qubit when f(x) is 1." },
-  { term: "Phase oracle", lesson: "quantum-algorithms/4", def: "An oracle that puts a minus sign on the inputs where f(x) = 1." },
-  { term: "Deutsch's algorithm", lesson: "quantum-algorithms/5", def: "Tells constant from balanced with one query, where a normal computer needs two." },
-  { term: "Deutsch–Jozsa", lesson: "quantum-algorithms/5", def: "Deutsch's algorithm for several input bits: still one query." },
-  { term: "Bernstein–Vazirani", lesson: "quantum-algorithms/6", def: "Reads a hidden bit string s out of an oracle in one query, with the Deutsch–Jozsa circuit." },
+  { term: "Dirac notation", lesson: "quantum-algorithms/1", def: "The standard way to write quantum states, with kets like |0⟩.", example: "in words:   amplitude 0.6 for 0, amplitude 0.8 for 1\nin Dirac:   |ψ⟩ = 0.6|0⟩ + 0.8|1⟩", needs: ["Ket"] },
+  { term: "Ket", lesson: "quantum-algorithms/1", def: "A name for a state wrapped in | and ⟩, like |0⟩ or |+⟩.", example: "|0⟩   |1⟩   |+⟩   |01⟩      what's inside is only a name\n|ψ⟩ = 0.6|0⟩ + 0.8|1⟩     ψ (\"psi\") names a whole state", needs: ["Qubit", "Amplitude"] },
+  { term: "Vector", lesson: "quantum-algorithms/1", def: "A column of numbers. A qubit's state is a vector of its amplitudes.", example: "0.6|0⟩ + 0.8|1⟩ = ┌ 0.6 ┐   amplitude for 0\n                  └ 0.8 ┘   amplitude for 1", needs: ["Ket", "Amplitude"] },
+  { term: "Matrix", lesson: "quantum-algorithms/1", def: "A table of numbers. Every gate is one; plural matrices.", example: "X = ┌ 0  1 ┐\n    └ 1  0 ┘\n\nX on ┌ 0.6 ┐ = ┌ 0×0.6 + 1×0.8 ┐ = ┌ 0.8 ┐\n     └ 0.8 ┘   └ 1×0.6 + 0×0.8 ┘   └ 0.6 ┘", needs: ["Vector", "Quantum gate"] },
+  { term: "Tensor product", lesson: "quantum-algorithms/1", def: "The sign ⊗, meaning \"these qubits side by side\": |0⟩ ⊗ |1⟩ = |01⟩.", example: "q1 is |0⟩, q0 is |+⟩:\n|0⟩ ⊗ (0.707|0⟩ + 0.707|1⟩)\n= 0.707|00⟩ + 0.707|01⟩", needs: ["Ket", "Superposition"] },
+  { term: "Bra", lesson: "quantum-algorithms/1", def: "The mirrored symbol ⟨ψ|. ⟨0|ψ⟩ is the amplitude of 0 in ψ.", example: "|ψ⟩ = 0.6|0⟩ + 0.8|1⟩\n⟨0|ψ⟩ = 0.6\n⟨1|ψ⟩ = 0.8", needs: ["Ket", "Amplitude"] },
+  { term: "Phase", lesson: "quantum-algorithms/2", def: "The sign of an amplitude (in general an angle). In these courses: positive or negative.", example: "0.707 and −0.707: same size, opposite phase\n0.707² = (−0.707)² ≈ 0.5   measuring can't see it", needs: ["Amplitude", "Square"] },
+  { term: "Global phase", lesson: "quantum-algorithms/2", def: "A sign in front of the whole state. It changes no measurement, so it means nothing.", example: " 0.6|0⟩ + 0.8|1⟩    0.36 and 0.64\n−0.6|0⟩ − 0.8|1⟩    0.36 and 0.64\nthe same results after every gate, too", needs: ["Phase"] },
+  { term: "Relative phase", lesson: "quantum-algorithms/2", def: "A sign between parts of a state, like |+⟩ vs |−⟩. H turns it into something you can measure.", example: "0.707|0⟩ + 0.707|1⟩   H gives |0⟩: always 0\n0.707|0⟩ − 0.707|1⟩   H gives |1⟩: always 1", needs: ["Phase", "|+⟩", "|−⟩", "H gate"] },
+  { term: "Complex number", lesson: "quantum-algorithms/2", def: "The general kind of amplitude, whose phase can be any angle, not just plus or minus.", example: "phase   0°     +0.707\nphase  90°      0.707i    (i: the sign for a quarter turn)\nphase 180°     −0.707", needs: ["Phase"] },
+  { term: "Phase kickback", lesson: "quantum-algorithms/3", def: "A controlled gate changing the phase of its control instead of the target.", example: "control |+⟩, target |−⟩, then CNOT:\nbefore:   |+⟩ ⊗ |−⟩\nafter:    |−⟩ ⊗ |−⟩\nthe control changed, the target didn't", needs: ["CNOT", "Relative phase", "Tensor product"] },
+  { term: "Constant", lesson: "quantum-algorithms/4", def: "A function with the same output for every input.", example: "always 0:   f(0) = 0   f(1) = 0\nalways 1:   f(0) = 1   f(1) = 1", needs: ["Bit"] },
+  { term: "Balanced", lesson: "quantum-algorithms/4", def: "A function that outputs 0 for half the inputs and 1 for the other half.", example: "f(x) = x:       f(0) = 0   f(1) = 1\nf(x) = NOT x:   f(0) = 1   f(1) = 0", needs: ["Bit"] },
+  { term: "Query", lesson: "quantum-algorithms/4", def: "One use of a function: put an input in, get the output.", example: "ask for f(0), get 0:   \"always 0\" and f(x) = x both fit\nask for f(1), get 1:   it's f(x) = x\ntwo queries to be sure", needs: ["Bit"] },
+  { term: "XOR", lesson: "quantum-algorithms/4", def: "The sign ⊕: adds bits with 1 ⊕ 1 = 0. y ⊕ 1 flips y.", example: "0 ⊕ 0 = 0     1 ⊕ 0 = 1\n0 ⊕ 1 = 1     1 ⊕ 1 = 0", needs: ["Bit"] },
+  { term: "Oracle", lesson: "quantum-algorithms/4", def: "A circuit U_f that computes a function f, flipping an extra qubit when f(x) is 1.", example: "f(x) = x as a circuit: CNOT from x to the extra qubit y\nx = 0:   y stays\nx = 1:   y flips", needs: ["Circuit", "CNOT", "XOR", "Query"] },
+  { term: "Phase oracle", lesson: "quantum-algorithms/4", def: "An oracle that puts a minus sign on the inputs where f(x) = 1.", example: "f(x) = x, the extra qubit in |−⟩:\nbefore:   0.707|0⟩ + 0.707|1⟩\nafter:    0.707|0⟩ − 0.707|1⟩     minus where f(x) = 1", needs: ["Oracle", "Phase kickback"] },
+  { term: "Deutsch's algorithm", lesson: "quantum-algorithms/5", def: "Tells constant from balanced with one query, where a normal computer needs two.", example: "x starts as |+⟩, then one query to the phase oracle:\nconstant:   x is still |+⟩, H gives 0\nbalanced:   x is now |−⟩, H gives 1", needs: ["Phase oracle", "Constant", "Balanced", "Interference"] },
+  { term: "Deutsch–Jozsa", lesson: "quantum-algorithms/5", def: "Deutsch's algorithm for several input bits: still one query.", example: "2 input bits, one query:\nmeasure 00:              constant\nmeasure anything else:   balanced\na normal computer needs up to 3 queries to be sure", needs: ["Deutsch's algorithm"] },
+  { term: "Bernstein–Vazirani", lesson: "quantum-algorithms/6", def: "Reads a hidden bit string s out of an oracle in one query, with the Deutsch–Jozsa circuit.", example: "hidden s = 101\nnormal computer:   ask x = 001, 010, 100: 3 queries\nquantum:           1 query, measure 101", needs: ["Phase oracle", "Deutsch–Jozsa"] },
 ];
 
 // "Bell state" → "bellstate": the term's anchor in its lesson ("term-…"); "" for |+⟩ and |−⟩
