@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { courseName, courses, courseTile, titles } from "@/content/courses";
 import { lessonAnswers } from "@/lib/progress";
+import { FindWord } from "@/app/ui/find-word";
 import { Question } from "@/app/ui/question";
 import { Gate, MyGate } from "@/app/ui/section";
 
@@ -98,9 +99,10 @@ async function Lesson({ params }: { params: Params }) {
         </nav>
         {/* min-w-0: a grid column won't shrink below its widest code block otherwise, so phones scroll sideways
             max-w-2xl: the reading column, same as articles; text, widgets and code all end at its edge */}
-        <article className="max-w-2xl min-w-0 pt-9 pb-18 text-[1.0625rem] md:pt-13 [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">
+        <article id="lesson" className="max-w-2xl min-w-0 pt-9 pb-18 text-[1.0625rem] md:pt-13 [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">
           <Content components={{ Question: (q: ComponentProps<typeof Question>) => <Question {...q} n={ids.indexOf(q.id) + 1} of={ids.length} /> }} />
         </article>
+        <FindWord within="lesson" />
       </div>
 
       <section className="on-blueprint">

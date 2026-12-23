@@ -239,5 +239,7 @@
     @apply font-sans;
     }
 }
+/* the searched words in a lesson opened from the search (<FindWord>); coral, because mint already means glossary term */
+::highlight(found) { background-color: var(--cta); color: var(--cta-foreground); }
 /* Shiki code colours (next.config.ts). Code windows are dark in both modes, so there is one theme */
 .shiki span { color: var(--shiki-dark); }

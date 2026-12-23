@@ -55,7 +55,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-20">
         {best ? (
           <>
-            <Best hit={best} />
+            <Best hit={best} query={query} />
             <ul className="mt-7 divide-y border-y empty:hidden">{rest.map((h) => <Row key={h.href + h.title} hit={h} query={query} />)}</ul>
           </>
         ) : query ? (
@@ -125,8 +125,9 @@ function Badge({ hit, className }: { hit: Hit; className: string }) {
   return Icon ? <Icon className={className} /> : hit.badge;
 }
 
-// hits are plain <a>: glossary hits jump to #term, resources leave the site
-function Best({ hit }: { hit: Hit }) {
+// hits are plain <a>: glossary hits jump to #term, lessons to the word (#find=), resources leave the site
+const onTile = "bg-cta-foreground text-(--tile)"; // mint would vanish on a mint tile
+function Best({ hit, query }: { hit: Hit; query: string }) {
   return (
     <a href={hit.href} style={tile(hit)} className="on-tile group grid grid-cols-[1fr_auto] gap-x-8 gap-y-4 bg-(--tile) p-5 sm:p-8 md:grid-cols-[auto_1fr_auto]">
       <span aria-hidden className="col-span-full min-w-[1em] font-pixel text-[clamp(4.4rem,11vw,8.25rem)] leading-none uppercase md:col-span-1">
@@ -134,8 +135,8 @@ function Best({ hit }: { hit: Hit }) {
       </span>
       <div className="min-w-0">
         <span className="text-[15px]">{hit.where}</span>
-        <h2 className="text-[clamp(1.9rem,4.2vw,3.1rem)] leading-[1.12] font-light tracking-tight text-balance decoration-1 underline-offset-4 group-hover:underline">{hit.title}</h2>
-        <p className="mt-2.5 max-w-[52ch] text-lg leading-normal wrap-anywhere">{hit.text}</p>
+        <h2 className="text-[clamp(1.9rem,4.2vw,3.1rem)] leading-[1.12] font-light tracking-tight text-balance decoration-1 underline-offset-4 group-hover:underline"><Marked text={hit.title} query={query} look={onTile} /></h2>
+        <p className="mt-2.5 max-w-[52ch] text-lg leading-normal wrap-anywhere"><Marked text={hit.text} query={query} look={onTile} /></p>
       </div>
       <span aria-hidden className="text-3xl leading-tight">{arrow(hit)}</span>
     </a>
@@ -161,7 +162,7 @@ function Row({ hit, query }: { hit: Hit; query: string }) {
 }
 
 // the searched words, marked. split() with a (group) keeps the matches, at the odd places
-function Marked({ text, query }: { text: string; query: string }) {
+function Marked({ text, query, look = "bg-highlight text-highlight-foreground" }: { text: string; query: string; look?: string }) {
   const words = query.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return text.split(new RegExp(`(${words.join("|")})`, "i")).map((part, i) => (i % 2 ? <mark key={i} className="bg-highlight px-[.1em] text-highlight-foreground">{part}</mark> : part));
+  return text.split(new RegExp(`(${words.join("|")})`, "i")).map((part, i) => (i % 2 ? <mark key={i} className={cn("px-[.1em]", look)}>{part}</mark> : part));
 }

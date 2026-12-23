@@ -45,7 +45,8 @@ const index: Hit[] = [
 ];
 
 // Every word of the query must appear. A glossary term with exactly this name comes first, then any title that is
-// exactly it, then titles that mention it. Text is cut to the part around the first word.
+// exactly it, then titles that mention it. Text is cut to the part around the query,
+// or around its first word. Lessons open at that place (`#find=`, <FindWord>).
 export function search(q: string): Hit[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
@@ -57,10 +58,13 @@ export function search(q: string): Hit[] {
     })
     .sort((a, b) => b.rank - a.rank)
     .map(({ h }) => {
-      const i = h.text.toLowerCase().indexOf(words[0]); // -1 (only in the title) also starts at the beginning
-      if (h.text.length <= 160) return h;
+      const text = h.text.toLowerCase();
+      const whole = text.indexOf(words.join(" "));
+      const i = whole >= 0 ? whole : text.indexOf(words[0]); // -1 (only in the title) also starts at the beginning
+      const href = h.group === "Lessons" ? `${h.href}#find=${encodeURIComponent(words.join(" "))}` : h.href;
+      if (h.text.length <= 160) return { ...h, href };
       // start at a whole word, and end after one
       const start = i > 60 ? h.text.indexOf(" ", i - 60) + 1 : 0;
-      return { ...h, text: `${start ? "…" : ""}${h.text.slice(start, start + 160).replace(/\s\S*$/, "")}…` };
+      return { ...h, href, text: `${start ? "…" : ""}${h.text.slice(start, start + 160).replace(/\s\S*$/, "")}…` };
     });
 }
