@@ -49,6 +49,9 @@ Courses pause until I've caught up with them myself. The site grows around them 
 19. [x] 3D Bloch sphere with phase: complex amplitudes, the point moves over the whole sphere (not just the front circle), S/T gates turn it around the z axis. Topic: complex numbers in TS, 3D projection in SVG (or a library?)
 
 20. [x] Random fact in the footer's blue "Build circuits" band: one fact per page load, each from a lesson and linked to it, "Another fact" button. Topic: why a random pick must happen in the browser (hydration)
+21. [ ] Glossary examples: talk them through first, they need a conversation of their own (2026-12-23). Drafts for the 28 Qiskit and algorithm terms are on the branch `glossary-examples`, not live.
+    - What should an example do for someone who looks a term up, and how long may it be? Goal from the review: real help per term, bottom-up, more than one example
+    - Then go through the drafts. Look closely at Complex number (uses `i`, which no lesson explains), Matrix (long) and Phase oracle (dense). Do the 24 Intro examples need the same?
 
 Noted, not now (2026-12-19, after the footer PR):
 - I go through every link on the resources page myself and filter/check them.
