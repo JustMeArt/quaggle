@@ -192,6 +192,12 @@
   animation: signal 2.6s linear infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
+/* the two-source picture (Waves): each ring grows into the next one's place */
+@utility ripples {
+  & circle:not([class]) { animation: ripple 2.4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { & circle:not([class]) { animation: none; } }
+}
+@keyframes ripple { from { r: var(--r); } to { r: calc(var(--r) + 11px); } }
 @keyframes turn { from { transform: scaleX(0); } }
 @keyframes signal { from { stroke-dashoffset: 134; } to { stroke-dashoffset: 0; } }
 
