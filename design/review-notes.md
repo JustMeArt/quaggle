@@ -66,6 +66,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Update (2026-12-23): replaced by one long circuit, a band per course and every lesson a gate on the wire ("Wire down" in `design/mockup/courses-page.html`)
 
 ### Footer
+- **Done 2026-12-23** (`design/mockup/footer.html`, "Green end, big name"): grid paper, "Build circuits" band and the three resource links are gone
 - Remove the "Another fact" button (gimmick; it also wraps oddly). Facts should be funny and light
 
 ### Mockup direction
