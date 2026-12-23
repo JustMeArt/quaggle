@@ -3,15 +3,15 @@ import { Code, FileText, Play } from "lucide-react";
 export const icons = { watch: Play, read: FileText, do: Code };
 
 // Hand-picked links, easiest first. kind = what you do with it: watch, read or do.
-// featured: also shown as a tile in the footer. when: one line on who the level is for.
-export const levels: { title: string; when: string; links: { kind: keyof typeof icons; href: string; label: string; note: string; featured?: boolean }[] }[] = [
+// when: one line on who the level is for.
+export const levels: { title: string; when: string; links: { kind: keyof typeof icons; href: string; label: string; note: string }[] }[] = [
   {
     title: "Starting out",
     when: "For any time, even next to the Intro course.",
     links: [
-      { kind: "watch", href: "https://www.youtube.com/watch?v=RQWpF2Gb-gU", featured: true, label: "3Blue1Brown: But what is quantum computing?", note: "Grover's algorithm drawn out, and why a quantum computer is not 'trying every answer at once'." },
-      { kind: "read", href: "https://quantum.country", featured: true, label: "Quantum Country", note: "Essays by Andy Matuschak and Michael Nielsen with built-in review questions so it sticks." },
-      { kind: "do", href: "https://quantum.cloud.ibm.com/composer", featured: true, label: "IBM Quantum Composer", note: "Drag gates onto a circuit in the browser and run it, no install." },
+      { kind: "watch", href: "https://www.youtube.com/watch?v=RQWpF2Gb-gU", label: "3Blue1Brown: But what is quantum computing?", note: "Grover's algorithm drawn out, and why a quantum computer is not 'trying every answer at once'." },
+      { kind: "read", href: "https://quantum.country", label: "Quantum Country", note: "Essays by Andy Matuschak and Michael Nielsen with built-in review questions so it sticks." },
+      { kind: "do", href: "https://quantum.cloud.ibm.com/composer", label: "IBM Quantum Composer", note: "Drag gates onto a circuit in the browser and run it, no install." },
       { kind: "do", href: "https://algassert.com/quirk", label: "Quirk", note: "Fast drag-and-drop circuit simulator that shows the state after every gate." },
     ],
   },

@@ -8,11 +8,9 @@ What each page and UI part is called, and where it lives. Use these names when a
 |---|---|---|
 | Header | Deep green strip (`on-blueprint`): pixel logo, links (Courses, Articles, Playground, Glossary, Resources; own row on phones), search box (icon linking to `/search` below 1024px), sign-in button | `app/layout.tsx` |
 | Sign-in button | Shows "Sign in" or your name; asks for the session after load | `app/ui/auth-button.tsx` |
-| Footer | Build band + resource tiles + link columns | `app/ui/footer.tsx` |
-| Build band | Deep green blueprint strip, "Build circuits", decorative circuit drawing. On the home page only the random fact is left of it | `app/ui/footer.tsx` (`CircuitDrawing`) |
-| Random fact | "Did you know" line in the build band, one per page load; facts in `lib/facts.ts` | `app/ui/fact.tsx` |
-| Resource tiles | Featured links (`featured: true` in `lib/resources.ts`) with watch/read/do icons | `app/ui/footer.tsx` |
-| Link columns | "Learn" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
+| Footer | Random fact on a pale strip, then deep green with big links and the name in big pixel letters | `app/ui/footer.tsx` |
+| Random fact | Big "Did you know?" line in the footer's pale strip, one per page load, links to its lesson; facts in `lib/facts.ts` | `app/ui/fact.tsx` |
+| Link columns | "Learn", "Try" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
 | Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |
 | 404 page | | `app/not-found.tsx` |
 

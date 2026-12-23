@@ -34,7 +34,7 @@ export default function Home() {
   const [lead, ...side] = stories;
 
   return (
-    <main data-home>
+    <main>
       <Openings />
 
       <section className={wrap}>

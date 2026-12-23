@@ -1,4 +1,4 @@
-// Short facts for the footer's green band. Each one comes from a lesson and links to it.
+// Short facts for the footer's pale strip. Each one comes from a lesson and links to it.
 // facts.test.ts checks every linked lesson exists.
 export const facts: { text: string; href: string }[] = [
   { text: "Every extra qubit doubles the number of amplitudes: 3 qubits have 8, 50 qubits about a quadrillion.", href: "/courses/intro/8" },

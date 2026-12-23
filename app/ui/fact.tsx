@@ -2,28 +2,26 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { facts } from "@/lib/facts";
 
 // picked once per page load in the browser; the server can't pick, or its fact and the browser's would differ
-const start = Math.floor(Math.random() * facts.length);
+const pick = Math.random();
 const noop = () => () => {};
 
 // a random fact from the lessons, with a link to the lesson
-export function Fact() {
+export function Fact({ facts }: { facts: { text: string; href: string; label: string }[] }) {
   const inBrowser = useSyncExternalStore(noop, () => true, () => false);
-  const { text, href } = facts[start];
+  const { text, href, label } = facts[Math.floor(pick * facts.length)];
 
   return (
-    // min-h keeps the band the same height before the fact appears
-    <div className="min-h-12 max-w-2xl text-sm">
+    // min-h keeps the strip about the same height before the fact appears
+    <div className="min-h-41 md:min-h-32">
       {inBrowser && (
-        <p>
-          <span className="mr-2 font-mono text-xs font-semibold tracking-widest text-blueprint-muted uppercase">Did you know</span>
-          {text}{" "}
-          <Link href={href} className="whitespace-nowrap text-blueprint-muted underline underline-offset-4 hover:text-blueprint-foreground">
-            Lesson <span aria-hidden>→</span>
+        <>
+          <p className="text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.2] font-light tracking-tight text-balance">{text}</p>
+          <Link href={href} className="mt-4.5 inline-block underline decoration-1 underline-offset-5 hover:decoration-3">
+            {label} <span aria-hidden>→</span>
           </Link>
-        </p>
+        </>
       )}
     </div>
   );
