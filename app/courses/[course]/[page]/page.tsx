@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { courseName, courses, titles } from "@/content/courses";
 import { LessonTick } from "@/app/ui/section";
 
@@ -38,7 +39,7 @@ async function Lesson({ params }: { params: Params }) {
   const i = lessons.indexOf(page);
   const prev = lessons[i - 1];
   const next = lessons[i + 1];
-  const link = buttonVariants({ variant: "outline", className: "h-11 min-w-0 max-w-[calc(50%-0.5rem)] border-input px-4" });
+  const link = cn(buttonVariants({ variant: "outline" }), "h-11 min-w-0 max-w-[calc(50%-0.5rem)] border-input px-4");
 
   return (
     <>

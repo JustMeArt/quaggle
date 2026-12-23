@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle home directions</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* page/ink = the sheet, hero = opening, hi = main button, pop = the thing that moves, t1-t3 = course tiles, band = playground strip */
+[data-c=night]{--page:#f8fcfa;--ink:#0b2e29;--soft:#46645d;--hero:#0b3a33;--hink:#b8f2db;--hi:#ff7d61;--hiink:#0b2e29;--pop:#ff7d61;--t1:#a3ead0;--t2:#ff8f76;--t3:#dff4ec;--band:#ff7d61;--bink:#0b2e29;--bhi:#0b2e29;--bhiink:#b8f2db}
+[data-c=coral]{--page:#f8fcfa;--ink:#0b2e29;--soft:#46645d;--hero:#ff7d61;--hink:#0b2e29;--hi:#0b2e29;--hiink:#b8f2db;--pop:#c6f7e3;--t1:#a3ead0;--t2:#ffd3c8;--t3:#dff4ec;--band:#0b3a33;--bink:#b8f2db;--bhi:#ff7d61;--bhiink:#0b2e29}
+[data-c=mint]{--page:#fffcfb;--ink:#0b2e29;--soft:#46645d;--hero:#9be7ca;--hink:#0b2e29;--hi:#ff7d61;--hiink:#0b2e29;--pop:#ff6a4a;--t1:#ff8f76;--t2:#c9f3e3;--t3:#ffe1d9;--band:#0b3a33;--bink:#b8f2db;--bhi:#ff7d61;--bhiink:#0b2e29}
+[data-c=deep]{--page:#f6f8fd;--ink:#0d1a40;--soft:#4c587c;--hero:#0f2257;--hink:#b8f2db;--hi:#ff7d61;--hiink:#0d1a40;--pop:#ff7d61;--t1:#a3ead0;--t2:#ff8f76;--t3:#d5dff8;--band:#ff7d61;--bink:#0d1a40;--bhi:#0d1a40;--bhiink:#b8f2db}
+[data-c=trio]{--page:#f5f8fb;--ink:#14202e;--soft:#4f5b69;--hero:#1f4fa3;--hink:#f2f6fc;--hi:#ff8a70;--hiink:#14202e;--pop:#9be7ca;--t1:#a3ead0;--t2:#ff9a83;--t3:#d3e0f5;--band:#14202e;--bink:#e8edf3;--bhi:#9be7ca;--bhiink:#14202e}
+[data-c=blueprint]{--page:#f3f5f7;--ink:#14202e;--soft:#4f5b69;--hero:#1f4fa3;--hink:#f2f6fc;--hi:#ffd84d;--hiink:#14202e;--pop:#ffd84d;--t1:#c9d8f2;--t2:#ffd84d;--t3:#dfe5ec;--band:#14202e;--bink:#e8edf3;--bhi:#ffd84d;--bhiink:#14202e}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0}
+#site{background:var(--page);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:300;line-height:1.12;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+
+#bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+
+header{background:var(--hero);color:var(--hink)}
+header .wrap{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap;min-height:64px}
+.logo{font:22px "Silkscreen",monospace;margin-right:12px}
+
+.heroes{display:grid;background:var(--hero)}
+.hero{grid-area:1/1;min-width:0;background:var(--hero);color:var(--hink);position:relative;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s}
+.hero.on{visibility:visible;opacity:1}
+.tabs{background:var(--hero);color:var(--hink)}
+.tabs .wrap{display:flex;gap:16px;align-items:stretch;padding-block:0 20px}
+.tabs button{flex:1;text-align:left;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--hink) 35%,transparent);position:relative;font-size:15px}
+.tabs button i{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--pop);transform:scaleX(0);transform-origin:left}
+.tabs button[aria-pressed=true]{font-weight:600}
+.tabs #hold{flex:0 0 72px;border-color:transparent;text-align:right}
+.hero h1{font-size:clamp(40px,6.6vw,88px);letter-spacing:-.025em}
+.hero p{font-size:18px;max-width:46ch;margin:20px 0 28px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.go,.alt{padding:14px 20px;display:inline-flex;gap:28px;align-items:center;min-height:52px}
+.go{background:var(--hi);color:var(--hiink);font-weight:600}
+.alt{border:1px solid currentColor}
+canvas{display:block;width:100%}
+[data-o=dots] .top{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 48px;align-items:end;padding-block:56px 36px}
+[data-o=dots]{display:flex;flex-direction:column}
+[data-o=dots] .screen{flex:1;min-height:360px;position:relative}
+[data-o=dots] canvas{position:absolute;inset:0;height:100%}
+[data-o=bits]{min-height:720px}
+[data-o=bits] canvas{position:absolute;inset:0;height:100%}
+[data-o=bits] .panel{position:absolute;left:0;bottom:0;background:var(--hero);padding:36px clamp(20px,4vw,56px) 44px max(clamp(16px,3vw,32px),calc((100vw - 1240px)/2 + 32px));max-width:min(860px,94%)}
+[data-o=machine]{background-image:linear-gradient(color-mix(in srgb,var(--hink) 13%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--hink) 13%,transparent) 1px,transparent 1px);background-size:80px 80px}
+[data-o=machine] .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:center;padding-block:40px 48px}
+[data-o=machine] svg{width:100%;height:auto;max-height:700px}
+.band .go{background:var(--bhi);color:var(--bhiink)}
+.pulse{stroke-dasharray:14 120;animation:run 2.6s linear infinite}
+@keyframes run{from{stroke-dashoffset:134}to{stroke-dashoffset:0}}
+
+section h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 48px;align-items:end;padding-block:104px 48px}
+.intro p{color:var(--soft);font-size:18px;max-width:44ch}
+.tiles{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;padding-bottom:112px}
+.tile{padding:26px;min-height:400px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.tile h3{font-size:clamp(26px,2.9vw,38px)}
+.tile p{max-width:42ch}
+.tile .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:15px;padding-top:20px}
+.t1{background:var(--t1);grid-row:span 1}.t2{background:var(--t2)}.t3{background:var(--t3);grid-column:1/-1;min-height:320px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.t3>div{display:flex;flex-direction:column;gap:12px}
+.t3 svg{width:100%;align-self:center}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:auto}
+.bars i{flex:1;background:var(--ink)}
+.t2 pre{margin:auto 0 0;font:14px/1.7 "IBM Plex Mono",monospace;overflow:hidden}
+
+.band{background:var(--band);color:var(--bink);padding-block:104px}
+.band .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:32px 64px;align-items:center}
+.band p{margin:18px 0 28px;font-size:18px;max-width:38ch;opacity:.85}
+.band svg{width:100%}
+
+.read{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding-bottom:112px}
+.side{display:grid;gap:32px;align-content:start}
+.art .pic{display:block;width:100%;background:var(--t1);margin-bottom:16px}
+.art .area{font-size:14px;color:var(--soft);display:flex;gap:16px;margin-bottom:8px}
+.art .area b{color:var(--ink);font-weight:600}
+.art h3{font-size:22px;font-weight:400;line-height:1.25}
+.lead h3{font-size:clamp(28px,3.4vw,42px);font-weight:300;line-height:1.12;margin-bottom:12px}
+.lead p{color:var(--soft);max-width:56ch}
+@media(max-width:700px){
+ [data-o=dots] .top,[data-o=machine] .wrap,.intro,.tiles,.t3,.band .wrap,.read{grid-template-columns:1fr}
+ .intro{padding-top:64px}.band{padding-block:64px}.tile{min-height:320px}
+ header nav{display:none!important}
+ .tabs .wrap{gap:10px}.tabs button{font-size:13px}.tabs #hold{flex-basis:44px}
+}
+header nav{display:flex;gap:22px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.band .go{background:var(--bhi);color:var(--bhiink)}
+.pulse{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="bar"><div id="cs"><b>Colours</b></div></div>
+<div id="site" data-c="blueprint">
+<header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+
+<div class="heroes">
+<div class="hero" data-o="dots">
+  <div class="wrap top">
+    <h1>Each dot lands at random. Together they draw a wave.</h1>
+    <div><p style="margin-top:0">Particles, sent one at a time through two slits. Learn why this happens, starting from zero.</p>
+    <div class="act"><a class="go" href="#">Start learning <span aria-hidden="true">→</span></a><button class="alt" id="slit">Close one slit</button></div></div>
+  </div>
+  <div class="screen"><canvas id="dots" role="img" aria-label="Dots building up the striped pattern of the double-slit experiment"></canvas></div>
+</div>
+
+<div class="hero" data-o="machine">
+  <div class="wrap">
+    <div><h1>Colder than outer space.</h1><p>That is where many quantum computers do their work. Learn what happens on the chip at the bottom, starting from zero.</p>
+    <div class="act"><a class="go" href="#">Start learning <span aria-hidden="true">→</span></a></div></div>
+    <svg id="fridge" viewBox="0 0 640 700" role="img" aria-label="Line drawing of a quantum computer's cooling system, colder at each level down"></svg>
+  </div>
+</div>
+
+<div class="hero" data-o="bits">
+  <canvas id="bits" role="img" aria-label="A field of cells between 0 and 1 that settle when measured"></canvas>
+  <div class="panel"><h1>Between 0 and 1, until you look.</h1><p>Darker cells are more likely to read 1. Measure them, then learn what you just did.</p>
+  <div class="act"><button class="go" id="measure">Measure</button><a class="alt" href="#">Start learning <span aria-hidden="true">→</span></a></div></div>
+</div>
+</div>
+<div class="tabs"><div class="wrap" id="os"></div></div>
+
+<section class="wrap">
+  <div class="intro"><h2>Start with a coin flip. End with a quantum algorithm.</h2><p>Three courses, 22 short lessons. Every word is explained the first time it shows up.</p></div>
+  <div class="tiles">
+    <a class="tile t1" href="#"><h3>Start from nothing</h3><p>Bits, probability, amplitudes, measurement, gates, interference and entanglement.</p><div class="bars" id="bars" aria-hidden="true"></div><div class="foot"><span>Intro, 10 lessons</span><span aria-hidden="true">→</span></div></a>
+    <a class="tile t2" href="#"><h3>Write your first quantum program</h3><pre>qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.measure_all()</pre><div class="foot" style="margin-top:0"><span>Qiskit, 5 lessons</span><span aria-hidden="true">→</span></div></a>
+    <a class="tile t3" href="#"><div><h3>Ask once, know the answer</h3><p>Phase, oracles, then Deutsch–Jozsa and Bernstein–Vazirani, run in Qiskit.</p><div class="foot"><span>Quantum algorithms, 7 lessons</span><span aria-hidden="true">→</span></div></div><svg id="c1" viewBox="0 0 560 200" aria-hidden="true"></svg></a>
+  </div>
+</section>
+
+<section class="band"><div class="wrap"><div><h2>Build a circuit. See every number.</h2><p>Drop gates on wires, turn a qubit on the Bloch sphere, copy the result as Qiskit code.</p><a class="go" href="#">Open the playground <span aria-hidden="true">→</span></a></div><svg id="c2" viewBox="0 0 560 260" aria-hidden="true"></svg></div></section>
+
+<section class="wrap">
+  <div class="intro"><h2>Read around it</h2><p>The bigger picture, outside the courses.</p></div>
+  <div class="read">
+    <a class="art lead" href="#"><svg class="pic" id="p1" viewBox="0 0 800 420" aria-hidden="true"></svg><div class="area"><b>Basics</b><span>Coming soon</span></div><h3>What is a quantum computer?</h3><p>What it is, what it isn't, and what it might be good for.</p></a>
+    <div class="side">
+      <a class="art" href="#"><svg class="pic" id="p2" viewBox="0 0 400 190" style="background:var(--t2)" aria-hidden="true"></svg><div class="area"><b>Hardware</b><span>Coming soon</span></div><h3>Physical and logical qubits</h3></a>
+      <a class="art" href="#"><svg class="pic" id="p3" viewBox="0 0 400 190" style="background:var(--t3)" aria-hidden="true"></svg><div class="area"><b>Research</b><span>Coming soon</span></div><h3>How to read a quantum paper</h3></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), site=$('#site'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const START=['dots','night'];
+let O,C={};
+const openings={dots:'One dot at a time',machine:'Colder than space',bits:'Until you look'}, colours={night:'Deep green',deep:'Deep blue',coral:'Coral first',mint:'Mint first',trio:'Blueprint + both',blueprint:'Blueprint (before)'};
+function buttons(box,map,fn){for(const k in map){const b=document.createElement('button');b.textContent=map[k];b.dataset.k=k;b.onclick=()=>fn(k);$(box).append(b)}}
+const press=(box,k)=>document.querySelectorAll(box+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+function setO(k){O=k;press('#os',k);document.querySelectorAll('.hero').forEach(h=>h.classList.toggle('on',h.dataset.o===k));shown=0;if(k==='dots')seed();resize()}
+function setC(k){site.dataset.c=k;press('#cs',k);const s=getComputedStyle(site);C={hero:s.getPropertyValue('--hero').trim(),ink:s.getPropertyValue('--hink').trim(),dark:s.getPropertyValue('--ink').trim(),pop:s.getPropertyValue('--pop').trim()};redraw()}
+let shown=0,held=still;const TURN=30;
+buttons('#os',openings,setO);document.querySelectorAll('#os button').forEach(b=>b.append(document.createElement('i')));
+{const h=document.createElement('button');h.id='hold';h.textContent=held?'Play':'Pause';h.onclick=()=>hold(!held);$('#os').append(h)}
+function hold(v){held=v;$('#hold').textContent=v?'Play':'Pause'}
+buttons('#cs',colours,setC);
+
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}
+
+/* double slit: P(x) = sinc²(x) · cos²(x); one slit closed: sinc² only */
+let two=true,dots=[],flash=[],age=0,next=0,gd,W=0,H=0;const MAX=9000;
+function land(){for(;;){const u=Math.random()*2-1,a=u*4.4,s=a?Math.sin(a)/a:1,p=s*s*(two?Math.cos(u*22)**2:1);if(Math.random()<p)return[(u+1)/2,Math.random()]}}
+function seed(from=0){age=from;next=0;flash=[];dots=[];if(still)age=99;grow(0)}
+function grow(dt){age+=dt;const want=Math.min(MAX,14*age*age+age*8);let n=dots.length<want?want-dots.length:0;if(dots.length>=MAX){next+=dt*90;n=next|0;next-=n}
+ for(let i=0;i<n;i++){const d=land();dots.push(d);if(dt&&flash.length<45)flash.push([d,0])}
+ if(dots.length>MAX)dots.splice(0,dots.length-MAX);
+ flash.forEach(f=>f[1]+=dt);flash=flash.filter(f=>f[1]<.6)}
+function drawDots(){gd.clearRect(0,0,W,H);gd.fillStyle=C.ink;const q=(v,m)=>Math.round(v*m/3)*3;
+ for(const d of dots)gd.fillRect(q(d[0],W),q(d[1],H),3,3);
+ gd.fillStyle=C.pop;for(const[d,t]of flash){const z=Math.ceil((1-t/.6)*6)*3;gd.fillRect(q(d[0],W)-(z-3)/2,q(d[1],H)-(z-3)/2,z,z)}}
+$('#slit').onclick=e=>{two=!two;e.target.textContent=two?'Close one slit':'Open both slits';hold(true);seed(4);drawDots()};
+
+/* cells: shade = chance of reading 1; measuring draws 0 or 1 with that chance */
+let gb,bw=0,bh=0,read=null;const S=30;
+const chance=(x,y,t)=>.5+.5*Math.sin(x*.24+Math.sin(y*.21+t*.5)*1.7+t*.35)*Math.cos(y*.17-x*.06+t*.22);
+function drawBits(t){gb.clearRect(0,0,bw,bh);gb.font='600 17px "IBM Plex Mono",monospace';gb.textAlign='center';gb.textBaseline='middle';
+ for(let y=0;y*S<bh;y++)for(let x=0;x*S<bw;x++){const p=chance(x,y,t);
+  if(read){const one=read[y*200+x]<p;if(one){gb.globalAlpha=1;gb.fillStyle=C.pop;gb.fillRect(x*S+1,y*S+1,S-2,S-2);gb.fillStyle=C.dark}else{gb.fillStyle=C.ink;gb.globalAlpha=.6}gb.fillText(one?1:0,x*S+S/2,y*S+S/2+1)}
+  else{gb.fillStyle=C.ink;gb.globalAlpha=p*p*.8;gb.fillRect(x*S+1,y*S+1,S-2,S-2)}}
+ gb.globalAlpha=1}
+let T=0;
+$('#measure').onclick=e=>{read=read?null:Float32Array.from({length:12000},Math.random);e.target.textContent=read?'Start again':'Measure';hold(true);drawBits(T)};
+
+function resize(){if(O==='dots')[gd,W,H]=fit($('#dots'));if(O==='bits')[gb,bw,bh]=fit($('#bits'));redraw()}
+function redraw(){if(O==='dots'&&gd)drawDots();if(O==='bits'&&gb)drawBits(T)}
+let last=0;
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(O==='dots'){grow(dt);drawDots()}
+ if(O==='bits'&&!read){T+=dt;drawBits(T)}
+ if(!held){shown+=dt;if(shown>TURN){const k=Object.keys(openings);setO(k[(k.indexOf(O)+1)%k.length])}}
+ document.querySelectorAll('#os i').forEach(i=>i.style.transform=`scaleX(${i.parentNode.dataset.k===O?shown/TURN:0})`);
+ requestAnimationFrame(loop)}
+
+/* fridge: lower plates first, so upper ones cover the tops of their rods */
+(()=>{const P=[[50,215,'50 K'],[185,190,'4 K'],[305,165,'0.8 K'],[410,142,'0.1 K'],[505,120,'0.015 K']],cx=235,k=.17,th=13;let s='';
+ const L=(x1,y1,x2,y2,w=1.5,c='')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}"/>`;
+ s+=`<path d="M${cx-34} 520V640H${cx+34}V520Z" fill="var(--hero)"/><rect x="${cx-24}" y="584" width="48" height="44" fill="var(--pop)" stroke="none"/>`;
+ for(let i=0;i<4;i++)s+=L(cx-15+i*10,520,cx-15+i*10,584);
+ for(let i=P.length-1;i>=0;i--){const[y,r]=P[i],ry=r*k;
+  if(i<P.length-1){const[y2,r2]=P[i+1];for(const f of[-.86,-.8,.8,.86])s+=L(cx+f*r2,y+th,cx+f*r2,y2,1.5);
+   for(let j=-4;j<=4;j++){const x=cx+j*r2*.13;s+=L(x,y+th,x,y2,1.2);if(j%2==0)s+=`<line class="pulse" style="animation-delay:${-(i*.6+(j+4)*.25)}s" x1="${x}" y1="${y+th}" x2="${x}" y2="${y2}" stroke-width="4" stroke="var(--pop)"/>`}}
+  s+=`<path d="M${cx-r} ${y}v${th}a${r} ${ry} 0 0 0 ${2*r} 0v${-th}" fill="var(--hero)"/><ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${ry}" fill="var(--hero)"/><ellipse cx="${cx}" cy="${y}" rx="${r*.9}" ry="${ry*.88}" stroke-width=".8"/>`;
+  s+=L(cx+r+8,y+6,496,y+6,1)+`<text x="506" y="${y+13}">${P[i][2]}</text>`}
+ s+=L(cx+42,606,496,606,1)+`<text x="506" y="613">the chip</text>`;
+ $('#fridge').innerHTML=`<style>#fridge text{font:20px "IBM Plex Mono",monospace;fill:currentColor;stroke:none}</style><g fill="none" stroke="currentColor" stroke-width="1.6">${s}</g>`})();
+
+const col='var(--ink)';
+$('#bars').innerHTML=Array.from({length:32},(_,i)=>{const a=(i-15.5)/4.2;return`<i style="height:${4+96*(Math.sin(a)/a*Math.cos(a*1.6))**2}%"></i>`}).join('');
+function circuit(id,wires,items,c,bg,dy=60){const y=w=>50+w*dy;let s='';for(let w=0;w<wires;w++)s+=`<path d="M10 ${y(w)}H550"/>`;
+ for(const[x,w,g,to]of items){if(to!=null)s+=`<path d="M${x} ${y(w)}V${y(to)}"/><circle cx="${x}" cy="${y(w)}" r="7" fill="${c}"/><circle cx="${x}" cy="${y(to)}" r="17" fill="${bg}"/><path d="M${x-17} ${y(to)}h34M${x} ${y(to)-17}v34"/>`;
+  else s+=`<rect x="${x-21}" y="${y(w)-21}" width="42" height="42" fill="${bg}"/><text x="${x}" y="${y(w)+7}" text-anchor="middle" fill="${c}" stroke="none" font-family="IBM Plex Mono,monospace" font-size="20">${g}</text>`}
+ $(id).innerHTML=`<g fill="none" stroke="${c}" stroke-width="2">${s}</g>`}
+circuit('#c1',2,[[80,0,'H'],[80,1,'H'],[270,0,'',1],[400,0,'H'],[490,0,'M']],col,'var(--t3)',95);
+circuit('#c2',3,[[70,0,'H'],[160,0,'',1],[250,1,'',2],[340,0,'Z'],[340,2,'X'],[430,1,'H'],[505,0,'M'],[505,1,'M'],[505,2,'M']],'var(--bink)','var(--band)',80);
+
+/* article pictures: one drawing style, two flat colours each */
+{let s='';for(let i=0;i<26;i++)s+=`<circle cx="270" cy="210" r="${14+i*22}"/><circle cx="530" cy="210" r="${14+i*22}"/>`;
+ $('#p1').innerHTML=`<g fill="none" stroke="${col}" stroke-width="2.2">${s}</g><circle cx="270" cy="210" r="9" fill="${col}"/><circle cx="530" cy="210" r="9" fill="${col}"/>`;
+ s='';for(let y=0;y<5;y++)for(let x=0;x<11;x++){const f=(x+y)%2,b=x==7&&y==2;s+=`<rect x="${26+x*32}" y="${20+y*31}" width="26" height="26" fill="${f||b?col:'none'}" stroke="${col}" stroke-width="2"${b?' transform="rotate(20 263 95)"':''}/>`}
+ $('#p2').innerHTML=s;
+ s='';for(let i=0;i<9;i++)s+=`<path d="M130 ${46+i*14}h${[90,140,130,140,70,140,120,140,60][i]}" stroke="${col}" stroke-width="${i==3?11:3}"/>`;
+ $('#p3').innerHTML=`<rect x="106" y="22" width="188" height="180" fill="var(--page)" stroke="${col}" stroke-width="2"/>${s}`}
+
+setC(START[1]);setO(START[0]);addEventListener('resize',resize);document.fonts.ready.then(redraw);if(!still)requestAnimationFrame(t=>{last=t;loop(t)});
+</script>
+</body>
+</html>

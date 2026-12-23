@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { QuestionPixels } from "@/app/ui/section";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { courseInfo, courseName, courses, upcoming } from "@/content/courses";
 
 export const metadata = { title: "Courses" };
@@ -28,7 +29,7 @@ export default function Courses() {
                 <p className="mt-8 text-xs text-muted-foreground">Course:</p>
                 <p>{courseName(course)}</p>
                 <p className="text-muted-foreground">{lessons.length} lessons</p>
-                <Link href={`/courses/${course}/${lessons[0]}`} className={buttonVariants({ variant: "outline", className: "mt-6 h-11 self-start px-4 sm:mt-auto" })}>
+                <Link href={`/courses/${course}/${lessons[0]}`} className={cn(buttonVariants({ variant: "outline" }), "mt-6 h-11 self-start border-input px-4 sm:mt-auto")}>
                   Start this course
                 </Link>
               </div>
