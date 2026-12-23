@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { boldTerm, terms } from "./glossary";
+import { below, boldTerm, terms } from "./glossary";
 
 // a link to a missing lesson, or a lesson that never mentions the term, means the glossary drifted
 test.each(terms)("$term → $lesson", ({ term, lesson }) => {
@@ -26,4 +26,9 @@ test("bold phrases map to their term", () => {
 test("every term a term builds on exists", () => {
   const names = new Set(terms.map((t) => t.term));
   for (const t of terms) for (const n of t.needs ?? []) expect(names.has(n), `${t.term} needs ${n}`).toBe(true);
+});
+
+test("below: the way down to the basics, without the direct needs", () => {
+  expect(below("Bit")).toEqual([]);
+  expect(below("Quantum gate")).toEqual(["Bit", "Probability", "Square", "Qubit"]);
 });

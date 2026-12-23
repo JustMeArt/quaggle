@@ -45,6 +45,8 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Yellow terms in lessons link to their glossary entry (not hover, no box in the lesson). On /glossary a click opens the explanation under the term: tiny worked example, "builds on" links, bottom-up style. Intro terms first; the glossary is where the explanations get room to grow
   - Later (Lennart, 2026-12-20): the explanations are too thin. The glossary should give real help per term (more than one example: a proper bottom-up explanation). Write them when there's time; structure is in place (PR #38)
 
+- Update (2026-12-23): redesigned from `design/mockup/glossary.html`, big letters layout. Unlike the mockup, a term opens under its row and a second click closes it (Lennart: more intuitive). Examples for the 28 Qiskit and algorithm terms still to write
+
 ### Articles index
 - Looks solid. Add a date (and reading time) per article once written; some styling later
 - Update (2026-12-23): big story first, a drawing per article, area colours (Basics mint, Hardware coral, Research pale), from `design/mockup/articles.html`. Date and reading time still to come with the first written article

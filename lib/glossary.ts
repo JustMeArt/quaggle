@@ -59,8 +59,20 @@ export const terms: { term: string; lesson: string; def: string; example?: strin
   { term: "Bernstein–Vazirani", lesson: "quantum-algorithms/6", def: "Reads a hidden bit string s out of an oracle in one query, with the Deutsch–Jozsa circuit." },
 ];
 
-// "Bell state" → "bellstate": the term's anchor on /glossary (and "term-…" in its lesson); "" for |+⟩ and |−⟩
+// "Bell state" → "bellstate": the term's anchor in its lesson ("term-…"); "" for |+⟩ and |−⟩
 export const termKey = (term: string) => term.replace(/[^a-z]/gi, "").toLowerCase();
+
+// its anchor on /glossary: the key, or a name for |+⟩ and |−⟩
+export const termId = (term: string) => termKey(term) || (term.includes("+") ? "ket-plus" : "ket-minus");
+
+// everything a term rests on below its own `needs`, basics first (the list is in course order)
+export function below(term: string): string[] {
+  const needs = (t: string) => terms.find((x) => x.term === t)?.needs ?? [];
+  const seen = new Set<string>();
+  const walk = (t: string) => needs(t).forEach((n) => { if (!seen.has(n)) { seen.add(n); walk(n); } });
+  walk(term);
+  return terms.map((t) => t.term).filter((t) => seen.has(t) && t !== term && !needs(term).includes(t));
+}
 
 // the glossary key a **bold** phrase in a lesson stands for, or undefined: "amplitudes" → "amplitude", "matrices" → "matrix"
 export function boldTerm(phrase: string) {
