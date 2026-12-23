@@ -12,7 +12,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Random fact | Big "Did you know?" line in the footer's pale strip, one per page load, links to its lesson; facts in `lib/facts.ts` | `app/ui/fact.tsx` |
 | Link columns | "Learn", "Try" and "Project" lists | `app/ui/footer.tsx` (`columns`) |
 | Footer link | Internal footer link that scrolls to the top when it points at the current page | `app/ui/footer-link.tsx` |
-| 404 page | | `app/not-found.tsx` |
+| 404 page | Three big pixel digits that flicker, then settle on 404; "Measure again" (`Measured`) | `app/not-found.tsx`, `app/ui/measured.tsx` |
 
 ## Pages
 
@@ -21,13 +21,13 @@ What each page and UI part is called, and where it lives. Use these names when a
 | `/` | Openings (three that take turns every 30s, with tabs and Pause: "One dot at a time" = live double slit, "Colder than space" = cooling machine drawing, "Until you look" = 0/1 cells to measure), course tiles (looks in `looks`), coral playground band, "Read around it" (lead story + two, `stories`, drawn by `Story`) | `app/page.tsx`, `app/ui/openings.tsx` (dots math in `lib/slits.ts`), drawings in `app/ui/home-art.tsx` |
 | `/courses` | One long circuit. Opening (deep green, coral start/continue button, jump links, \|0⟩ where the wire begins), one colour band per course (colour and drawing in `looks`; number, headline, "You need", start/continue/certificate button on the left, the wire with every lesson as a gate on the right), dashed "Coming later" end. Finished lessons fill in, "You are here" marks the next one (`nextUp`); text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts`, `lib/path.ts` |
 | `/courses/<course>/<n>` | Band in the course's colour (`tile` in `courseInfo`) with title and pixel lesson number; the course's wire down the side with every lesson as a gate (along the band on narrow screens, numbers only), finished ones filled in; lesson body; deep green "Next" band | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
-| `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
-| `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
+| `/courses/<course>/certificate` | Get your certificate: band in the course's colour with the name to fill in, the course's wire at the bottom (`Wire`). Other versions: already claimed (view or fix the name), lessons left, signed out | `app/courses/[course]/certificate/page.tsx` |
+| `/certificates/<id>` | Shareable certificate: sheet in the course's colour next to 900 double-slit dots (`Dots`) that its id decides; copy link, print or save as PDF (one A4 page), "Take this course" | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx`, dots in `lib/slits.ts` (`seededRun`) |
 | `/articles` | Big title, area buttons (All, Basics, Hardware, Research), the first article as one big story with moving waves (`BigStory`), the rest three in a row (`Story`) | `app/articles/page.tsx`, `app/ui/article-list.tsx`, list in `lib/articles.ts` |
 | `/articles/<slug>` | One article, shared frame: band in the area's colour (breadcrumb "Articles / Hardware", title, about, picture), reading column, "On this page" list (sticky, wide screens only), "Keep reading" (the next two). Drafts show a "still being written" note instead of text | `app/ui/article-frame.tsx`, text only in `app/articles/(article)/<slug>/page.mdx` |
 | `/playground` | Circuit workbench on deep green (gates, ready-made circuits, live Qiskit code, result columns, "Measure 200 times"), then the whole Bloch sphere on mint | `app/playground/page.tsx`, `app/ui/workbench.tsx`, `app/ui/bloch-sphere.tsx` |
 | `/resources` | Deep green opening with three big buttons (Watch, Read, Do) that show one kind only, second click = all; then a wall of tiles per level, colour = kind (watch mint, read pale, do coral), pixel number and one line on who it's for (`when`) | `app/resources/page.tsx`, `app/ui/resource-wall.tsx`, data and icons in `lib/resources.ts` |
-| `/search?q=` | Site search: search box, results from lesson text, glossary, articles, resources (title hits first) | `app/search/page.tsx`, index in `lib/search.ts` |
+| `/search?q=` | Site search: deep green opening with the big search field and buttons to show one kind only (`&show=`), the best match as a big tile (`Best`; a glossary term of that name wins), then a list (`Row`). Searches lesson text, glossary, articles, resources | `app/search/page.tsx`, index in `lib/search.ts` |
 | `/glossary` | Deep green opening with the big search field; sticky row to jump (letters or courses) and to sort (A to Z, course order); pixel letters beside the terms. A click opens a tile under the term, a second one closes it: example, "Builds on", "And before that", "Leads to", link to the spot in its lesson (`#term-<key>`). Opens by itself at `#<key>` | `app/glossary/page.tsx`, `app/ui/glossary-list.tsx`, data in `lib/glossary.ts` |
 
 ## Shared pieces

@@ -3,6 +3,15 @@
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 
+// the big one, where a page needs you signed in; comes back to that page
+export function SignIn({ className }: { className: string }) {
+  return (
+    <Button className={className} onClick={() => authClient.signIn.social({ provider: "github", callbackURL: location.pathname })}>
+      Sign in with GitHub <span aria-hidden>→</span>
+    </Button>
+  );
+}
+
 // Client Component: asks /api/auth for the session after the page loads,
 // so the header itself stays prerendered and fast.
 export function AuthButton() {

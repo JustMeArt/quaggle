@@ -37,7 +37,7 @@ const link = "inline-block py-1 text-[26px] leading-tight font-light tracking-ti
 // then the page closes in deep green with the links and the name in big pixel letters
 export function Footer() {
   return (
-    <footer>
+    <footer className="print:hidden">
       <div className="on-tile bg-pale">
         <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-3 px-4 py-11 md:grid-cols-[1fr_3fr]">
           <h2 className="text-[15px]">Did you know?</h2>
