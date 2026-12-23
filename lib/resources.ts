@@ -1,8 +1,13 @@
+import { Code, FileText, Play } from "lucide-react";
+
+export const icons = { watch: Play, read: FileText, do: Code };
+
 // Hand-picked links, easiest first. kind = what you do with it: watch, read or do.
-// featured: also shown as a tile in the footer.
-export const levels: { title: string; links: { kind: "watch" | "read" | "do"; href: string; label: string; note: string; featured?: boolean }[] }[] = [
+// featured: also shown as a tile in the footer. when: one line on who the level is for.
+export const levels: { title: string; when: string; links: { kind: keyof typeof icons; href: string; label: string; note: string; featured?: boolean }[] }[] = [
   {
     title: "Starting out",
+    when: "For any time, even next to the Intro course.",
     links: [
       { kind: "watch", href: "https://www.youtube.com/watch?v=RQWpF2Gb-gU", featured: true, label: "3Blue1Brown: But what is quantum computing?", note: "Grover's algorithm drawn out, and why a quantum computer is not 'trying every answer at once'." },
       { kind: "read", href: "https://quantum.country", featured: true, label: "Quantum Country", note: "Essays by Andy Matuschak and Michael Nielsen with built-in review questions so it sticks." },
@@ -12,6 +17,7 @@ export const levels: { title: string; links: { kind: "watch" | "read" | "do"; hr
   },
   {
     title: "Going further",
+    when: "Once you know what a gate and a circuit are.",
     links: [
       { kind: "watch", href: "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information", label: "Basics of quantum information (John Watrous)", note: "IBM's video course with notes, the maths done carefully from the start." },
       { kind: "do", href: "https://quantum.cloud.ibm.com/docs/en/guides/install-qiskit", label: "Install Qiskit", note: "Set up Python and Qiskit on your own machine." },
@@ -22,6 +28,7 @@ export const levels: { title: string; links: { kind: "watch" | "read" | "do"; hr
   },
   {
     title: "Deeper",
+    when: "University level. Slow going, and that's normal.",
     links: [
       { kind: "read", href: "https://arxiv.org/abs/1907.09415", label: "Ronald de Wolf: Quantum Computing lecture notes", note: "Free, compact university course: algorithms, complexity, error correction." },
       { kind: "read", href: "https://www.preskill.caltech.edu/ph219/", label: "John Preskill: Caltech Ph219 notes", note: "The classic graduate notes on quantum information and computation." },
