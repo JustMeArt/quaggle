@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/sim";
-import { amplitudes, type GateName, gates, turn, type Vec } from "@/lib/bloch";
+import { useTurn } from "@/app/ui/use-turn";
+import { amplitudes, type GateName, gates, type Vec } from "@/lib/bloch";
 
 // The playground's sphere: the whole Bloch sphere, seen from a little above and to the side.
 // Gates turn the point there and leave a trail. Lessons use the flat <Qubit>. Math in lib/bloch.ts.
@@ -54,39 +55,12 @@ const names = ([[[0, 0, 1], "|0⟩"], [[0, 0, -1], "|1⟩"], [[1, 0, 0], "|+⟩"
   return { name, x: Math.round(sx * far), y: Math.round(sy * far) };
 });
 
-// where the point started, the gate turning it, and how far that turn is (0 to 1)
-type Move = { from: Vec; gate?: GateName; u: number };
-const at = ({ from, gate, u }: Move): Vec => (gate ? turn(from, gate, u) : from);
-
 export function BlochSphere() {
-  const [move, setMove] = useState<Move>({ from: [0, 0, 1], u: 0 });
+  const { point: v, trail, put, press } = useTurn([0, 0, 1]);
   const [dragging, setDragging] = useState(false);
-  const frame = useRef(0);
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  const v = at(move);
   const { a, b, theta, phi } = amplitudes(v);
   const p = project(v);
-
-  function put(from: Vec) {
-    cancelAnimationFrame(frame.current);
-    setMove({ from, u: 0 });
-  }
-
-  function press(gate: GateName) {
-    cancelAnimationFrame(frame.current);
-    const from = at({ ...move, u: 1 }); // pressed in the middle of a turn: finish that one first
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setMove({ from, gate, u: 1 });
-    setMove({ from, gate, u: 0 });
-    let start = 0;
-    const step = (now: number) => {
-      start ||= now;
-      const t = Math.min(1, (now - start) / 750);
-      setMove({ from, gate, u: 1 - (1 - t) ** 3 });
-      if (t < 1) frame.current = requestAnimationFrame(step);
-    };
-    frame.current = requestAnimationFrame(step);
-  }
 
   function drag(e: React.PointerEvent<SVGSVGElement>) {
     const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse());
@@ -107,7 +81,6 @@ export function BlochSphere() {
   const re = fmt(b.re);
   // a minus sign makes a number one character wider: keep a slot for it so nothing shifts when the sign flips
   const ket = `${fmt(a)}|0⟩ + (${re} ${b.im < -0.0005 ? "−" : "+"} ${fmt(Math.abs(b.im))}i)|1⟩${re[0] === "−" ? "" : " "}`;
-  const trail = move.gate ? Array.from({ length: 33 }, (_, i) => at({ ...move, u: (move.u * i) / 32 })) : [];
 
   return (
     <div className="grid items-center gap-x-16 gap-y-6 lg:grid-cols-[1.1fr_1fr]">

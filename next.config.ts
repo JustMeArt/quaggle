@@ -20,11 +20,12 @@ const nextConfig: NextConfig = {
 
 // Code blocks with a language (```python) are coloured at build time by Shiki: no JS reaches the browser.
 // Plugin by name, options plain JSON: Turbopack is Rust and can't take JS functions.
-// defaultColor false = colours only as --shiki-light/--shiki-dark variables, globals.css picks one.
+// defaultColor false = colours only as --shiki-dark variables, used in globals.css.
+// addLanguageClass: mdx-components.tsx reads it for the code window's title.
 export default createMDX({
   options: {
     // tables, strikethrough, task lists (GitHub-flavoured Markdown)
     remarkPlugins: ["remark-gfm"],
-    rehypePlugins: [["@shikijs/rehype", { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }]],
+    rehypePlugins: [["@shikijs/rehype", { themes: { dark: "github-dark" }, defaultColor: false, addLanguageClass: true }]],
   },
 })(nextConfig);

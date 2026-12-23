@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle lesson page</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+#site{--page:#f8fcfa;--text:#0b2e29;--soft:#46645d;--line:#cbdfd8;--box:#e4f1ec;--ink:#0b2e29;--green:#0b3a33;--glow:#b8f2db;--dim:#9ccfbd;--mint:#a3ead0;--coral:#ff8f76;--pale:#dff4ec;--cta:#ff7d61;--code:#051a17;--codebar:#15534a;
+ background:var(--page);color:var(--text);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+#site.dark{--page:#071c19;--text:#e0f3ec;--soft:#9fbfb5;--line:#1f4740;--box:#143731}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,p,pre,ol,ul{margin:0}ol,ul{padding:0}
+h1,h2{font-weight:300;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1152px;margin:0 auto;padding-inline:16px}
+#bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+header{background:var(--green);color:var(--glow)}
+header .wrap{display:flex;gap:28px;align-items:center;min-height:52px}
+header nav{display:flex;gap:22px;font-size:14px}
+header a{text-decoration:none}
+.logo{font:22px Silkscreen,monospace;margin-right:12px}
+
+/* opening: the course's colour, big title, the lesson number as the picture */
+.band{background:var(--tile);color:var(--ink)}
+.crumb{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding-top:28px}
+.top{display:grid;grid-template-columns:1fr auto;gap:16px 56px;align-items:end;padding-block:44px 48px}
+.top h1{font-size:clamp(36px,5vw,64px);max-width:17ch}
+.top p{margin-top:18px}
+.n{font:clamp(110px,19vw,230px)/.72 Silkscreen,monospace;letter-spacing:-.08em;padding-bottom:.06em}
+
+/* a lesson is a gate on the course's wire; finished ones are filled in */
+.g{display:grid;place-items:center;width:40px;height:40px;flex:none;border:2px solid var(--gi);background:var(--gb);color:var(--gi);font:16px "IBM Plex Mono",monospace;transition:background-color .3s,color .3s}
+.done .g{background:var(--gi);color:var(--gb)}
+.now .g{outline:3px solid var(--gi);outline-offset:3px}
+.now.done .g{background:var(--cta);color:var(--ink);border-color:var(--ink)}
+.across{--gi:var(--ink);--gb:var(--tile);overflow-x:auto}
+.across ol{list-style:none;display:flex;justify-content:space-between;position:relative;min-width:max-content;gap:14px;padding:8px 8px 12px}
+.across ol:before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--ink)}
+.across li{position:relative}
+.across a{text-decoration:none}
+.across .g:hover{background:var(--ink);color:var(--tile)}
+.across small{display:none}
+.down{--gi:var(--text);--gb:var(--page);position:relative}
+.down:before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--text)}
+.down ol{list-style:none;position:sticky;top:76px;padding-block:44px 28px}
+.down li{position:relative;margin-bottom:12px}
+.down a{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;font-size:15px;line-height:1.3;text-decoration:none;color:var(--soft)}
+.down a:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.down .now a{color:var(--text);font-weight:600}
+.down .now .g{background:var(--mint);color:var(--ink);font-weight:400}
+.down .now.done .g{background:var(--cta)}
+.phone{display:none}
+
+.cols{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px}
+[data-lay=top] .cols{grid-template-columns:minmax(0,1fr) 200px}
+[data-lay=top] .down,[data-lay=side] .across,[data-lay=side] .toc{display:none}
+[data-lay=side] .band .top{padding-bottom:56px}
+.toc{font:14px/1.35 "IBM Plex Mono",monospace;color:var(--soft)}
+.toc div{position:sticky;top:76px;padding-top:56px}
+.toc b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:8px}
+.toc a{display:block;padding:5px 0;text-decoration:none}.toc a:hover{color:var(--text)}
+
+/* reading */
+.read{padding-block:52px 72px;min-width:0}
+.read>*{max-width:672px}
+[data-wide=on] .read>.try,[data-wide=on] .read>.win,[data-wide=on] .read>.check{max-width:none}
+[data-lay=top][data-wide=on] .read>:is(.try,.win,.check){max-width:none}
+.read p{margin-block:16px}
+.read .lead{font-size:21px;line-height:1.5;margin-top:0}
+.read h2{font-size:32px;margin-top:56px;scroll-margin-top:70px}
+.read ul{padding-left:24px;margin-block:16px}.read li{margin-block:6px}
+.read code{font:.9em "IBM Plex Mono",monospace;background:var(--box);padding:2px 5px}
+mark{background:var(--mint);color:var(--ink);font-weight:600;padding:0 4px}
+.sum{font:16px/1.75 "IBM Plex Mono",monospace;background:var(--box);padding:18px 22px;margin-block:22px;overflow-x:auto}
+.sum b{background:var(--text);color:var(--page);padding:1px 6px}
+.note{background:var(--box);padding:18px 22px;margin-block:28px;color:var(--text)}
+.note b{display:block}
+.big{font-size:27px;line-height:1.35;font-weight:300;margin-block:40px!important;padding-left:22px;border-left:8px solid var(--text)}
+
+/* code: its own window, the same one as in the playground */
+.win{background:var(--code);color:var(--glow);margin-block:26px}
+#site.dark .win{outline:1px solid var(--line)}
+.win div{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding-left:18px;background:var(--codebar);font:14px "IBM Plex Mono",monospace}
+.win button{min-height:44px;padding-inline:18px}.win button:hover{background:var(--glow);color:var(--ink)}
+.win pre{font:15px/1.75 "IBM Plex Mono",monospace;padding:18px;overflow-x:auto}
+.win i{font-style:normal;color:#ff9f8a}.win u{text-decoration:none;color:#fff}
+
+/* try it: deep green like the playground */
+.try{background:var(--green);color:var(--glow);margin-block:32px;padding:28px;display:grid;grid-template-columns:minmax(200px,1fr) 1.15fr;gap:20px 40px;align-items:center}
+.try svg{width:100%;max-width:330px;margin:auto;display:block;fill:none;stroke:var(--glow);stroke-width:1.5}
+.try text{fill:var(--glow);stroke:none;font:15px "IBM Plex Mono",monospace;text-anchor:middle;dominant-baseline:middle}
+.try h3{margin:0 0 14px;font-weight:300;font-size:26px;line-height:1.2}
+.row{display:grid;grid-template-columns:auto 1fr 52px;gap:12px;align-items:center;font:15px "IBM Plex Mono",monospace;margin-top:8px}
+.row s{height:18px;background:rgb(184 242 219/.12)}.row s i{display:block;height:100%;background:var(--mint);transition:width .5s}
+.row span:last-child{text-align:right}
+.ket{font:18px "IBM Plex Mono",monospace;white-space:pre}
+.gates{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gates button{width:48px;height:48px;border:1px solid var(--dim);font:600 18px "IBM Plex Mono",monospace}
+.gates button:hover{background:var(--mint);color:var(--ink)}
+.gates button:last-child{width:auto;border:0;font:16px "IBM Plex Sans",sans-serif;padding-inline:10px}
+
+/* questions: a tile in the course's colour */
+.check{background:var(--tile);color:var(--ink);padding:32px;margin-top:64px}
+.check+.check{margin-top:16px}
+.check>span{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.check p{font-size:21px;line-height:1.4;margin:8px 0 20px!important;max-width:36em}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:13px 16px;border:2px solid var(--ink)}
+.opts button:hover{background:rgb(255 255 255/.45)}
+.opts .yes{background:var(--ink)!important;color:var(--mint)}
+.opts .no{border-style:dashed;text-decoration:line-through}
+.fill{display:flex;flex-wrap:wrap;gap:8px}
+.fill input{font:18px "IBM Plex Mono",monospace;width:160px;padding:11px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.fill button{padding:12px 20px;background:var(--ink);color:var(--mint);font-weight:600}
+.said{min-height:28px;margin-top:12px;font-weight:600}
+
+.next{background:var(--green);color:var(--glow)}
+.next .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center;padding-block:52px}
+.next h2{font-size:clamp(28px,3.8vw,46px)}
+.next p{color:var(--dim)}
+.next .back{font-size:15px;display:inline-block;margin-top:16px}
+.go{display:inline-flex;gap:28px;align-items:center;min-height:54px;padding:12px 22px;background:var(--cta);color:var(--ink);font-weight:600;text-decoration:none}
+@media(max-width:860px){header nav{display:none}.cols,[data-lay=top] .cols{grid-template-columns:minmax(0,1fr);gap:0}.down,.toc{display:none!important}[data-lay=side] .across{display:block}[data-lay=side] .band .top{padding-bottom:32px}.top{padding-block:28px 28px}.read{padding-top:36px}.try{grid-template-columns:1fr;padding:20px}.check{padding:22px 18px}}
+@media(max-width:560px){.top{grid-template-columns:1fr}.n{order:-1;font-size:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="site"></div>
+<script>
+const $=id=>document.getElementById(id),site=$("site"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const win=(name,code)=>`<div class="win"><div><span>${name}</span><button data-copy>Copy</button></div><pre>${code}</pre></div>`;
+const lessons={
+intro:{course:"Intro",tile:"mint",at:7,titles:["Bits: what a normal computer stores", "The only maths you need: probability and squares", "What is a qubit?", "Superposition", "Measurement", "Gates: changing a qubit", "Interference: why superposition isn't a hidden coin", "Two qubits", "The CNOT gate: one qubit controls another", "Entanglement"],
+ html:`<p class="lead">This is the lesson where quantum computing stops looking like coin flipping.</p>
+<h2 id="s1">H twice</h2><p>Start with |0⟩ and apply H twice. We'll use the rule from lesson 6:</p>
+<pre class="sum">new a = 0.707 × (a + b)
+new b = 0.707 × (a − b)</pre>
+<p><strong>First H</strong>, on a = 1, b = 0:</p>
+<pre class="sum">a = 0.707 × (1 + 0) = 0.707
+b = 0.707 × (1 − 0) = 0.707</pre>
+<p>That's |+⟩, a 50/50 state. <strong>Second H</strong>, on a = 0.707, b = 0.707:</p>
+<pre class="sum">a = 0.707 × (0.707 + 0.707) ≈ <b>1</b>
+b = 0.707 × (0.707 − 0.707) = <b>0</b></pre>
+<p>Back to |0⟩. Measure now and you get <strong>0, every time</strong>.</p>
+<section class="try" aria-label="Try it"><svg id="ball" viewBox="-150 -148 300 288"></svg><div><h3>Press H twice. Where does the point end up?</h3><p class="ket" id="ket" style="margin:0 0 14px"></p><div id="rows"></div><div class="gates"><button>X</button><button>H</button><button>Z</button><button>Reset</button></div></div></section>
+<h2 id="s2">Why a hidden coin can't do this</h2><p>Suppose the first H really just flipped a hidden coin, so the qubit was secretly |0⟩ or secretly |1⟩, half the time each. Then the second H would act on one of those:</p>
+<ul><li>secretly |0⟩: H gives |+⟩, measuring gives 0 or 1, 50/50</li><li>secretly |1⟩: H gives |−⟩, measuring gives 0 or 1, 50/50</li></ul>
+<p>Either way: 50/50. But real qubits give 0 every time. So the qubit was <strong>not</strong> secretly 0 or 1 after the first H. Both amplitudes were really there and took part in the second step.</p>
+<h2 id="s3">What happened: interference</h2><p>Look at the line for b again: 0.707 − 0.707 = 0. Two amplitudes met and <strong>cancelled out</strong>. For a, they <strong>added up</strong> to 1.</p>
+<p>This adding and cancelling of amplitudes is called <mark>interference</mark>. The word comes from waves: two water waves can add up to a bigger wave or cancel into flat water.</p>
+<p class="big">Set up a circuit so the wrong answers cancel and the right answers add up. That's the core trick of quantum computing.</p>`,
+ toc:["H twice","Why a hidden coin can't do this","What happened: interference"],
+ ask:[{q:"Start with |1⟩, apply H twice, then measure. What do you get?",o:["Always 0","Always 1","0 or 1, 50/50"],a:"Always 1"},{q:"After H twice on |0⟩, why is the chance of reading 1 zero?",o:["The amplitudes cancel","The qubit was secretly 0","Measuring changes the gate"],a:"The amplitudes cancel"}]},
+qiskit:{course:"Qiskit",tile:"coral",at:3,titles:["From paper to code", "Installing Python and Qiskit", "Building the Bell state", "Measuring and counting", "Predict, then run"],
+ html:`<p class="lead">Time to write the circuit from lesson 1. In your <code>quantum</code> folder, create a file called <code>bell.py</code> with any text editor and put this in it:</p>
+${win("bell.py",`<i>from</i> qiskit <i>import</i> QuantumCircuit
+<i>from</i> qiskit.quantum_info <i>import</i> Statevector
+
+qc = <u>QuantumCircuit</u>(2)
+qc.<u>h</u>(1)
+qc.<u>cx</u>(1, 0)
+
+<u>print</u>(qc)
+<u>print</u>(<u>Statevector</u>(qc))`)}
+<p>Run it from the terminal (with the virtual environment active):</p>${win("Terminal","python bell.py")}
+<h2 id="s1">Line by line</h2><ul><li><code>qc = QuantumCircuit(2)</code> makes a circuit with <strong>2 qubits</strong>, both starting as |0⟩.</li><li><code>qc.h(1)</code> adds an <strong>H gate on qubit 1</strong>. The number in the brackets says which qubit.</li><li><code>qc.cx(1, 0)</code> adds a <mark>CNOT</mark>. The first number is the <strong>control</strong>, the second the <strong>target</strong>.</li></ul>
+<h2 id="s2">The amplitudes</h2><p>The last line prints four numbers, one per pattern:</p>
+<pre class="sum">|00⟩: <b>0.707</b>
+|01⟩: 0
+|10⟩: 0
+|11⟩: <b>0.707</b></pre>
+<p>That's 0.707|00⟩ + 0.707|11⟩, the Bell state, worked out for you.</p>
+<div class="note"><b>What this hides</b><code>Statevector</code> shows you the amplitudes because it's a simulation. A real quantum computer can't do this: measuring only ever gives you a pattern.</div>`,
+ toc:["Line by line","The amplitudes"],
+ ask:[{q:"Which gate puts qubit 1 into superposition? Fill in the missing part: qc.___(1)",a:"h"},{q:"In qc.cx(1, 0), which qubit is the control? (Type a number.)",a:"1"}]}};
+
+const S={lay:"side",wide:"off",lesson:"intro",mode:"light"};
+const query=new URLSearchParams(location.search);for(const k in S)if(query.has(k))S[k]=query.get(k);
+let solved=new Set();
+const wire=(L,cls)=>`<nav class="${cls}" aria-label="Lessons"><ol>${L.titles.map((t,i)=>`<li class="${i+1<L.at?"done":i+1===L.at?"now":""}"><a href="#" title="${t}"${i+1===L.at?' aria-current="page"':""}><span class="g">${i+1}</span>${cls==="down"?`<span>${t}</span>`:""}</a></li>`).join("")}</ol></nav>`;
+function draw(){const L=lessons[S.lesson];solved=new Set();
+ site.className=S.mode;site.dataset.lay=S.lay;site.dataset.wide=S.wide;site.style.setProperty("--tile",`var(--${L.tile})`);
+ site.innerHTML=`<header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+<main><section class="band"><div class="wrap"><p class="crumb"><a href="#">Courses</a> / ${L.course}</p><div class="top"><div><h1>${L.titles[L.at-1]}</h1><p>Lesson ${L.at} of ${L.titles.length}, ${L.ask.length} questions at the end</p></div><div class="n" aria-hidden="true">${String(L.at).padStart(2,"0")}</div></div>${wire(L,"across")}</div></section>
+<div class="wrap cols">${wire(L,"down")}<article class="read">${L.html}${L.ask.map((q,i)=>`<section class="check" data-i="${i}"><span>Question ${i+1} of ${L.ask.length}</span><p>${q.q}</p>${q.o?`<div class="opts">${q.o.map(o=>`<button>${o}</button>`).join("")}</div>`:`<form class="fill"><input aria-label="Your answer" autocomplete="off"><button>Check answer</button></form>`}<div class="said" role="status"></div></section>`).join("")}</article>
+<aside class="toc"><div><b>On this page</b>${L.toc.map((t,i)=>`<a href="#s${i+1}">${t}</a>`).join("")}</div></aside></div>
+<section class="next"><div class="wrap"><div><p>Next, lesson ${L.at+1}</p><h2>${L.titles[L.at]}</h2><a class="back" href="#">← ${L.titles[L.at-2]}</a></div><a class="go" href="#">Keep going <span aria-hidden="true">→</span></a></div></section></main>`;
+ $("bar").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));
+ if($("ball")){v=[0,0,1];ball()}}
+function answer(sec,ok){sec.querySelector(".said").textContent=ok?"✓ Correct":"Not quite, try again";if(ok){solved.add(sec.dataset.i);if(solved.size===lessons[S.lesson].ask.length){document.querySelectorAll(".now").forEach(e=>e.classList.add("done"));sec.querySelector(".said").textContent="✓ Correct. Lesson done, its gate on the wire is filled in."}}}
+site.onclick=async e=>{const t=e.target,b=t.closest("button"),a=t.closest('a[href="#"]');if(a)return e.preventDefault();if(!b)return;
+ const L=lessons[S.lesson],sec=b.closest(".check");
+ if(b.closest(".opts")){const ok=b.textContent===L.ask[sec.dataset.i].a;b.className=ok?"yes":"no";answer(sec,ok)}
+ else if(b.closest(".gates"))gate(b.textContent);
+ else if("copy" in b.dataset){try{await navigator.clipboard.writeText(b.closest(".win").querySelector("pre").textContent);b.textContent="Copied ✓"}catch{b.textContent="Can't copy here"}setTimeout(()=>b.textContent="Copy",1500)}};
+site.onsubmit=e=>{e.preventDefault();const sec=e.target.closest(".check");answer(sec,e.target.querySelector("input").value.trim().toLowerCase()===lessons[S.lesson].ask[sec.dataset.i].a)};
+/* the qubit, seen from the front */
+let v=[0,0,1],to=null,anim;const R=112,r=Math.SQRT1_2,fmt=x=>(Math.abs(x)<.0005?0:x).toFixed(3).replace("-","−");
+const axes={X:[1,0,0],H:[r,0,r],Z:[0,0,1]};
+const rot=(p,k,t)=>{const c=Math.cos(t),s=Math.sin(t),d=p[0]*k[0]+p[1]*k[1]+p[2]*k[2],x=[k[1]*p[2]-k[2]*p[1],k[2]*p[0]-k[0]*p[2],k[0]*p[1]-k[1]*p[0]];return p.map((q,i)=>q*c+x[i]*s+k[i]*d*(1-c))};
+function ball(){const x=v[0]*R,y=-v[2]*R,e=to||v,th=Math.acos(Math.max(-1,Math.min(1,e[2]))),a=Math.cos(th/2),b=Math.sin(th/2)*(e[0]<-1e-6?-1:1);
+ $("ball").innerHTML=`<circle r="${R}" fill="rgb(184 242 219/.07)"/><ellipse rx="${R}" ry="28" stroke-dasharray="4 5" opacity=".5"/><path d="M0 ${-R}V${R}" opacity=".5"/><text y="${-R-23}">|0⟩</text><text y="${R+18}">|1⟩</text><text x="${R+24}">|+⟩</text><text x="${-R-24}">|−⟩</text><line x2="${x}" y2="${y}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="12" style="fill:var(--cta);stroke:var(--glow)"/>`;
+ $("ket").textContent=`${fmt(a)}|0⟩ ${b<-.0005?"−":"+"} ${fmt(Math.abs(b))}|1⟩`;
+ if(!$("rows").children.length)$("rows").innerHTML=[0,1].map(i=>`<div class="row"><span>read ${i}</span><s><i></i></s><span></span></div>`).join("");
+ [a*a,b*b].forEach((p,i)=>{const w=$("rows").children[i];w.querySelector("i").style.width=p*100+"%";w.lastChild.textContent=Math.round(p*100)+"%"})}
+function gate(g){cancelAnimationFrame(anim);if(to)v=to;to=null;if(g==="Reset"){v=[0,0,1];return ball()}
+ const from=v,end=rot(v,axes[g],Math.PI);if(still){v=end;return ball()}to=end;let t0=0;
+ const step=n=>{if(!$("ball"))return;t0||=n;const u=Math.min(1,(n-t0)/650);v=rot(from,axes[g],Math.PI*(1-(1-u)**3));if(u===1){v=end;to=null}ball();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+$("bar").innerHTML=[["lay","Lessons",{side:"Wire down the side",top:"Wire along the top"}],["wide","Widgets and code",{off:"As wide as the text",on:"Wider"}],["lesson","Lesson",{intro:"Intro 7",qiskit:"Qiskit 3"}],["mode","Mode",{light:"Light",dark:"Dark"}]].map(([k,l,o])=>`<div><b>${l}</b>${Object.entries(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
+$("bar").onclick=e=>{const b=e.target.closest("button");if(b){to=null;cancelAnimationFrame(anim);S[b.dataset.k]=b.dataset.v;draw()}};
+draw();
+</script>
+</body>
+</html>

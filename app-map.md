@@ -23,7 +23,7 @@ What each page and UI part is called, and where it lives. Use these names when a
 |---|---|---|
 | `/` | Openings (three that take turns every 30s, with tabs and Pause: "One dot at a time" = live double slit, "Colder than space" = cooling machine drawing, "Until you look" = 0/1 cells to measure), course tiles (looks in `looks`), coral playground band, "Read around it" (lead story + two, `stories`, drawn by `Story`) | `app/page.tsx`, `app/ui/openings.tsx` (dots math in `lib/slits.ts`), drawings in `app/ui/home-art.tsx` |
 | `/courses` | One long circuit. Opening (deep green, coral start/continue button, jump links, \|0⟩ where the wire begins), one colour band per course (colour and drawing in `looks`; number, headline, "You need", start/continue/certificate button on the left, the wire with every lesson as a gate on the right), dashed "Coming later" end. Finished lessons fill in, "You are here" marks the next one (`nextUp`); text in `courseInfo`/`upcoming` | `app/courses/page.tsx`, `content/courses.ts`, `lib/path.ts` |
-| `/courses/<course>/<n>` | Breadcrumb ("Courses / Intro / Lesson 2 of 10"), lesson sidebar (17rem, full-size text, numbered titles, ✓ ticks, sticky), lesson body, prev/next buttons with lesson titles | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
+| `/courses/<course>/<n>` | Band in the course's colour (`tile` in `courseInfo`) with title and pixel lesson number; the course's wire down the side with every lesson as a gate (along the band on narrow screens, numbers only), finished ones filled in; lesson body; deep green "Next" band | `app/courses/[course]/[page]/page.tsx`, content in `content/<course>/<n>.mdx` |
 | `/courses/<course>/certificate` | Claim certificate | `app/courses/[course]/certificate/page.tsx` |
 | `/certificates/<id>` | Shareable certificate, copy-link button | `app/certificates/[id]/page.tsx`, `app/ui/copy-link.tsx` |
 | `/articles` | Big title, area buttons (All, Basics, Hardware, Research), the first article as one big story with moving waves (`BigStory`), the rest three in a row (`Story`) | `app/articles/page.tsx`, `app/ui/article-list.tsx`, list in `lib/articles.ts` |
@@ -40,10 +40,11 @@ What each page and UI part is called, and where it lives. Use these names when a
 | Question pixels | One square per question, filled when solved; on the home page tiles | `app/ui/section.tsx` (`QuestionPixels`) |
 | Build-up (`<BuildUp>`) | A drawing that builds itself up once when it scrolls into view | `app/ui/build-up.tsx`, `build-up` in `app/globals.css` |
 | Story | An article as a link: picture, area, headline. The area picks the colour (`areaTile`), the slug the drawing (`art`); home page, `/articles`, "Keep reading" | `app/ui/story.tsx`, drawings in `app/ui/home-art.tsx` |
-| Lesson tick | ✓ in the sidebar when all a lesson's questions are solved | `app/ui/section.tsx` (`LessonTick`) |
-| Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only; the whole sphere with S/T is `<BlochSphere>` (playground) | `app/ui/qubit.tsx`, math in `lib/bloch.ts` |
+| Lesson gate | A lesson as a gate on the wire, filled in when all its questions are solved | `app/ui/section.tsx` (`Gate`, `MyGate`) |
+| Code window | Dark box with title bar and Copy, for ```python / ```bash blocks, the playground and lesson circuits | `app/ui/code-window.tsx` |
+| Bloch sphere (`<Qubit>`) | One qubit, drag the point, gate buttons, amplitude/probability table with bars. Front circle only; the whole sphere with S/T is `<BlochSphere>` (playground) | `app/ui/qubit.tsx`, turning in `app/ui/use-turn.ts`, math in `lib/bloch.ts` |
 | Circuit playground (`<Circuit>`) | Place H/X/CNOT, see every amplitude, "Show as Qiskit code" with Copy (code from `qiskit()` in `lib/sim.ts`). Lessons only; the playground has `<Workbench>` | `app/ui/circuit.tsx` |
-| Question (`<Question>`) | Multiple choice or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
+| Question (`<Question>`) | Tile in the course's colour. Multiple choice (one click answers) or fill in the blank, checked on the server | `app/ui/question.tsx`, check in `app/actions.ts` + `lib/check.ts` |
 | Button | shadcn button and its variants (`cta` = coral call to action) | `components/ui/button.tsx` |
 | MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is mint only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
 

@@ -25,6 +25,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
   - Why the code blocks are narrower (Lennart, 2026-12-20): text and code both get `max-w-[65ch]`, but `ch` is the width of a "0" in the element's own font. Code is mono at `text-sm`, so its 65ch comes out narrower than the text's. The `##` line has no max width, so it runs full width. PR 2 fix: one width on the column, not `ch` on each element
 - Breadcrumb: "intro" lowercase vs "Intro" on tiles; "02" means nothing
 - Prev/next show only "Lesson 3 →": show the lesson title
+- Update (2026-12-23): redesigned from `design/mockup/lesson.html` (wire down the side, widgets and code as wide as the text). Code always sits in its own dark window
 - "Loading lesson…" flash makes the footer jump: placeholder the size of the page
 
 ### Playground
