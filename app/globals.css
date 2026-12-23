@@ -178,6 +178,7 @@
 @utility on-tile {
   --foreground: var(--cta-foreground);
   --muted-foreground: var(--cta-foreground);
+  --ring: var(--cta-foreground);
   color: var(--cta-foreground);
 }
 

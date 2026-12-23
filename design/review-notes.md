@@ -34,6 +34,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 - Circuit: start with 2 qubits, "+ qubit" button to add more (limit to settle, simulator does 2-3 now)
 - Keep "Build circuits · Open the playground →" in the footer here (Lennart: a random fact wouldn't fit)
 - Cut for now (2026-12-20): S/T gates and a measure step in the circuit (sphere has X H Z S T, circuit only H X Z CNOT)
+- Update (2026-12-23): redesigned as `design/mockup/playground.html`, both on one page, sphere on mint. Measuring is in (200 times, on the whole circuit)
 - "Show as Qiskit code" under the circuit: done (PR #37). Cut for now (2026-12-20): share a circuit by link; click a circuit qubit to see it on the sphere
 
 ### Glossary
