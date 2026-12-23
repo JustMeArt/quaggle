@@ -1,10 +1,11 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { and, eq } from "drizzle-orm";
-import { courses } from "@/content/courses";
+import { courses, titles } from "@/content/courses";
 import { db } from "@/db";
 import { progress } from "@/db/schema";
 import { auth } from "@/lib/auth";
+import type { Step } from "@/lib/path";
 
 // Server only, and not in app/actions.ts on purpose: every export there becomes a public endpoint.
 
@@ -46,4 +47,14 @@ export async function isCourseComplete(userId: string, course: string) {
   const ids = Object.values(await lessonAnswers(course)).flatMap(Object.keys);
   const solved = await solvedIds(userId, course);
   return ids.length > 0 && ids.every((id) => solved.has(id));
+}
+
+// A course's lessons in order; `mine` adds the visitor's solved questions
+export async function courseSteps(course: string, mine: boolean): Promise<Step[]> {
+  const answers = await lessonAnswers(course);
+  const solved = mine ? await mySolved(course) : new Set<string>();
+  return courses[course].map((page) => {
+    const ids = Object.keys(answers[page]);
+    return { course, page, title: titles[course][page], total: ids.length, solved: ids.filter((id) => solved.has(id)).length };
+  });
 }

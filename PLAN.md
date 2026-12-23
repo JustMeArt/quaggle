@@ -53,6 +53,8 @@ Courses pause until I've caught up with them myself. The site grows around them 
     - What should an example do for someone who looks a term up, and how long may it be? Goal from the review: real help per term, bottom-up, more than one example
     - Then go through the drafts. Look closely at Complex number (uses `i`, which no lesson explains), Matrix (long) and Phase oracle (dense). Do the 24 Intro examples need the same?
 
+22. [x] The last pages with the old look (2026-12-23): certificate (its own double-slit dots, print), get certificate, 404, search. Mockup in `design/mockup/rest.html`
+
 Noted, not now (2026-12-19, after the footer PR):
 - I go through every link on the resources page myself and filter/check them.
 

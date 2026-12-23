@@ -218,6 +218,13 @@
   }
 }
 
+/* a certificate prints on its own sheet, colours included; other pages keep the normal paper */
+@utility certificate-page {
+  @media print { page: certificate; background: none; }
+}
+@utility print-color-exact { print-color-adjust: exact; }
+@page certificate { size: A4 landscape; margin: 0; }
+
 /* native parts (scrollbars, form controls) follow light/dark too */
 :root { color-scheme: light dark; }
 

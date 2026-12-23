@@ -3,9 +3,9 @@ import Link from "next/link";
 import { BuildUp } from "@/app/ui/build-up";
 import { Bars, CircuitArt, Code, kickback } from "@/app/ui/home-art";
 import { buttonVariants } from "@/components/ui/button";
-import { courseInfo, courseName, courses, courseTile, titles, upcoming } from "@/content/courses";
+import { courseInfo, courseName, courses, courseTile, upcoming } from "@/content/courses";
 import { isDone, nextUp, type Step } from "@/lib/path";
-import { lessonAnswers, mySolved } from "@/lib/progress";
+import { courseSteps } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Courses" };
@@ -30,17 +30,7 @@ const href = (s: Step) => `/courses/${s.course}/${s.page}`;
 
 // every lesson in order; `mine` adds the visitor's solved questions
 async function loadSteps(mine: boolean) {
-  const perCourse = await Promise.all(
-    Object.entries(courses).map(async ([course, pages]): Promise<Step[]> => {
-      const answers = await lessonAnswers(course);
-      const solved = mine ? await mySolved(course) : new Set<string>();
-      return pages.map((page) => {
-        const ids = Object.keys(answers[page]);
-        return { course, page, title: titles[course][page], total: ids.length, solved: ids.filter((id) => solved.has(id)).length };
-      });
-    }),
-  );
-  return perCourse.flat();
+  return (await Promise.all(Object.keys(courses).map((course) => courseSteps(course, mine)))).flat();
 }
 
 // Shows its part as for a new visitor at once (static), then streams in the visitor's own version
