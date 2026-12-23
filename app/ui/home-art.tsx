@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-// The drawings on the home and courses pages: dark lines on a flat colour, all in currentColor. Decoration, so hidden from screen readers.
+// The drawings on the home, courses and article pages: dark lines on a flat colour, all in currentColor. Decoration, so hidden from screen readers.
 
 // the part's place in line when a drawing builds itself up (<BuildUp>)
 const nth = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -49,37 +49,106 @@ export function CircuitArt({ wires, gates, fill }: { wires: number; gates: Gate[
   );
 }
 
-// article pictures
+// article pictures, all 400 x 210; in a taller or wider box they fill it and get cropped
+const Art = ({ children }: { children: ReactNode }) => (
+  <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" className="block aspect-[400/210] w-full fill-none stroke-current" strokeWidth={1.6} aria-hidden>{children}</svg>
+);
+const ink = "fill-current";
+
+// two sources, their rings crossing; inside `ripples` (globals.css) the rings move outwards
 export function Waves() {
   return (
-    <svg viewBox="0 0 800 420" className="block w-full fill-none stroke-current" strokeWidth={2.2} aria-hidden>
-      {[270, 530].map((x) => (
+    <Art>
+      {[135, 265].map((x) => (
         <g key={x}>
-          {Array.from({ length: 26 }, (_, i) => <circle key={i} cx={x} cy={210} r={14 + i * 22} />)}
-          <circle cx={x} cy={210} r={9} className="fill-current" />
+          {Array.from({ length: 27 }, (_, i) => <circle key={i} cx={x} cy={105} r={7 + i * 11} style={{ "--r": `${7 + i * 11}px` } as CSSProperties} />)}
+          <circle cx={x} cy={105} r={5} className={ink} />
         </g>
       ))}
-    </svg>
+    </Art>
+  );
+}
+
+// the same qubit four ways: sphere, arrow, coin, two bars
+export function Ways() {
+  return (
+    <Art>
+      <circle cx={62} cy={105} r={36} />
+      <ellipse cx={62} cy={105} rx={36} ry={11} strokeDasharray="4 4" />
+      <path d="M62 105L82 80" strokeWidth={3} />
+      <circle cx={82} cy={80} r={5} className={ink} />
+      <path d="M118 141h72M124 147V69" />
+      <path d="M124 141L171 88M171 88l-3 13M171 88l-13 4" strokeWidth={3} />
+      <path d="M182 141A58 58 0 0 0 124 83" strokeDasharray="4 4" />
+      <ellipse cx={244} cy={105} rx={22} ry={36} />
+      <path d="M252 71.5c14 8 14 59 0 67M244 69h8M244 141h8" />
+      <path d="M244 92v26" strokeWidth={3} />
+      <path d="M302 141h72" />
+      <path d="M312 141V95h20v46zM344 141V73h20v68z" className={ink} />
+    </Art>
   );
 }
 
 // many physical qubits, one of them off
 export function Grid() {
   return (
-    <svg viewBox="0 0 400 190" className="block w-full fill-none stroke-current" strokeWidth={2} aria-hidden>
+    <Art>
       {Array.from({ length: 55 }, (_, i) => {
         const x = i % 11, y = Math.floor(i / 11), odd = x === 7 && y === 2;
-        return <rect key={i} x={26 + x * 32} y={20 + y * 31} width={26} height={26} className={(x + y) % 2 ? "fill-current" : undefined} transform={odd ? "rotate(20 263 95)" : undefined} />;
+        return <rect key={i} x={26 + x * 32} y={30 + y * 31} width={26} height={26} className={(x + y) % 2 ? ink : undefined} transform={odd ? "rotate(20 263 105)" : undefined} />;
       })}
-    </svg>
+    </Art>
+  );
+}
+
+// a Bell state counted on a simulator (only 00 and 11) and on a real chip (some 01 and 10 too)
+export function Bench() {
+  return (
+    <Art>
+      <path d="M200 0V210" strokeDasharray="5 5" />
+      {[[41, 110, 0, 0, 110], [241, 96, 17, 11, 88]].map(([x, ...heights]) => (
+        <g key={x}>
+          <path d={`M${x - 10} 165h140`} />
+          {heights.map((h, i) => <rect key={i} x={x + i * 32} y={165 - h} width={22} height={h} className={ink} />)}
+        </g>
+      ))}
+    </Art>
+  );
+}
+
+// superconducting circuit, ions in a trap, atoms in a grid, photons at a beam splitter
+export function Kinds() {
+  return (
+    <Art>
+      <path d="M53 69h18v27h27v18H71v27H53v-27H26V96h27z" />
+      <path d="M55 99h14v12H55z" className={ink} />
+      <path d="M118 80h72M118 130h72" />
+      {Array.from({ length: 5 }, (_, i) => <circle key={i} cx={126 + i * 14} cy={105} r={4} className={ink} />)}
+      {Array.from({ length: 16 }, (_, i) => <circle key={i} cx={215 + (i % 4) * 20} cy={75 + Math.floor(i / 4) * 20} r={6} className={i % 3 ? ink : undefined} />)}
+      <path d="M300 105h36l36-34M336 105l36 34M336 80v50" />
+      <circle cx={314} cy={105} r={5} className={ink} />
+      <circle cx={358} cy={84} r={5} className={ink} />
+    </Art>
+  );
+}
+
+// how far things are: steps taken, the point we're at, steps still open
+export function Steps() {
+  return (
+    <Art>
+      <path d="M10 180h380M240 108v72" />
+      <path d="M20 180h60v-28h60v-28h60v-28h40" strokeWidth={3} />
+      <path d="M240 96h20V68h60V40h70" strokeWidth={3} strokeDasharray="7 7" />
+      <circle cx={240} cy={96} r={8} className={ink} />
+    </Art>
   );
 }
 
 export function Paper() {
   return (
-    <svg viewBox="0 0 400 190" className="block w-full stroke-current" aria-hidden>
-      <rect x={106} y={22} width={188} height={180} className="fill-white" strokeWidth={2} />
-      {[90, 140, 130, 140, 70, 140, 120, 140, 60].map((w, i) => <path key={i} d={`M130 ${46 + i * 14}h${w}`} strokeWidth={i === 3 ? 11 : 3} />)}
-    </svg>
+    <Art>
+      <rect x={106} y={24} width={188} height={200} className="fill-white" />
+      {[90, 140, 130, 140, 70, 140, 120, 140, 60, 140, 130].map((w, i) => <path key={i} d={`M130 ${48 + i * 15}h${w}`} strokeWidth={i === 3 ? 11 : 3} />)}
+    </Art>
   );
 }

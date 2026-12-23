@@ -45,6 +45,7 @@ Running list from the design review. Sorted into PRs in part 3. All 8 PRs merged
 
 ### Articles index
 - Looks solid. Add a date (and reading time) per article once written; some styling later
+- Update (2026-12-23): big story first, a drawing per article, area colours (Basics mint, Hardware coral, Research pale), from `design/mockup/articles.html`. Date and reading time still to come with the first written article
 
 ### Resources
 - Bug: "Caltech Ph219" label but the link goes to ph229

@@ -1,6 +1,9 @@
 // The articles, in reading order. Each slug has a page at app/articles/(article)/<slug>/page.mdx.
-// draft: still a placeholder, shown as "coming soon" on the index.
-export const articles: { slug: string; title: string; area: string; about: string; draft?: boolean }[] = [
+// The page is only the text: title, area and picture come from here (<ArticleFrame>, drawings in app/ui/story.tsx), so no "# " line in it.
+// draft: nothing written yet, the frame says so and the lists show "Coming soon".
+export type Article = { slug: string; title: string; area: "Basics" | "Hardware" | "Research"; about: string; draft?: boolean };
+
+export const articles: Article[] = [
   { slug: "what-is-a-quantum-computer", title: "What is a quantum computer?", area: "Basics", about: "What it is, what it isn't, and what it's good for.", draft: true },
   { slug: "picturing-a-qubit", title: "Ways to picture a qubit", area: "Basics", about: "Amplitudes, the Bloch sphere, arrows and coins: what each picture shows and hides.", draft: true },
   { slug: "physical-vs-logical-qubits", title: "Physical vs logical qubits", area: "Hardware", about: "Why it takes many noisy qubits to make one reliable one.", draft: true },

@@ -1,8 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { Bars, bigCircuit, CircuitArt, Code, Grid, kickback, Paper, Waves } from "@/app/ui/home-art";
+import { Bars, bigCircuit, CircuitArt, Code, kickback } from "@/app/ui/home-art";
 import { Openings } from "@/app/ui/openings";
 import { QuestionPixels } from "@/app/ui/section";
+import { Story } from "@/app/ui/story";
 import { buttonVariants } from "@/components/ui/button";
 import { courseInfo, courseName, courses } from "@/content/courses";
 import { articles } from "@/lib/articles";
@@ -19,14 +20,7 @@ const looks: Record<string, { className: string; art: ReactNode }> = {
 };
 
 // the lead story, then two next to it
-const stories = [
-  { slug: "what-is-a-quantum-computer", className: "bg-mint", art: <Waves /> },
-  { slug: "physical-vs-logical-qubits", className: "bg-coral", art: <Grid /> },
-  { slug: "how-to-read-a-quantum-paper", className: "bg-pale", art: <Paper /> },
-].flatMap((story) => {
-  const article = articles.find((a) => a.slug === story.slug);
-  return article ? [{ ...story, ...article }] : [];
-});
+const stories = ["what-is-a-quantum-computer", "physical-vs-logical-qubits", "how-to-read-a-quantum-paper"].flatMap((slug) => articles.find((a) => a.slug === slug) ?? []);
 
 const Intro = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="grid items-end gap-x-12 gap-y-4 pt-16 pb-10 sm:pt-24 sm:pb-12 md:grid-cols-[1.3fr_1fr]">
@@ -93,26 +87,12 @@ export default function Home() {
           The bigger picture, outside the courses. <Link href="/articles" className="text-link underline underline-offset-4">All articles</Link>
         </Intro>
         <div className="grid gap-8 pb-16 sm:pb-28 md:grid-cols-[2fr_1fr]">
-          {lead && <Story {...lead} lead />}
+          {lead && <Story article={lead} big />}
           <div className="grid content-start gap-8">
-            {side.map((story) => <Story key={story.slug} {...story} />)}
+            {side.map((story) => <Story key={story.slug} article={story} />)}
           </div>
         </div>
       </section>
     </main>
-  );
-}
-
-function Story({ slug, title, about, area, draft, art, className, lead = false }: (typeof stories)[number] & { lead?: boolean }) {
-  return (
-    <Link href={`/articles/${slug}`} className="group block">
-      <div className={cn("on-tile mb-4 overflow-hidden", className)}>{art}</div>
-      <p className="mb-2 flex gap-4 text-sm">
-        <span className="font-semibold">{area}</span>
-        {draft && <span className="text-muted-foreground">Coming soon</span>}
-      </p>
-      <h3 className={cn("text-balance group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4", lead ? "text-3xl leading-tight font-light sm:text-4xl" : "text-xl leading-snug")}>{title}</h3>
-      {lead && <p className="mt-3 max-w-[56ch] text-muted-foreground">{about}</p>}
-    </Link>
   );
 }

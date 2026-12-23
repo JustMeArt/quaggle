@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quaggle articles</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* articles: every one has a picture, and the area picks its colour (Basics mint, Hardware coral, Research pale) */
+#site{--page:#f8fcfa;--text:#0b2e29;--soft:#46645d;--line:#cbdfd8;--box:#e4f1ec;--ink:#0b2e29;--green:#0b3a33;--glow:#b8f2db;--mint:#a3ead0;--coral:#ff8f76;--pale:#dff4ec;
+ background:var(--page);color:var(--text);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+#site[data-mode=dark]{--page:#071c19;--text:#e0f3ec;--soft:#9fbfb5;--line:#1f4740;--box:#143731}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:300;line-height:1.12;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1152px;margin:0 auto;padding-inline:16px}
+.Basics{--tile:var(--mint)}.Hardware{--tile:var(--coral)}.Research{--tile:var(--pale)}
+
+#bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:14px/1.2 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 24px;padding:10px 16px}
+#bar div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#bar b{font-weight:400;color:#aaa;margin-right:6px}
+#bar button{padding:7px 11px;border:1px solid #555}
+#bar button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+header{background:var(--green);color:var(--glow)}
+header .wrap{display:flex;gap:28px;align-items:center;min-height:56px}
+header nav{display:flex;gap:22px;font-size:14px}
+.logo{font:22px Silkscreen,monospace;margin-right:12px}
+
+/* pictures */
+.pic{display:block;background:var(--tile);color:var(--ink);overflow:hidden}
+.pic svg{display:block;width:100%;aspect-ratio:400/210;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pic .f{fill:currentColor}
+.card:hover .pic svg{transform:scale(1.035)}
+
+.top{padding-block:72px 40px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(44px,6.4vw,80px)}
+.top p{font-size:18px;color:var(--soft);max-width:40ch;margin-top:16px}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{padding:9px 16px;border:1px solid var(--line);min-height:44px}
+.areas button:hover{border-color:currentColor}
+.areas button[aria-pressed=true]{background:var(--tile,var(--text));color:var(--ink);border-color:transparent;font-weight:600}
+.areas .all[aria-pressed=true]{color:var(--page)}
+
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:16px 0 8px;color:var(--soft)}
+.meta b{font-weight:600;color:var(--text)}
+.card{display:block}
+.card h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:0}
+.card p.about{color:var(--soft);margin-top:8px;max-width:52ch}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* front page: the lead story over the full width, then the rest three in a row */
+.lead{display:grid;grid-template-columns:1.75fr 1fr;color:var(--ink);background:var(--tile);margin-bottom:56px}
+.lead .pic svg{height:100%;min-height:400px;aspect-ratio:auto}
+.lead .txt{padding:32px;display:flex;flex-direction:column}
+.lead .meta,.lead .meta b,.lead p.about{color:var(--ink)}
+.lead .meta{margin:0}
+.lead h3{font-size:clamp(32px,3.7vw,46px);font-weight:300;line-height:1.12;letter-spacing:-.02em;margin-top:auto;padding-top:48px}
+.lead p.about{font-size:18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px;padding-bottom:112px}
+
+/* by area: one block per area */
+.area{border-top:1px solid var(--text);padding-block:28px 88px;display:grid;grid-template-columns:1fr 3fr;gap:24px 40px}
+.area h2{font-size:36px}
+.area .meta b{display:none}
+.area>div>p{color:var(--soft);margin-top:10px;max-width:26ch}
+.area .row{display:grid;gap:40px 24px;grid-template-columns:repeat(var(--n),1fr)}
+
+/* one article */
+.head{background:var(--tile);color:var(--ink)}
+.head .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:32px 56px;align-items:end;padding-top:28px}
+.crumb{grid-column:1/-1;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.crumb a{text-decoration:underline;text-underline-offset:4px}
+.head h1{font-size:clamp(40px,5.6vw,72px)}
+.head .txt{padding-block:40px 56px}
+.head .txt>p{font-size:20px;margin-top:20px;max-width:36ch}
+.head .meta,.head .meta b{color:var(--ink);font-size:15px}
+.head .meta{margin:28px 0 0}
+.head .pic{align-self:end}
+.head .pic svg{overflow:visible}
+.body{display:grid;grid-template-columns:minmax(0,672px) 1fr;gap:32px;padding-block:56px 96px}
+.read{font-size:17px;line-height:1.7}
+.read>p{margin-bottom:20px}
+.read>p:first-child{font-size:21px;line-height:1.55;margin-bottom:28px}
+.read h2{font-size:32px;margin:52px 0 16px}
+.read mark{background:var(--mint);color:var(--ink);font-weight:600;padding:0 4px}
+.toc{border-left:1px solid var(--line);padding-left:24px;font-size:15px;color:var(--soft)}
+.toc div{position:sticky;top:72px}
+.toc b{display:block;color:var(--text);margin-bottom:8px}
+.toc a{display:block;width:fit-content;padding:4px 6px}
+.toc a.on{background:var(--mint);color:var(--ink)}
+figure{margin:36px 0;background:var(--coral);color:var(--ink);padding:24px}
+figure svg{display:block;width:100%;height:300px;stroke:currentColor;fill:none;stroke-width:1.6}
+figure .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+figure button{border:1px solid currentColor;padding:8px 14px;min-height:44px}
+figure button[aria-pressed=true]{background:var(--ink);color:var(--mint)}
+figcaption{margin-top:18px;line-height:1.5}
+.sample{border:1px dashed var(--soft);color:var(--soft);padding:10px 14px;margin-bottom:28px;font-size:14px;line-height:1.5}
+.soon{font-size:21px;line-height:1.55}
+.go{display:inline-flex;gap:28px;align-items:center;min-height:52px;padding:12px 20px;background:#ff7d61;color:var(--ink);font-weight:600;margin-top:28px}
+.next{padding-bottom:112px}
+.next h2{font-size:clamp(28px,3.6vw,44px);border-top:1px solid var(--text);padding-top:28px;margin-bottom:28px}
+.next .row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:860px){
+ header nav{display:none}.top{padding-top:48px}
+ .lead,.area,.head .wrap,.body{grid-template-columns:1fr}
+ .lead .pic svg{min-height:0;aspect-ratio:400/210}.lead h3{padding-top:20px}.lead .txt{padding:20px}
+ .grid{grid-template-columns:1fr 1fr}.area .row{grid-template-columns:repeat(min(var(--n),2),1fr)}
+ .toc{display:none}.head .txt{padding-block:12px 0}
+}
+@media(max-width:560px){.grid,.area .row,.next .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="site">
+<header><div class="wrap"><a class="logo" href="#">Quaggle</a><nav><a href="#">Courses</a><a href="#">Articles</a><a href="#">Playground</a><a href="#">Glossary</a><a href="#">Resources</a></nav></div></header>
+<main id="main"></main>
+</div>
+<script>
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const ring=(x,i)=>`<circle cx="${x}" cy="105" r="${7+i*11}">${still?"":`<animate attributeName="r" from="${7+i*11}" to="${18+i*11}" dur="2.4s" repeatCount="indefinite"/>`}</circle>`;
+const bars=(x,hs)=>`<path d="M${x-10} 165h140"/>`+hs.map((h,i)=>`<rect class="f" x="${x+i*32}" y="${165-h}" width="22" height="${h}"/>`).join("");
+const P={
+ waves:[135,265].map(x=>range(30,i=>ring(x,i))+`<circle class="f" cx="${x}" cy="105" r="5"/>`).join(""),
+ // four ways to draw the same qubit: sphere, arrow, coin, two bars
+ ways:`<circle cx="62" cy="105" r="36"/><ellipse cx="62" cy="105" rx="36" ry="11" stroke-dasharray="4 4"/><path d="M62 105L82 80" stroke-width="3"/><circle class="f" cx="82" cy="80" r="5"/>
+  <path d="M118 141h72M124 147V69"/><path d="M124 141L171 88M171 88l-3 13M171 88l-13 4" stroke-width="3"/><path d="M182 141A58 58 0 0 0 124 83" stroke-dasharray="4 4"/>
+  <ellipse cx="244" cy="105" rx="22" ry="36"/><path d="M252 71.500c14 8 14 59 0 67M244 69h8M244 141h8"/><path d="M244 92v26" stroke-width="3"/>
+  <path d="M302 141h72"/><rect class="f" x="312" y="95" width="20" height="46"/><rect class="f" x="344" y="73" width="20" height="68"/>`,
+ grid:range(55,i=>{const x=i%11,y=Math.floor(i/11),o=x===7&&y===2;return `<rect ${(x+y)%2?'class="f"':""} x="${26+x*32}" y="${30+y*31}" width="26" height="26" ${o?'transform="rotate(20 263 105)"':""}/>`}),
+ // the same circuit, counted on a simulator and on a real chip
+ noise:`<path d="M200 0V210" stroke-dasharray="5 5"/>`+bars(41,[110,0,0,110])+bars(241,[96,17,11,88]),
+ // superconducting circuit, ions in a trap, atoms in a grid, photons through a beam splitter
+ kinds:`<path d="M53 69h18v27h27v18H71v27H53v-27H26V96h27z"/><path class="f" d="M55 99h14v12H55z"/>
+  <path d="M118 80h72M118 130h72"/>${range(5,i=>`<circle class="f" cx="${126+i*14}" cy="105" r="4"/>`)}
+  ${range(16,i=>`<circle cx="${215+(i%4)*20}" cy="${75+Math.floor(i/4)*20}" r="6" ${i%3?'class="f"':""}/>`)}
+  <path d="M300 105h36l36-34M336 105l36 34M336 80v50" /><circle class="f" cx="314" cy="105" r="5"/><circle class="f" cx="358" cy="84" r="5"/>`,
+ steps:`<path d="M20 180h60v-28h60v-28h60v-28h40" stroke-width="3"/><path d="M240 96h20V68h60V40h70" stroke-width="3" stroke-dasharray="7 7"/><circle class="f" cx="240" cy="96" r="8"/><path d="M240 108v72M10 180h380" />`,
+ paper:`<rect x="106" y="24" width="188" height="200" fill="#fff"/>`+[90,140,130,140,70,140,120,140,60,140,130].map((w,i)=>`<path d="M130 ${48+i*15}h${w}" stroke-width="${i===3?11:3}"/>`).join("")};
+const pic=k=>`<span class="pic"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P[k]}</svg></span>`;
+const A=[
+ ["What is a quantum computer?","Basics","What it is, what it isn't, and what it's good for.","waves"],
+ ["Ways to picture a qubit","Basics","Amplitudes, the Bloch sphere, arrows and coins: what each picture shows and hides.","ways"],
+ ["Physical vs logical qubits","Hardware","Why it takes many noisy qubits to make one reliable one.","grid"],
+ ["Simulator vs real hardware","Hardware","What changes when your circuit leaves your laptop: noise, queues and limits.","noise"],
+ ["Hardware platforms","Hardware","Superconducting circuits, trapped ions, neutral atoms, photons: how qubits are built.","kinds"],
+ ["Where things stand","Research","What quantum computers can do today, dated so it can age honestly.","steps"],
+ ["How to read a quantum paper","Research","A way through a research paper, with a walk through one real one.","paper"]
+].map(([title,area,about,p])=>({title,area,about,p}));
+const AREA={Basics:"A good first read, before any course.",Hardware:"The machines, and why they make mistakes.",Research:"What people are working on now."};
+const S={page:"list",lay:"front",state:"now",mode:"light"};
+const query=new URLSearchParams(location.search);for(const k in S)if(query.has(k))S[k]=query.get(k);
+let only="All",d=3;
+const meta=a=>`<div class="meta"><b>${a.area}</b><span>${S.state==="now"?"Coming soon":"Date, reading time"}</span></div>`;
+const card=(a,cls="")=>`<a class="card ${a.area} ${cls}" href="#" data-open>${pic(a.p)}${meta(a)}<h3>${a.title}</h3><p class="about">${a.about}</p></a>`;
+const top_=(right="")=>`<div class="wrap top"><div><h1>Articles</h1><p>Short reads on the bigger picture, outside the courses.</p></div>${right}</div>`;
+function front(){
+ const list=A.filter(a=>only==="All"||a.area===only),[l,...rest]=list;
+ return top_(`<div class="areas" role="group" aria-label="Show one area">${["All",...Object.keys(AREA)].map(x=>`<button class="${x==="All"?"all":x}" data-area="${x}" aria-pressed="${x===only}">${x}</button>`).join("")}</div>`)
+ +`<div class="wrap"><a class="card lead ${l.area}" href="#" data-open>${pic(l.p)}<span class="txt">${meta(l)}<h3>${l.title}</h3><p class="about">${l.about}</p></span></a><div class="grid">${rest.map(a=>card(a)).join("")}</div></div>`}
+function areas(){
+ return top_()+`<div class="wrap">${Object.entries(AREA).map(([n,t])=>{const l=A.filter(a=>a.area===n);return `<section class="area"><div><h2>${n}</h2><p>${t}</p></div><div class="row" style="--n:${l.length}">${l.map(a=>card(a)).join("")}</div></section>`}).join("")}</div>`}
+// a surface code patch: d x d data qubits (dots) and d*d-1 checks (squares between them, half ones on the edge)
+function patch(){
+ const s=44,o=-(d-1)*s/2;let q="";
+ for(let y=0;y<d-1;y++)for(let x=0;x<d-1;x++)q+=`<rect x="${o+x*s}" y="${o+y*s}" width="${s}" height="${s}" fill="${(x+y)%2?"rgb(11 46 41/.28)":"none"}"/>`;
+ for(let i=0;i<d-1;i++){const a=o+i*s,e=-o,m=a+s/2;
+  q+=i%2===0?`<path d="M${a} ${o}A${s/2} ${s/2} 0 0 1 ${a+s} ${o}" fill="rgb(11 46 41/.28)"/><path d="M${e} ${a}A${s/2} ${s/2} 0 0 1 ${e} ${a+s}"/>`
+   :`<path d="M${a} ${e}A${s/2} ${s/2} 0 0 0 ${a+s} ${e}" fill="rgb(11 46 41/.28)"/><path d="M${o} ${a}A${s/2} ${s/2} 0 0 0 ${o} ${a+s}"/>`}
+ for(let i=0;i<d*d;i++)q+=`<circle cx="${o+i%d*s}" cy="${o+Math.floor(i/d)*s}" r="7" fill="currentColor"/>`;
+ const v=(d-1)*s/2+30;
+ return `<div class="pick"><span>Size</span>${[3,5,7].map(n=>`<button data-d="${n}" aria-pressed="${n===d}">${n} × ${n}</button>`).join("")}</div>
+ <svg viewBox="${-v} ${-v} ${2*v} ${2*v}" role="img" aria-label="${d*d} data qubits with ${d*d-1} checks between them">${q}</svg>
+ <figcaption><strong>${2*d*d-1} physical qubits, 1 logical qubit.</strong> The ${d*d} dots hold the information. Each of the ${d*d-1} areas between them is a check, with a qubit of its own.</figcaption>`}
+function article(){
+ const a=A[2],now=S.state==="now";
+ return `<article><div class="head ${a.area}"><div class="wrap"><p class="crumb"><a href="#" data-list>Articles</a> / ${a.area}</p><div class="txt"><h1>${a.title}</h1><p>${a.about}</p>${meta(a)}</div>${pic(a.p)}</div></div>
+ <div class="wrap body"><div class="read">${now?`<p class="soon">This article is still being written.</p><p>Until it's ready, the intro course explains what a qubit is, step by step.</p><a class="go" href="#">Start with Intro <span aria-hidden="true">→</span></a>`
+ :`<p>A qubit on a real chip makes mistakes all the time. A long calculation needs one that almost never does.</p>
+ <p class="sample">Sample text, only here to show the design.</p>
+ <h2 id="s1">One qubit is too fragile</h2><p>The qubits you can touch, so to speak, are called <mark>physical qubits</mark>: one circuit, one ion or one atom each. Heat, stray fields and imperfect gates all disturb them.</p><p>A normal computer would keep a few copies and take a vote. That doesn't work here: an unknown quantum state can't be copied, and looking at it changes it.</p>
+ <h2 id="s2">Many qubits, one answer</h2><p>The way out is to spread one qubit's information over many. Extra qubits check whether neighbours still agree, without reading the information itself. Together they act as one <mark>logical qubit</mark>.</p>
+ <figure id="fig">${patch()}</figure>
+ <h2 id="s3">What it costs</h2><p>A bigger patch catches more mistakes, but only if the physical qubits are good enough to begin with. If they aren't, adding more just adds more mistakes.</p>`}
+ </div>${now?"":`<aside class="toc"><div><b>On this page</b><a class="on" href="#s1">One qubit is too fragile</a><a href="#s2">Many qubits, one answer</a><a href="#s3">What it costs</a></div></aside>`}</div></article>
+ <div class="wrap next"><h2>Keep reading</h2><div class="row">${card(A[3])}${card(A[4])}</div></div>`}
+const main=document.getElementById("main"),site=document.getElementById("site"),bar=document.getElementById("bar");
+function draw(){site.dataset.mode=S.mode;main.innerHTML=S.page==="article"?article():S.lay==="front"?front():areas();bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v));bar.querySelector('[data-group=lay]').style.display=S.page==="list"?"":"none"}
+bar.innerHTML=[["page","Page",{list:"Overview",article:"One article"}],["lay","Layout",{front:"Front page",area:"By area"}],["state","Text",{now:"Today",later:"When written"}],["mode","Mode",{light:"Light",dark:"Dark"}]].map(([k,l,o])=>`<div data-group="${k}"><b>${l}</b>${Object.entries(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`).join("");
+bar.onclick=e=>{const b=e.target.closest("button");if(b){S[b.dataset.k]=b.dataset.v;draw()}};
+main.onclick=e=>{const t=e.target,b=t.closest("[data-d]"),f=t.closest("[data-area]");
+ if(b){d=+b.dataset.d;const fig=document.getElementById("fig");fig.innerHTML=patch();fig.querySelector(`[data-d="${d}"]`).focus()}
+ else if(f){only=f.dataset.area;draw();main.querySelector(`[data-area="${only}"]`).focus()}
+ else if(t.closest("[data-open],[data-list]")){e.preventDefault();S.page=t.closest("[data-open]")?"article":"list";draw();scrollTo(0,0)}
+ else if(t.closest('a[href="#"]'))e.preventDefault()};
+draw();
+</script>
+</body>
+</html>
