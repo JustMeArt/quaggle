@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Bench, Grid, Kinds, Paper, Steps, Waves, Ways } from "@/app/ui/home-art";
+import { Bench, Fridge, Grid, Kinds, Paper, Steps, Ways } from "@/app/ui/home-art";
 import type { Article } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export const areaTile: Record<Article["area"], string> = { Basics: "bg-mint", Hardware: "bg-coral", Research: "bg-pale" };
 
 const art: Record<string, ReactNode> = {
-  "what-is-a-quantum-computer": <Waves />,
+  "what-is-a-quantum-computer": <Fridge />,
   "picturing-a-qubit": <Ways />,
   "physical-vs-logical-qubits": <Grid />,
   "simulator-vs-real-hardware": <Bench />,
@@ -44,11 +44,11 @@ export function Story({ article, big = false, about = big }: { article: Article;
   );
 }
 
-// the lead story of /articles: one full-width tile, moving picture on the left
+// the lead story of /articles: one full-width tile, picture on the left
 export function BigStory({ article }: { article: Article }) {
   return (
     <Link href={`/articles/${article.slug}`} className={cn("on-tile group grid lg:grid-cols-[1.75fr_1fr]", areaTile[article.area])}>
-      <Picture article={article} className="ripples lg:[&_svg]:h-full lg:[&_svg]:min-h-100" />
+      <Picture article={article} className="lg:[&_svg]:h-full lg:[&_svg]:min-h-100" />
       <div className="flex flex-col p-5 lg:p-8">
         <Meta article={article} />
         <h2 className={cn("mt-auto pt-5 text-3xl leading-[1.12] font-light tracking-tight text-balance lg:pt-12 lg:text-[2.75rem]", underline)}>{article.title}</h2>

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Machine } from "@/app/ui/article-figures";
 
 // The drawings on the home, courses and article pages: dark lines on a flat colour, all in currentColor. Decoration, so hidden from screen readers.
 
@@ -55,16 +56,13 @@ const Art = ({ children }: { children: ReactNode }) => (
 );
 const ink = "fill-current";
 
-// two sources, their rings crossing; inside `ripples` (globals.css) the rings move outwards
-export function Waves() {
+// the lower half of the cooling machine, hanging into the picture; on mint, because its plates cover the wires behind them
+export function Fridge() {
   return (
     <Art>
-      {[135, 265].map((x) => (
-        <g key={x}>
-          {Array.from({ length: 27 }, (_, i) => <circle key={i} cx={x} cy={105} r={7 + i * 11} style={{ "--r": `${7 + i * 11}px` } as CSSProperties} />)}
-          <circle cx={x} cy={105} r={5} className={ink} />
-        </g>
-      ))}
+      <g transform="translate(53 -139) scale(.625)" strokeWidth={2.2}>
+        <Machine x={235} plates={[[100, 190], [215, 165], [315, 142], [400, 120]]} paper="fill-mint" still />
+      </g>
     </Art>
   );
 }

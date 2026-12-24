@@ -45,10 +45,11 @@ export function ArticleFrame({ children }: { children: ReactNode }) {
           </Link>
         </div>
       ) : (
-        // reading column max 42rem (same as lessons), the list in the space to its right on wide screens
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[minmax(0,42rem)_1fr]">
+        // reading column max 42rem (same as lessons), the list in the space to its right on wide screens;
+        // from 1536px the column is centred, the list goes to its left and the pictures to its right (article-figures.tsx)
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[minmax(0,42rem)_1fr] 2xl:flow-root 2xl:max-w-2xl 2xl:px-0">
           <article className="min-w-0 text-[1.0625rem] [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">{children}</article>
-          <aside className="hidden lg:block lg:border-l lg:border-border lg:pl-6">
+          <aside className="hidden lg:block lg:border-l lg:border-border lg:pl-6 2xl:absolute 2xl:inset-y-14 2xl:right-full 2xl:mr-12 2xl:w-64 2xl:border-l-0 2xl:pl-0">
             <OnThisPage />
           </aside>
         </div>

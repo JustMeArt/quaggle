@@ -33,6 +33,7 @@ Read = found in the source itself. Computed = worked out here. Conclusion = foll
 
 ## Simplified on purpose
 
+- Pictures: barrier far too thick, electrons far too slow, energy distances exaggerated, the pulse gets weaker by far more than drawn. The 101 qubits are the real count (49 hold the information, 48 check, 4 clean up, read in Google's paper)
 - The electrons swing in pairs and as one, and the wave belongs to that shared motion, not to each electron
 - "Why electrons behave like waves, physics can't answer": our wording, no source
 - "Mix" can sound like a hidden 0 or 1. The qubit article has to clear that up

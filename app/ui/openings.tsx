@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Machine } from "@/app/ui/article-figures";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { land } from "@/lib/slits";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ export function Openings() {
   const [open, setOpen] = useState(0);
   const [held, setHeld] = useState(false);
   const hold = () => setHeld(true); // someone is playing with it: don't switch away
-  const slides = [Dots, Machine, Cells];
+  const slides = [Dots, Cold, Cells];
 
   return (
     <section aria-label="Introduction" className="border-b border-blueprint-muted/30 bg-blueprint text-blueprint-foreground">
@@ -165,10 +166,9 @@ function Dots({ on, hold }: Slide) {
 // [height in the drawing, radius, temperature], warmest plate first
 const plates: [number, number, string][] = [[50, 215, "50 K"], [185, 190, "4 K"], [305, 165, "0.8 K"], [410, 142, "0.1 K"], [505, 120, "0.015 K"]];
 const X = 235; // middle of the machine
-const T = 13; // plate thickness
 
-// a dilution refrigerator, drawn like a blueprint; signals run down the wires (`signal`, globals.css)
-function Machine() {
+// the cooling machine from article-figures.tsx, with its temperatures
+function Cold() {
   const label = "fill-current stroke-none font-mono text-xl";
   return (
     <div className="blueprint-grid flex h-full items-center">
@@ -179,38 +179,15 @@ function Machine() {
           <Start />
         </div>
         <svg viewBox="0 0 640 660" role="img" aria-label="Line drawing of a quantum computer's cooling system, colder at each level down, the chip at the bottom" className="max-h-160 w-full fill-none stroke-current" strokeWidth={1.6}>
-          <path d={`M${X - 34} 520V640H${X + 34}V520Z`} />
-          <rect x={X - 24} y={584} width={48} height={44} className="fill-cta stroke-none" />
-          {[-15, -5, 5, 15].map((x) => <line key={x} x1={X + x} y1={520} x2={X + x} y2={584} />)}
+          <Machine x={X} plates={plates.map(([y, r]) => [y, r])} />
           <line x1={X + 42} y1={606} x2={496} y2={606} strokeWidth={1} />
           <text x={506} y={613} className={label}>the chip</text>
-          {/* lowest plate first, so each one covers the tops of the rods under it */}
-          {plates.map(([y, r, temp], i) => {
-            const [y2, r2] = plates[i + 1] ?? [];
-            return (
-              <g key={temp}>
-                {y2 && r2 && (
-                  <>
-                    {[-0.86, -0.8, 0.8, 0.86].map((f) => <line key={f} x1={X + f * r2} y1={y + T} x2={X + f * r2} y2={y2} />)}
-                    {[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((j) => {
-                      const at = { x1: X + j * r2 * 0.13, x2: X + j * r2 * 0.13, y1: y + T, y2 };
-                      return (
-                        <g key={j}>
-                          <line {...at} strokeWidth={1.2} />
-                          {j % 2 === 0 && <line {...at} strokeWidth={4} className="signal stroke-cta" style={{ animationDelay: `${-(i * 0.6 + (j + 4) * 0.25)}s` }} />}
-                        </g>
-                      );
-                    })}
-                  </>
-                )}
-                <path d={`M${X - r} ${y}v${T}a${r} ${r * 0.17} 0 0 0 ${2 * r} 0v${-T}`} className="fill-blueprint" />
-                <ellipse cx={X} cy={y} rx={r} ry={r * 0.17} className="fill-blueprint" />
-                <ellipse cx={X} cy={y} rx={r * 0.9} ry={r * 0.15} strokeWidth={0.8} />
-                <line x1={X + r + 8} y1={y + 6} x2={496} y2={y + 6} strokeWidth={1} />
-                <text x={506} y={y + 13} className={label}>{temp}</text>
-              </g>
-            );
-          }).reverse()}
+          {plates.map(([y, r, temp]) => (
+            <g key={temp}>
+              <line x1={X + r + 8} y1={y + 6} x2={496} y2={y + 6} strokeWidth={1} />
+              <text x={506} y={y + 13} className={label}>{temp}</text>
+            </g>
+          ))}
         </svg>
       </div>
     </div>
