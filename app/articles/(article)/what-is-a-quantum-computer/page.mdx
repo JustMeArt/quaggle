@@ -1,1 +1,68 @@
-export const metadata = { title: "What is a quantum computer?" };
+
+
+You have probably seen the picture of a golden chandelier, disc below disc, with hundreds of thin metal tubes running down between them. It doesn't look like a computer.
+
+Most of it isn't one. It is the inside of a refrigerator. The computer is a chip at the very bottom. The rest keeps that chip cold and carries signals to it and back.
+
+Other quantum computers look different. Some use single atoms, held in place by electric fields or laser light. This article follows the golden kind, but the parts about what makes it different and what it is good for are true for all of them.
+
+## What is on the chip?
+
+On the chip are small circuits made of metal. Each one is a **qubit**. It has two pieces of metal, together about half a millimetre wide, with a barrier between them that is only a few millionths of a millimetre thick. Electrons can cross the barrier. If you give them a push, they swing back and forth between the two pieces, about five billion times a second.
+
+The electrons can't swing with just any amount of energy. Only certain amounts are possible, and nothing in between.
+
+The reason is that electrons behave like waves. A guitar string is held at both ends, so only certain waves fit on it, and that is why it plays certain notes and not others. The electrons are held in the circuit in a similar way, so only certain waves fit there too, and each of them has its own energy. Why electrons behave like waves at all, physics can't answer today.
+
+A normal computer stores everything as 0s and 1s, called bits. Each bit is a low or a high voltage. The circuit has more than two of these energies, but we only use the two lowest, as 0 and 1. When it is cold, the circuit settles at 0 by itself, and 1 is the closest to it.
+
+To get from 0 to 1, you send the circuit a short pulse of microwaves with the energy it needs for that. Without the barrier, every further energy would be the same distance away, and the pulse would push the circuit higher and higher. The barrier makes these distances slightly different, so the pulse takes the circuit to 1 and no further.
+
+## Why does it have to be so cold?
+
+The circuit is just big enough to see, but the energy it needs to get from 0 to 1 is tiny. A single air molecule flying around your room has over a thousand times more energy than that. Heat is this kind of motion. In everything warm, the atoms jiggle, and they pass energy on in random portions. You can't feel one such portion, but it is far more than the qubit needs. At room temperature, the qubit would change its energy all the time, and a 0 would not stay a 0.
+
+So the chip is cooled until a portion of heat is rarely enough to turn a 0 into a 1. That happens at about 0.02 degrees above absolute zero, the lowest temperature there can be (−273 °C).
+
+The cold also makes the metal **superconducting**, which means electricity flows through it without any resistance. With resistance, the swinging would turn into heat and stop. But for that alone, 0.02 degrees would be colder than necessary. Aluminium, which is often used here, becomes superconducting at about 1.2 degrees above absolute zero.
+
+## Why does it look like a chandelier?
+
+Heat moves along everything that connects the chip to the warm room. One disc can't take all of it away, so there are several, each colder than the one above.
+
+Why is the cold end at the bottom? Warm air rises, but that isn't the reason, because the air is pumped out before the machine runs. Without air, heat moves from warm to cold in any direction, also downwards. The discs hang from the lid, where the cables come in from the room. That makes the lid the warm end, and the chip goes as far away from it as possible. There are also fridges with the coldest disc on top.
+
+The tubes are cables. Ordinary electronics in the room make the pulses, and every qubit needs its own connections. But a cable from a warm room also carries the jiggling of that room, as electrical noise. So the pulse starts out about a million times too strong, and parts along the cable weaken it on the way down. They weaken the noise by the same amount. The pulse arrives at the right strength, and the noise is too weak to matter much.
+
+When the machine runs, you see none of this, because it is closed up in metal cans.
+
+## What makes it different from a normal computer?
+
+A bit is always 0 or 1. A qubit can also be in a mix of the two. When you read it, you get either 0 or 1, and the mix is gone. Until then, every step of the program works on the whole mix.
+
+Several qubits can share one mix of all their combinations. Two qubits have four combinations, three have eight, and every qubit you add doubles the number.
+
+It is tempting to say that the computer tries every answer at once. But you only get to read one, and if you stop there it is a random one. The parts of the mix can also cancel each other out, as two waves in water do when the top of one meets the bottom of the other. A quantum program is a list of pulses, timed so that the wrong answers cancel and the right one is left when you read.
+
+What this mix is, and how the cancelling works, will get articles of their own.
+
+## So is it just a faster computer?
+
+No. Each single step takes longer than on a normal computer, so for almost everything you do with one, it would be slower.
+
+It is faster when someone has found a way to reach the answer in far fewer steps. Such a way is called an algorithm. On a big enough problem, a good one saves so many steps that it no longer matters how slow each step is.
+
+These algorithms are hard to find, because they have to make the wrong answers cancel without knowing the right one. So far, we have them for a few kinds of problems. These are the two best known:
+
+- **Simulating nature.** Molecules and materials follow the same rules as qubits, so they are in mixes too. To describe one, a normal computer has to store a number for every combination. With every part you add, there are at least twice as many, until no computer has enough memory. Qubits can hold such a mix themselves. This could help us understand chemical reactions and find new materials.
+- **Breaking some encryption.** Much of the encryption on the internet is safe because it is hard to find out which two numbers were multiplied to make a very big one. That problem can be turned into finding a pattern that repeats. Pulses can then make everything that doesn't fit the pattern cancel.
+
+## What is stopping us?
+
+Reading a qubit destroys the mix. But it doesn't have to be us who reads it. A bit of heat, a flaw in the metal or a stray signal can also pick up whether the qubit is 0 or 1, and the effect is the same. So the chip has to be shielded from everything around it, and we still have to control it from outside. Every cable we use for that also lets in some heat and noise.
+
+This is one of the main reasons quantum computers make mistakes. On one of the best machines today, an operation on two qubits goes wrong about once in a thousand times. Breaking encryption would take billions of operations.
+
+The way out is to spread the information of one qubit over many, so that a mistake in one of them can be noticed and fixed. In 2024, Google did this with 101 qubits. Together they worked as one qubit, and it kept its information more than twice as long as the best single one on the chip.
+
+To break a common kind of encryption that way, a 2025 estimate by a Google researcher needs fewer than a million qubits, running for less than a week. The golden machines today have somewhere between a hundred and a thousand or so. *(December 2026)*
