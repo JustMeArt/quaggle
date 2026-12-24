@@ -4,7 +4,7 @@
 export type Article = { slug: string; title: string; area: "Basics" | "Hardware" | "Research"; about: string; draft?: boolean };
 
 export const articles: Article[] = [
-  { slug: "what-is-a-quantum-computer", title: "What is a quantum computer?", area: "Basics", about: "What it is, what it isn't, and what it's good for.", draft: true },
+  { slug: "what-is-a-quantum-computer", title: "What is a quantum computer?", area: "Basics", about: "What it is, what it isn't, and what it's good for." },
   { slug: "picturing-a-qubit", title: "Ways to picture a qubit", area: "Basics", about: "Amplitudes, the Bloch sphere, arrows and coins: what each picture shows and hides.", draft: true },
   { slug: "physical-vs-logical-qubits", title: "Physical vs logical qubits", area: "Hardware", about: "Why it takes many noisy qubits to make one reliable one.", draft: true },
   { slug: "simulator-vs-real-hardware", title: "Simulator vs real hardware", area: "Hardware", about: "What changes when your circuit leaves your laptop: noise, queues and limits.", draft: true },

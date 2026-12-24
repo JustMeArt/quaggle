@@ -42,7 +42,24 @@ Courses pause until I've caught up with them myself. The site grows around them 
 13. [x] Footer like IBM Learning's (Learn, Additional resources, Project) + an articles route (`app/articles/<slug>/page.mdx`), first article "What is a quantum computer?" (placeholder for now). Topic: MDX files as pages (`pageExtensions`), layouts
 14. [x] Resources page: curated links with one line each (watch, read, do), grouped by level; the footer's resources column points to it
 15. [x] Playground page: the Bloch sphere and circuit playground on their own, outside lessons
-16. [ ] Articles: what a quantum computer is (fill in the placeholder), ways to picture a qubit, physical vs logical qubits, simulator vs real hardware, hardware platforms, where things stand (dated), how to read a quantum paper (with a walk through one real paper). Placeholders and the `/articles` index are up (2026-12-20); writing each one comes later
+16. [ ] Articles. Placeholders and the `/articles` index are up (2026-12-20). Scope (2026-12-24):
+    - An article answers a question the courses leave open but someone in the field should be able to answer. One question each, 5 to 10 minutes, no exercises
+    - For anyone curious, no knowledge required: every article stands on its own and can be read at any time, in any order. Links to lessons and other articles are extras, never prerequisites
+    - No news feed. "Where things stand" carries a date and gets refreshed now and then. I read and understand each article before it goes up
+    - [x] Writing guideline: `writing/guideline.md` (2026-12-24)
+    - [x] Talk about writing: what is the style and vision of a Quaggle article? Might become a small guideline `.md` or a skill for our way of writing. Comes before drafting any article. References collected in `writing/references.md` (2026-12-24), to react to like the design ones
+    - Vision (2026-12-24): every time the reader would ask "why?", the article answers it or openly says it stops there. Go down until the "why" is settled, then stop. Reasons, not names
+    - Method: baseline written from the vision alone, `writing/baseline-1.md` (facts in `baseline-1-sources.md`). I mark gap (still asking "why?"), slop (says nothing), lost (had to reread); the marks become the guideline
+    - Written first: What is a quantum computer?
+        - My angle (2026-12-24): start from the physical machine. It looks so weird, why? It gets cooled, why? All that for one thing at the bottom: what is it, and how does it work? Can link to later articles, e.g. on the different chips
+        - Goal: the reader finally gets the full picture, in understandable words and a solid amount of them. Not an overview, not an information dump, no industry sugar coating
+        - Depth is still open: "tiny circuits that can be 0, 1 or both" is not good enough, but what a measurement measures and how that becomes information can run out of scope
+        - Before drafting, talk through: what is the important information, and what should the reader understand at the end?
+    - [x] What is a quantum computer? is live (2026-12-24), text in its `page.mdx`. Its line: the machine, the chip, the cold, what makes it different, what it's good for, what's in the way. How a qubit behaves and how it computes are articles of their own. Facts checked in `writing/sources-what-is-a-quantum-computer.md`. Next: a friend who knows nothing reads it
+    - Drafts from the text we cut: What is a qubit? (`writing/draft-what-is-a-qubit.md`), How does a quantum computer compute? (`writing/draft-how-it-computes.md`)
+    - New topics from the baseline (2026-12-24): The chip at the bottom; Measuring (how a qubit is read, why reading destroys "both"); today's quantum computers and what they can do (linked from "What is stopping us?", probably the same article as "where things stand")
+    - The others, in no order: What is a qubit actually made of? (was "hardware platforms": superconducting, trapped ions, neutral atoms, photons, spins in silicon), physical vs logical qubits, simulator vs real hardware, ways to picture a qubit, where things stand, how to read a quantum paper (with a walk through one real paper)
+    - Saved links (GQSS 2026) get one label each: source for an article, resources page, or drop. From the big GitHub lists, only take what fits an article
     - Sources for later: my bookmarks from the summer school Discord (a lot of links), and a GitHub repo where people compiled every resource shared in that Discord. Also fits the resources page.
 17. [x] Glossary: every term the courses define, one line each, linked to the lesson that introduces it
 18. [x] Cleanup: footer's double "Resources" link removed and footer links to the current page scroll to the top, Bloch widget numbers fixed-width (no more rewrap/wobble while dragging), `app-map.md` naming every page and UI part
