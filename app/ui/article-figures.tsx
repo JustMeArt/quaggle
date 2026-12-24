@@ -6,16 +6,12 @@ import { cn } from "@/lib/utils";
 const label = "fill-current stroke-none font-mono text-[22px]";
 const hot = "fill-cta stroke-none";
 
-// Below 1536px a picture sits in the text column. From there on it moves into the empty space beside it: a float pulled
-// out of the column by its own width, so the text doesn't wrap and two pictures on one side can't overlap (clear).
-function Figure({ side, box, alt, caption, className, children }: { side: "left" | "right"; box: string; alt: string; caption: string; className?: string; children: ReactNode }) {
+// Below 1536px a picture sits in the text column. From there on it moves into the empty space to its right: a float pulled
+// out of the column by its own width, so the text doesn't wrap and two pictures can't overlap (clear).
+// Place them so that at most two are on one screen, and let little move: they should hook the reader, not distract.
+function Figure({ box, alt, caption, className, children }: { box: string; alt: string; caption: string; className?: string; children: ReactNode }) {
   return (
-    <figure
-      className={cn(
-        "my-7 2xl:mt-1.5 2xl:mb-10 2xl:w-(--w) 2xl:[--w:min(30rem,calc(50vw-26rem))]",
-        side === "left" ? "2xl:float-left 2xl:clear-left 2xl:-ml-[calc(var(--w)+3rem)]" : "2xl:float-right 2xl:clear-right 2xl:-mr-[calc(var(--w)+3rem)]",
-      )}
-    >
+    <figure className="my-7 2xl:float-right 2xl:clear-right 2xl:mt-1.5 2xl:-mr-[calc(var(--w)+3rem)] 2xl:mb-10 2xl:w-(--w) 2xl:[--w:min(30rem,calc(50vw-26rem))]">
       <svg viewBox={box} role="img" aria-label={alt} className={cn("blueprint-grid block w-full fill-none stroke-current", className)} strokeWidth={1.6}>{children}</svg>
       <figcaption className="mt-2.5 text-sm leading-normal text-muted-foreground">{caption}</figcaption>
     </figure>
@@ -24,12 +20,13 @@ function Figure({ side, box, alt, caption, className, children }: { side: "left"
 
 const T = 13; // plate thickness
 
-// a dilution refrigerator: plates as [height in the drawing, radius], warmest first; signals run down the wires (`signal`, globals.css)
-export function Machine({ plates, x: X }: { plates: number[][]; x: number }) {
+// a dilution refrigerator: plates as [height in the drawing, radius], warmest first; signals run down the wires (`signal`, globals.css).
+// paper = the colour behind it, which the plates cover the wires with
+export function Machine({ plates, x: X, paper = "fill-blueprint", still = false }: { plates: number[][]; x: number; paper?: string; still?: boolean }) {
   const end = plates[plates.length - 1][0] + 15;
   return (
     <>
-      <path d={`M${X - 34} ${end}v120h68v-120z`} />
+      <path d={`M${X - 34} ${end}v120h68v-120z`} className={paper} />
       <rect x={X - 24} y={end + 64} width={48} height={44} className={hot} />
       {[-15, -5, 5, 15].map((x) => <path key={x} d={`M${X + x} ${end}v64`} />)}
       {/* lowest plate first, so each one covers the tops of the rods under it */}
@@ -45,14 +42,14 @@ export function Machine({ plates, x: X }: { plates: number[][]; x: number }) {
                   return (
                     <g key={j}>
                       <path d={d} strokeWidth={1.2} />
-                      {j % 2 === 0 && <path d={d} strokeWidth={4} className="signal stroke-cta" style={{ animationDelay: `${-(i * 0.6 + (j + 4) * 0.25)}s` }} />}
+                      {!still && j % 2 === 0 && <path d={d} strokeWidth={4} className="signal stroke-cta" style={{ animationDelay: `${-(i * 0.6 + (j + 4) * 0.25)}s` }} />}
                     </g>
                   );
                 })}
               </>
             )}
-            <path d={`M${X - r} ${y}v${T}a${r} ${r * 0.17} 0 0 0 ${2 * r} 0v${-T}`} className="fill-blueprint" />
-            <ellipse cx={X} cy={y} rx={r} ry={r * 0.17} className="fill-blueprint" />
+            <path d={`M${X - r} ${y}v${T}a${r} ${r * 0.17} 0 0 0 ${2 * r} 0v${-T}`} className={paper} />
+            <ellipse cx={X} cy={y} rx={r} ry={r * 0.17} className={paper} />
             <ellipse cx={X} cy={y} rx={r * 0.9} ry={r * 0.15} strokeWidth={0.8} />
           </g>
         );
@@ -61,27 +58,11 @@ export function Machine({ plates, x: X }: { plates: number[][]; x: number }) {
   );
 }
 
-export function Fridge() {
-  return (
-    <Figure side="right" box="0 0 640 600" className="max-h-104" alt="Drawing of the fridge: discs hanging below each other from a warm lid, cables running down through them, and a small chip at the bottom" caption="The orange square is the computer. Everything above it is fridge and cables.">
-      <Machine x={235} plates={[[50, 215], [165, 190], [265, 165], [355, 142], [435, 120]]} />
-      {([[56, 456, "warm lid"], [225, 293, "cables"], [361, 385, "cold discs"]] as const).map(([y, x, name]) => (
-        <g key={name}>
-          <path d={`M${x} ${y}H468`} strokeWidth={1} />
-          <text x={478} y={y + 7} className={label}>{name}</text>
-        </g>
-      ))}
-      <path d="M265 538H468" className="stroke-cta" />
-      <text x={478} y={545} className={cn(label, "fill-cta")}>the chip</text>
-    </Figure>
-  );
-}
-
 // a chip with 16 qubits, one of them enlarged; `swing` (globals.css) moves the electrons
 export function Chip() {
   const at = [0, 1, 2, 3];
   return (
-    <Figure side="left" box="0 0 640 306" alt="Left: a chip with a grid of small circuits. Right: one circuit enlarged, two pieces of metal with a thin barrier, electrons swinging between them" caption="One qubit, enlarged. The orange dots are electrons, slowed down a lot, and the barrier is drawn far too thick.">
+    <Figure box="0 0 640 306" alt="Left: a chip with a grid of small circuits. Right: one circuit enlarged, two pieces of metal with a thin barrier, electrons swinging between them" caption="One qubit, enlarged. The orange dots are electrons, slowed down a lot, and the barrier is drawn far too thick.">
       <rect x={20} y={50} width={236} height={236} strokeWidth={2.4} className="fill-blueprint" />
       {at.flatMap((r) => at.map((c) => {
         const x = 36 + c * 56, y = 70 + r * 56;
@@ -117,7 +98,7 @@ export function Chip() {
 // the qubit's energies; the distances shrink upwards, much more here than in a real one. `jump` (globals.css) moves the dot
 export function Energies() {
   return (
-    <Figure side="right" box="0 0 640 296" alt="Four energies drawn as lines, 0 to 3, with smaller distances further up. A pulse fits exactly from 0 to 1 but overshoots 2" caption="The energies of one qubit. We only use 0 and 1. The difference between the distances is exaggerated here.">
+    <Figure box="0 0 640 296" alt="Four energies drawn as lines, 0 to 3, with smaller distances further up. A pulse fits exactly from 0 to 1 but overshoots 2" caption="The energies of one qubit. We only use 0 and 1. The difference between the distances is exaggerated here.">
       {[262, 172, 108, 66].map((y, i) => (
         <g key={y} opacity={i < 2 ? 1 : 0.6}>
           <path d={`M70 ${y}H330`} strokeWidth={i < 2 ? 3 : 1.6} />
@@ -133,6 +114,83 @@ export function Energies() {
         <text x={356} y={224} className="fill-cta">pulse: fits 0 to 1</text>
         <text x={356} y={112}>same pulse:</text>
         <text x={356} y={140}>misses 2</text>
+      </g>
+    </Figure>
+  );
+}
+
+// a line through points [x, y]
+const line = (points: number[][]) => `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}`;
+
+// a pulse and noise on their way down the cable: each disc weakens both by the same factor
+export function Cable() {
+  return (
+    <Figure box="0 0 640 300" alt="A pulse and noise getting weaker at every disc between the warm room and the chip" caption="Both get weaker at every disc. At the chip the pulse is just right, and the noise is too weak to matter.">
+      {[62, 31, 15.5, 8].map((a, i) => {
+        const x = 34 + i * 156;
+        return (
+          <g key={a}>
+            <path className="stroke-cta" strokeWidth={3} d={line(Array.from({ length: 105 }, (_, k) => [x + k, 112 - a * Math.sin((k / 104) * 8 * Math.PI) * Math.sin((k / 104) * Math.PI)]))} />
+            <path strokeWidth={2} d={line(Array.from({ length: 53 }, (_, k) => [x + k * 2, 222 + (((k * 37) % 11) - 5) * (a / 36)]))} />
+            {i > 0 && <path d={`M${x - 32} 40h10v216h-10z`} className="fill-blueprint" />}
+          </g>
+        );
+      })}
+      <g className={label}>
+        <text x={34} y={30}>warm room</text>
+        <text x={320} y={30} textAnchor="middle">discs</text>
+        <text x={606} y={30} textAnchor="end">chip</text>
+        <text x={34} y={284} className="fill-cta">the pulse</text>
+        <text x={166} y={284}>and the noise</text>
+      </g>
+    </Figure>
+  );
+}
+
+// three waves on 250px; flip = the opposite moment
+const wave = (x: number, y: number, height: number, flip = 1) => line(Array.from({ length: 126 }, (_, i) => [x + i * 2, y - flip * height * Math.sin((i / 125) * 6 * Math.PI)]));
+
+export function Cancel() {
+  return (
+    <Figure box="0 0 640 332" alt="Two waves in step add up to a bigger one, two opposite waves cancel to a flat line" caption="Opposite waves leave nothing. A quantum program does that to the wrong answers.">
+      <path d={wave(36, 72, 24) + wave(36, 142, 24) + wave(354, 72, 24) + wave(354, 142, 24, -1)} />
+      <path d={`${wave(36, 238, 48)}M354 238h250`} strokeWidth={3} className="stroke-cta" />
+      <path d="M320 50v30M320 135v80M320 265v40" strokeWidth={1} strokeDasharray="4 6" />
+      <g className={label} textAnchor="middle">
+        <text x={161} y={32}>in step</text>
+        <text x={479} y={32}>opposite</text>
+        <text x={320} y={114}>+</text>
+        <text x={320} y={245}>=</text>
+        <text x={161} y={316} className="fill-cta">add up</text>
+        <text x={479} y={316} className="fill-cta">cancel</text>
+      </g>
+    </Figure>
+  );
+}
+
+// the 101 qubits of Google's 2024 experiment (arXiv 2408.13687): 49 hold the information, 48 check, 4 clean up
+const seven = [0, 1, 2, 3, 4, 5, 6], six = seven.slice(1);
+const data = seven.flatMap((i) => seven.map((j) => [i, j]));
+const checks = [
+  ...six.flatMap((i) => six.map((j) => [i - 0.5, j - 0.5])),
+  ...[0.5, 2.5, 4.5].flatMap((k) => [[k, -0.5], [k + 1, 6.5], [-0.5, k + 1], [6.5, k]]),
+  [-0.5, -0.5], [6.5, 6.5], [-0.5, 6.5], [6.5, -0.5],
+];
+export function Many() {
+  const at = ([i, j]: number[]) => ({ cx: 46 + i * 33, cy: 54 + j * 33 });
+  return (
+    <Figure box="0 0 640 306" alt="101 small qubits working as one, with one of them failing" caption="101 qubits, as in the experiment of 2024. Filled ones hold the information, empty ones mostly check.">
+      {data.map((q) => <circle key={`${q}`} {...at(q)} r={7} className={`${q}` === "4,2" ? hot : "fill-current"} />)}
+      {checks.map((q) => <circle key={`${q}`} {...at(q)} r={5} />)}
+      <circle {...at([4, 2])} r={25} strokeWidth={3} className="stroke-cta" />
+      <path d="M203 120H340" className="stroke-cta" />
+      <path d="M290 204h44m-10-7l10 7l-10 7" strokeWidth={1} />
+      <circle cx={392} cy={204} r={32} className="fill-current" />
+      <g className={label}>
+        <text x={350} y={114} className="fill-cta">one fails,</text>
+        <text x={350} y={140} className="fill-cta">the others notice</text>
+        <text x={440} y={198}>work as</text>
+        <text x={440} y={224}>one qubit</text>
       </g>
     </Figure>
   );

@@ -198,12 +198,6 @@
   animation: signal 2.6s linear infinite;
   @media (prefers-reduced-motion: reduce) { animation: none; }
 }
-/* the two-source picture (Waves): each ring grows into the next one's place */
-@utility ripples {
-  & circle:not([class]) { animation: ripple 2.4s linear infinite; }
-  @media (prefers-reduced-motion: reduce) { & circle:not([class]) { animation: none; } }
-}
-@keyframes ripple { from { r: var(--r); } to { r: calc(var(--r) + 11px); } }
 /* article pictures (article-figures.tsx): electrons between two pieces of metal, a qubit going from 0 to 1 and back */
 @utility swing {
   transform: translateX(-76px);

@@ -56,7 +56,7 @@ Courses pause until I've caught up with them myself. The site grows around them 
         - Depth is still open: "tiny circuits that can be 0, 1 or both" is not good enough, but what a measurement measures and how that becomes information can run out of scope
         - Before drafting, talk through: what is the important information, and what should the reader understand at the end?
     - [x] What is a quantum computer? is live (2026-12-24), text in its `page.mdx`. Its line: the machine, the chip, the cold, what makes it different, what it's good for, what's in the way. How a qubit behaves and how it computes are articles of their own. Facts checked in `writing/sources-what-is-a-quantum-computer.md`. Next: a friend who knows nothing reads it
-    - [x] Pictures next to the text (fridge, chip, energies; `app/ui/article-figures.tsx`)
+    - [x] Pictures next to the text (chip, energies, cable, waves, many qubits, and the fridge on top; `app/ui/article-figures.tsx`)
     - Drafts from the text we cut: What is a qubit? (`writing/draft-what-is-a-qubit.md`), How does a quantum computer compute? (`writing/draft-how-it-computes.md`)
     - New topics from the baseline (2026-12-24): The chip at the bottom; Measuring (how a qubit is read, why reading destroys "both"); today's quantum computers and what they can do (linked from "What is stopping us?", probably the same article as "where things stand")
     - The others, in no order: What is a qubit actually made of? (was "hardware platforms": superconducting, trapped ions, neutral atoms, photons, spins in silicon), physical vs logical qubits, simulator vs real hardware, ways to picture a qubit, where things stand, how to read a quantum paper (with a walk through one real paper)

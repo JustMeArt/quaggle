@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article pictures, all of them: What is a quantum computer?</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* one idea in all three: orange is what the text is about, and each picture zooms into the orange part of the last one */
+main{max-width:672px;margin:0 auto;font:400 17px/1.62 "IBM Plex Sans",system-ui,sans-serif}
+h2{font-weight:300;font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:48px 0 14px}
+p{margin:16px 0}
+figure{margin:28px 0}
+svg{display:block;width:100%;background-color:#0b3a33;color:#b8f2db;fill:none;stroke:currentColor;stroke-width:1.6;
+ background-image:linear-gradient(rgb(184 242 219/.13) 1px,transparent 1px),linear-gradient(90deg,rgb(184 242 219/.13) 1px,transparent 1px);background-size:80px 80px}
+text{fill:currentColor;stroke:none;font:20px "IBM Plex Mono",monospace}
+.bg{fill:#0b3a33}.hot{fill:#ff7d61;stroke:none}.hotline{stroke:#ff7d61;stroke-width:3}.hot-t{fill:#ff7d61}
+.faint{opacity:.55}
+figcaption{font-size:15px;line-height:1.5;margin-top:10px;color:var(--muted-foreground,#46645d)}
+.signal{stroke:#ff7d61;stroke-width:4;stroke-dasharray:14 120;animation:signal 2.6s linear infinite}
+.swing{animation:swing 1.5s ease-in-out infinite alternate}
+.jump{animation:jump 5s ease-in-out infinite}
+@keyframes signal{from{stroke-dashoffset:134}to{stroke-dashoffset:0}}
+@keyframes swing{from{transform:translateX(-76px)}to{transform:translateX(76px)}}
+@keyframes jump{0%,25%{transform:translateY(0)}40%,80%{transform:translateY(-90px)}95%,100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.signal,.swing,.jump{animation:none}.swing{transform:translateX(-76px)}}
+main{max-width:1000px}
+.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 24px;align-items:start}
+.all section{min-width:0}figure{margin:0}
+h3{font-size:17px;font-weight:600;margin:0 0 2px}.where{font-size:14px;margin:0 0 10px;color:var(--muted-foreground,#46645d)}
+.no svg{opacity:.62}
+.band svg{background:#a3ead0;color:#0b2e29}.band .bg{fill:#a3ead0}
+.map svg{background:none;color:inherit}.map text{font-size:15px}
+h2{margin-top:56px}
+.jumpy{animation:jumpy 2.4s steps(1) infinite}@keyframes jumpy{0%{transform:none}22%{transform:translateY(-120px)}40%{transform:none}55%{transform:translateY(-120px)}90%{transform:none}}@media (prefers-reduced-motion:reduce){.jumpy{animation:none}}</style>
+</head>
+<body>
+<main><div class="all"><section class=""><h3>1. The fridge, in the green band at the top</h3><p class="where">replaces the rings, next to the title</p><figure id="band" class="band"></figure></section><section class=""><h3>2. The chip and one qubit</h3><p class="where">What is on the chip?</p><figure id="chip" class=""></figure></section><section class=""><h3>3. The energies</h3><p class="where">What is on the chip?, at the end</p><figure id="energy" class=""></figure></section><section class=""><h3>4. Signal and noise in the cable</h3><p class="where">Why does it look like a chandelier?</p><figure id="cable" class=""></figure></section><section class=""><h3>5. Two waves</h3><p class="where">What makes it different?</p><figure id="cancel" class=""></figure></section><section class=""><h3>6. Many qubits as one</h3><p class="where">What is stopping us?</p><figure id="many" class=""></figure></section><section class="no"><h3>7. Warm and cold</h3><p class="where">Why so cold? Left out: too close to 3 and 4</p><figure id="heat" class=""></figure></section><section class="no"><h3>8. The guitar string</h3><p class="where">What is on the chip? Left out: third picture in one section</p><figure id="string" class=""></figure></section><section class="no"><h3>The fridge as it is now</h3><p class="where">beside the opening. Replaced by 1</p><figure id="fridge" class=""></figure></section></div><h2>Where they sit on the page</h2><figure id="map" class="map"></figure></main><script>
+const put=(id,box,label,body,caption)=>document.getElementById(id).innerHTML=`<svg viewBox="${box}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption>`;
+
+// 1. the fridge: same geometry as Machine in app/ui/openings.tsx
+{const P=[[50,215],[165,190],[265,165],[355,142],[435,120]],X=235,T=13;
+let s=`<path class="bg" d="M${X-34} 450V572H${X+34}V450Z"/>${[-15,-5,5,15].map(x=>`<path d="M${X+x} 450V516"/>`).join('')}<rect class="hot" x="${X-24}" y="516" width="48" height="44"/>`;
+s+=P.map(([y,r],i)=>{const n=P[i+1];let g='';
+ if(n){const[y2,r2]=n;for(const f of[-.86,-.8,.8,.86])g+=`<path d="M${X+f*r2} ${y+T}V${y2}"/>`;
+  for(let j=-4;j<=4;j++){const x=X+j*r2*.13;g+=`<path d="M${x} ${y+T}V${y2}"/>`;if(j%2==0)g+=`<path class="signal" style="animation-delay:${-(i*.6+(j+4)*.25)}s" d="M${x} ${y+T}V${y2}"/>`}}
+ return g+`<path class="bg" d="M${X-r} ${y}v${T}a${r} ${r*.17} 0 0 0 ${2*r} 0v${-T}"/><ellipse class="bg" cx="${X}" cy="${y}" rx="${r}" ry="${r*.17}"/><ellipse cx="${X}" cy="${y}" rx="${r*.9}" ry="${r*.15}" stroke-width=".8"/>`}).reverse().join('');
+const tag=(y,x,...t)=>`<path stroke-width="1" d="M${x} ${y}H466"/>`+t.map((l,i)=>`<text x="476" y="${y+7+i*25}">${l}</text>`).join('');
+s+=tag(56,460,'warm lid')+tag(225,X+58,'cables')+tag(361,X+150,'cold discs')+`<path class="hotline" style="stroke-width:1.5" d="M${X+30} 538H466"/><text class="hot-t" x="476" y="545">the chip</text>`;
+put('fridge','0 0 640 600','Drawing of the fridge: discs hanging below each other from a warm lid, cables running down through them, and a small chip at the bottom',s,'The orange square is the computer. Everything above it is fridge and cables.')}
+
+// 2. the chip, and one of its qubits enlarged
+{const q=(x,y,c)=>`<g class="${c}"><rect x="${x}" y="${y}" width="15" height="24"/><rect x="${x+21}" y="${y}" width="15" height="24"/><path d="M${x+15} ${y+12}h6"/></g>`;
+let s=`<rect class="bg" x="20" y="50" width="236" height="236" stroke-width="2.4"/>`;
+for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=36+c*56,y=70+r*56;
+ if(c<3)s+=`<path stroke-width="1" d="M${x+36} ${y+12}h20"/>`;if(r<3)s+=`<path stroke-width="1" d="M${x+18} ${y+12}v44"/>`}
+for(let r=0;r<4;r++)for(let c=0;c<4;c++){const hot=r==1&&c==3;s+=q(36+c*56,70+r*56,hot?'':'bg')}
+s+=`<rect x="198" y="120" width="48" height="36" class="hotline"/><path class="hotline" style="stroke-width:1.5" d="M246 120L320 50M246 156L320 286"/>`;
+s+=`<rect class="bg hotline" x="320" y="50" width="300" height="236"/>`;
+s+=`<path fill="#15534a" d="M340 100h90v52h34v32h-34v52h-90zM600 100h-90v52h-34v32h34v52h90z" style="fill:#15534a"/>`;
+s+=`<g class="swing">${[-28,-14,0,14,28].map((x,i)=>`<circle class="hot" cx="${470+x}" cy="${168+(i%2?-5:5)}" r="5"/>`).join('')}</g>`;
+s+=`<text x="138" y="36" text-anchor="middle">the chip</text><text class="hot-t" x="470" y="36" text-anchor="middle">one qubit</text>`;
+s+=`<text x="385" y="266" text-anchor="middle">metal</text><text x="555" y="266" text-anchor="middle">metal</text><path stroke-width="1" d="M470 146V96"/><text x="470" y="84" text-anchor="middle">barrier</text>`;
+put('chip','0 0 640 306','Left: a chip with a grid of small circuits. Right: one circuit enlarged, two pieces of metal with a thin barrier, electrons swinging between them',s,'One qubit, enlarged. The orange dots are electrons, slowed down a lot, and the barrier is drawn far too thick.')}
+
+// 3. the energies; distances get smaller upwards, much more here than in a real qubit
+{const Y=[262,172,108,66],line=(i,c='')=>`<path class="${c}" stroke-width="${i<2?3:1.6}" d="M70 ${Y[i]}H330"/><text class="${c}" x="36" y="${Y[i]+7}">${i}</text>`;
+const arrow=(x,from,c)=>`<path class="${c}" d="M${x} ${from}v-90m-8 12l8-12l8 12"/>`;
+let s=line(0)+line(1)+line(2,'faint')+line(3,'faint')+arrow(250,262,'hotline')+`<g class="faint"><path stroke-dasharray="6 5" d="M250 172v-90"/><path d="M242 94l8-12l8 12"/></g>`+`<circle class="hot jump" cx="130" cy="262" r="11"/>`;
+s+=`<text class="hot-t" x="356" y="224">pulse: fits 0 to 1</text><text x="356" y="112">same pulse:</text><text x="356" y="138">misses 2</text><text x="70" y="34">more energy ↑</text>`;
+put('energy','0 0 640 296','Four energies drawn as lines, 0 to 3, with smaller distances further up. A pulse fits exactly from 0 to 1 but overshoots 2',s,'The energies of one qubit. We only use 0 and 1. The difference between the distances is exaggerated here.')}
+
+const wave=(x,y,w,a,n,flip=1)=>{let d='';for(let i=0;i<=w;i+=2)d+=(i?'L':'M')+(x+i)+' '+(y-flip*a*Math.sin(i/w*n*2*Math.PI)).toFixed(1);return d};
+const T2=(x,y,t,c='',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+
+// fridge for the colour band: the lower discs, cut off at the top so it hangs into the picture
+{const P=[[100,190],[215,165],[315,142],[400,120]],X=235,T=13;
+let s=`<path class="bg" d="M${X-34} 415V535H${X+34}V415Z"/>${[-15,-5,5,15].map(x=>`<path d="M${X+x} 415V479"/>`).join('')}<rect class="hot" x="${X-24}" y="479" width="48" height="44"/>`;
+s+=P.map(([y,r],i)=>{const n=P[i+1];let g='';
+ if(n){const[y2,r2]=n;for(const f of[-.86,-.8,.8,.86])g+=`<path d="M${X+f*r2} ${y+T}V${y2}"/>`;for(let j=-4;j<=4;j++)g+=`<path d="M${X+j*r2*.13} ${y+T}V${y2}"/>`}
+ return g+`<path class="bg" d="M${X-r} ${y}v${T}a${r} ${r*.17} 0 0 0 ${2*r} 0v${-T}"/><ellipse class="bg" cx="${X}" cy="${y}" rx="${r}" ry="${r*.17}"/><ellipse cx="${X}" cy="${y}" rx="${r*.9}" ry="${r*.15}" stroke-width=".8"/>`}).reverse().join('');
+put('band','-85 222 640 336','The lower half of the fridge with the chip at the bottom',s,'No labels here, like the other article pictures. The first sentences explain it.')}
+
+// signal and noise shrink by the same factor at every disc
+{let s='';const A=[62,31,15.5,8],xs=[34,190,346,502];
+A.forEach((a,i)=>{const x=xs[i];let n='';for(let k=0;k<=52;k++)n+=(k?'L':'M')+(x+k*2)+' '+(222+(k*37%11-5)*a/36).toFixed(1);
+ let d='';for(let k=0;k<=104;k++)d+=(k?'L':'M')+(x+k)+' '+(112-a*Math.sin(k/104*8*Math.PI)*Math.sin(k/104*Math.PI)).toFixed(1);
+ s+=`<path class="hotline" d="${d}"/><path d="${n}" stroke-width="2"/>`;if(i)s+=`<path class="bg" d="M${x-32} 40h10v216h-10z"/>`});
+s+=T2(34,30,'warm room','','start')+T2(606,30,'chip','','end')+T2(320,30,'discs')+T2(34,282,'the pulse','hot-t','start')+T2(170,282,'and the noise','','start');
+put('cable','0 0 640 300','A pulse and noise getting weaker at every disc between the warm room and the chip',s,'Both get weaker at every disc. At the chip the pulse is just right, and the noise is too weak to matter.')}
+
+// in step and opposite
+{const p=(x,flip)=>`<path d="${wave(x,72,250,24,3)}"/><path d="${wave(x,142,250,24,3,flip)}"/>`;
+let s=p(36,1)+p(354,-1)+`<path class="hotline" d="${wave(36,238,250,48,3)}"/><path class="hotline" d="M354 238h250"/>`+T2(161,32,'in step')+T2(479,32,'opposite')+T2(320,245,'=')+T2(320,113,'+')+T2(161,314,'add up','hot-t')+T2(479,314,'cancel','hot-t')+'<path stroke-width="1" stroke-dasharray="4 6" d="M320 50v30M320 135v80M320 265v40"/>';
+put('cancel','0 0 640 332','Two waves in step add up to a bigger one, two opposite waves cancel to a flat line',s,'A quantum program is timed so that the wrong answers end up on the right side.')}
+
+// Google 2024: 49 data + 48 checking + 4 extra = 101
+{let s='';const u=33,x0=46,y0=64,at=(i,j)=>[x0+i*u,y0+j*u],bad=[4,2];let n=0;const dot=(i,j,f,c='')=>{const[x,y]=at(i,j);n++;return `<circle cx="${x}" cy="${y}" r="${f?7:5}" class="${c}" ${f&&!c?'style="fill:currentColor"':''}/>`};
+for(let i=0;i<7;i++)for(let j=0;j<7;j++)s+=dot(i,j,1,i==bad[0]&&j==bad[1]?'hot':'');
+for(let i=0;i<6;i++)for(let j=0;j<6;j++)s+=dot(i+.5,j+.5,0);
+for(const k of[.5,2.5,4.5])s+=dot(k,-.5,0)+dot(k+1,6.5,0)+dot(-.5,k+1,0)+dot(6.5,k,0);
+s+=dot(-.5,-.5,0)+dot(6.5,6.5,0)+dot(-.5,6.5,0)+dot(6.5,-.5,0);console.log('qubits drawn',n);
+const[bx,by]=at(...bad);s+=`<circle class="hotline" cx="${bx}" cy="${by}" r="25"/>`+T2(350,by-6,'one fails,','hot-t','start')+T2(350,by+19,'the others notice','hot-t','start')+`<path class="hotline" style="stroke-width:1.5" d="M${bx+25} ${by}H340"/>`;
+s+=`<path stroke-width="1" d="M290 214h44m-10-7l10 7l-10 7"/><circle cx="392" cy="214" r="32" style="fill:currentColor"/>`+T2(440,208,'work as','','start')+T2(440,233,'one qubit','','start');
+put('many','0 0 640 306','101 small qubits working as one, with one of them failing',s,'101 qubits, as in the experiment of 2024. Filled ones hold the information, empty ones mostly check.')}
+
+// one portion of heat against the step from 0 to 1; the cold one is to scale (1/12), the warm one runs out of the picture
+{const lv=(x)=>`<path stroke-width="3" d="M${x} 250h150M${x} 130h150"/>`+T2(x-20,257,'0')+T2(x-20,137,'1');
+let s=lv(60)+lv(380)+`<path class="hotline" d="M250 250V0"/><path class="hotline" d="M570 250v-10"/><circle class="hot jumpy" cx="130" cy="250" r="11"/><circle class="hot" cx="450" cy="250" r="11"/>`+T2(135,34,'warm room')+T2(455,34,'0.02 degrees')+T2(270,80,'heat','hot-t','start')+T2(545,226,'heat','hot-t','start')+'<path stroke-width="1" stroke-dasharray="4 6" d="M330 20v260"/>';
+put('heat','0 0 640 290','Warm: one portion of heat is far bigger than the step from 0 to 1. Cold: it is much smaller',s,'Warm: a portion of heat is over a thousand times bigger than the step, far out of this picture. Cold: about a twelfth of it.')}
+
+{let s='<path stroke-width="3" d="M60 30v256M420 30v256"/>';[.5,1,1.5].forEach((n,i)=>s+=`<path d="${wave(60,66+i*64,360,20,n)}" stroke-width="2.4"/>`+T2(450,73+i*64,'fits','','start'));
+s+=`<path class="hotline" d="${wave(60,258,360,20,1.27)}"/>`+T2(450,265,"doesn't fit",'hot-t','start');
+put('string','0 0 640 306','Three waves that end at both posts, and one that does not',s,'A string is held at both ends, so only some waves fit. The electrons in the circuit follow the same rule.')}
+
+// the page at 1920px: 1 to 3 measured in the preview, 4 to 6 estimated, screen = 950px
+{const k=.105,col=(x,title,pics,note)=>{let g=T2(x+130,18,title)+`<path d="M${x+84} ${36}h92v${4500*k-46}h-92z" stroke-width="1"/>`;
+for(let y=60;y<4500*k-20;y+=9)g+=`<path stroke-width="1" opacity=".35" d="M${x+92} ${y}h76"/>`;
+pics.forEach(([n,y,h,side])=>{const px=side<0?x+10:side>0?x+184:x+110,py=y*k;g+=`<rect x="${px}" y="${py}" width="${side?66:60}" height="${h*k}" style="fill:#ff7d61;stroke:none"/>`+T2(px+(side?33:30),py+h*k/2+5,n,'dark')});
+return g+`<rect x="${x}" y="${note*k}" width="260" height="${950*k}" stroke-width="2" stroke-dasharray="6 5"/>`+T2(x+130,4500*k+14,'dashed = your screen')};
+document.head.insertAdjacentHTML('beforeend','<style>.dark{fill:#0b2e29;font-weight:600}.map text:not(.dark){font-family:"IBM Plex Sans",sans-serif}</style>');
+put('map','0 0 600 500','Left: three pictures on one screen. Right: at most two',col(10,'now: three at once',[['F',625,420,1],['2',790,230,-1],['3',1395,220,1]],640)+col(330,'my suggestion',[['1',380,150,0],['2',890,230,1],['3',1395,220,1],['4',2350,225,1],['5',2900,250,1],['6',4000,230,1]],780),'All on the right, on one edge. The left side gets the "On this page" list back, and it stays in view while you scroll.')}
+</script></body></html>
