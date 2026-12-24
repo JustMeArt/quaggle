@@ -45,12 +45,14 @@ export function ArticleFrame({ children }: { children: ReactNode }) {
           </Link>
         </div>
       ) : (
-        // reading column max 42rem (same as lessons), the list in the space to its right on wide screens
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[minmax(0,42rem)_1fr]">
-          <article className="min-w-0 text-[1.0625rem] [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">{children}</article>
-          <aside className="hidden lg:block lg:border-l lg:border-border lg:pl-6">
+        // reading column max 42rem (same as lessons), the list in the space to its right on wide screens.
+        // from 1536px the column is centred: pictures float into the space on both sides (article-figures.tsx), the list
+        // starts the left side and scrolls away with the text, or it would lie on top of the pictures
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[minmax(0,42rem)_1fr] 2xl:flow-root 2xl:max-w-2xl 2xl:px-0">
+          <aside className="hidden lg:order-last lg:block lg:border-l lg:border-border lg:pl-6 2xl:float-left 2xl:mb-10 2xl:-ml-[19rem] 2xl:w-64 2xl:border-l-0 2xl:pl-0">
             <OnThisPage />
           </aside>
+          <article className="min-w-0 text-[1.0625rem] [&>p:first-child]:mt-0 [&>p:first-child]:text-xl">{children}</article>
         </div>
       )}
 

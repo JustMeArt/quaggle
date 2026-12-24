@@ -204,6 +204,18 @@
   @media (prefers-reduced-motion: reduce) { & circle:not([class]) { animation: none; } }
 }
 @keyframes ripple { from { r: var(--r); } to { r: calc(var(--r) + 11px); } }
+/* article pictures (article-figures.tsx): electrons between two pieces of metal, a qubit going from 0 to 1 and back */
+@utility swing {
+  transform: translateX(-76px);
+  animation: swing 1.5s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@utility jump {
+  animation: jump 5s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes swing { to { transform: translateX(76px); } }
+@keyframes jump { 0%, 25%, 95%, 100% { transform: none; } 40%, 80% { transform: translateY(-90px); } }
 @keyframes turn { from { transform: scaleX(0); } }
 @keyframes signal { from { stroke-dashoffset: 134; } to { stroke-dashoffset: 0; } }
 

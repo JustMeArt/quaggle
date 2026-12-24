@@ -14,6 +14,7 @@ The reader is curious and knows nothing about the topic. At the end they can ans
 - **Each section answers what the last one left open.** If two sections can swap places without anyone noticing, the order isn't doing anything.
 - **Say what needs protecting before what protects it.** The same goes for every fix: first the problem, then the solution.
 - **Cut facts nothing depends on,** even interesting ones. The gold coating went for this reason.
+- **A picture explains, it doesn't decorate.** It sits next to the sentence it shows. Orange marks what the text is about, and each picture zooms into the orange part of the last one. Say in the caption where the drawing cheats.
 - **End when the last question is answered.** No summary.
 
 ## The sentence

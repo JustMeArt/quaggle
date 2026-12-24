@@ -46,7 +46,8 @@ What each page and UI part is called, and where it lives. Use these names when a
 | MDX components | Which tags lessons and articles can use; `##` headings get ids; `**bold**` is mint only when it's a glossary term (`boldTerm`) and links to its `/glossary#<key>` entry | `mdx-components.tsx` |
 
 | Reading column | One width (`max-w-2xl`) for text, code and widgets in lessons and articles | `app/courses/[course]/[page]/page.tsx`, `app/ui/article-frame.tsx` |
-| On this page | Article's `##` headings, current one marked | `app/ui/on-this-page.tsx` |
+| On this page | Article's `##` headings, current one marked. Sticky on the right from 1024px; from 1536px at the top left, scrolls with the text | `app/ui/on-this-page.tsx` |
+| Article pictures | `Fridge`, `Chip`, `Energies`: drawings on blueprint paper, orange marks what the text is about. In the text column, from 1536px beside it (left or right, `side`). `Machine` is the fridge itself, also on the home page | `app/ui/article-figures.tsx`, `swing` and `jump` in `app/globals.css` |
 
 ## Behind the pages
 

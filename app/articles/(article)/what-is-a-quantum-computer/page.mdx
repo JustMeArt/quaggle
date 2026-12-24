@@ -1,12 +1,18 @@
+import { Chip, Energies, Fridge } from "@/app/ui/article-figures";
 
+export const metadata = { title: "What is a quantum computer?" };
 
 You have probably seen the picture of a golden chandelier, disc below disc, with hundreds of thin metal tubes running down between them. It doesn't look like a computer.
+
+<Fridge />
 
 Most of it isn't one. It is the inside of a refrigerator. The computer is a chip at the very bottom. The rest keeps that chip cold and carries signals to it and back.
 
 Other quantum computers look different. Some use single atoms, held in place by electric fields or laser light. This article follows the golden kind, but the parts about what makes it different and what it is good for are true for all of them.
 
 ## What is on the chip?
+
+<Chip />
 
 On the chip are small circuits made of metal. Each one is a **qubit**. It has two pieces of metal, together about half a millimetre wide, with a barrier between them that is only a few millionths of a millimetre thick. Electrons can cross the barrier. If you give them a push, they swing back and forth between the two pieces, about five billion times a second.
 
@@ -15,6 +21,8 @@ The electrons can't swing with just any amount of energy. Only certain amounts a
 The reason is that electrons behave like waves. A guitar string is held at both ends, so only certain waves fit on it, and that is why it plays certain notes and not others. The electrons are held in the circuit in a similar way, so only certain waves fit there too, and each of them has its own energy. Why electrons behave like waves at all, physics can't answer today.
 
 A normal computer stores everything as 0s and 1s, called bits. Each bit is a low or a high voltage. The circuit has more than two of these energies, but we only use the two lowest, as 0 and 1. When it is cold, the circuit settles at 0 by itself, and 1 is the closest to it.
+
+<Energies />
 
 To get from 0 to 1, you send the circuit a short pulse of microwaves with the energy it needs for that. Without the barrier, every further energy would be the same distance away, and the pulse would push the circuit higher and higher. The barrier makes these distances slightly different, so the pulse takes the circuit to 1 and no further.
 
